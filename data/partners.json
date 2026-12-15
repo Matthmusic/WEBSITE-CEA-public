@@ -29,7 +29,7 @@
   {
     "id": 4,
     "name": "Palais des Festivals de Cannes",
-    "logo": "images/Confiance/palais-des-festivals-de-cannes.webp",
+    "logo": "images/Confiance/palais-des-festivals-de-cannes-1.webp",
     "slug": "palais-des-festivals-de-cannes",
     "weight": 10,
     "certified": false,
@@ -311,6 +311,15 @@
     "logo": "images/references/partners/i-1778838691323.jpg",
     "slug": "piazza",
     "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1797320103908,
+    "name": "Le Negresco",
+    "logo": "images/references/partners/le-negresco-1797316721753-0.webp",
+    "slug": "le-negresco",
+    "weight": 7,
     "certified": false,
     "certifiedDescription": ""
   }
