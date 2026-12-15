@@ -25,10 +25,9 @@ const RefCard = (() => {
         bureaux: 'Bureaux'
     };
 
+    // Échappe aussi " et ' : utilisé dans des attributs (src="…", alt="…")
     function esc(s) {
-        const d = document.createElement('div');
-        d.textContent = String(s ?? '');
-        return d.innerHTML;
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     }
 
     function getStatus(endDate) {
@@ -113,7 +112,7 @@ const RefCard = (() => {
         ${partnerUrl ? '</a>' : '</div>'}
       </div>
     </div>
-    <h4>${esc(reference.title || 'Projet')}</h4>
+    <h4>${projectUrl ? `<a class="ref-card-title-link" href="${esc(projectUrl)}">${esc(reference.title || 'Projet')}</a>` : esc(reference.title || 'Projet')}</h4>
     <p>${esc(reference.description || '')}</p>
     <div class="ref-card-bottom">
       <div class="ref-card-dates">

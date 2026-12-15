@@ -47,13 +47,13 @@ class ThemeManager {
         const footerLogo = document.getElementById('footerLogo');
 
         if (this.currentTheme === 'dark') {
-            // Mode sombre : utiliser CEAOB.svg
-            if (navLogo) navLogo.src = 'ico/CEAOB.svg';
-            if (footerLogo) footerLogo.src = 'ico/CEAOB.svg';
+            // Mode sombre : utiliser CEAOB-nav.webp
+            if (navLogo) navLogo.src = 'ico/CEAOB-nav.webp';
+            if (footerLogo) footerLogo.src = 'ico/CEAOB-nav.webp';
         } else {
-            // Mode clair : utiliser CEAON.svg
-            if (navLogo) navLogo.src = 'ico/CEAON.svg';
-            if (footerLogo) footerLogo.src = 'ico/CEAON.svg';
+            // Mode clair : utiliser CEAON-nav.webp
+            if (navLogo) navLogo.src = 'ico/CEAON-nav.webp';
+            if (footerLogo) footerLogo.src = 'ico/CEAON-nav.webp';
         }
     }
 }
@@ -197,6 +197,8 @@ class ContactFormManager {
 
     init() {
         if (this.form) {
+            const shownAt = this.form.querySelector('input[name="form_ts"]');
+            if (shownAt) shownAt.value = String(Date.now());
             this.form.addEventListener('submit', (e) => this.handleSubmit(e));
             this.setupFormValidation();
         }
@@ -1084,9 +1086,11 @@ let referencesMap = null;
 let referencesMapLayer = null;
 let referencesMapTile = null;
 
+// Mode sombre : mêmes tuiles OSM, assombries en CSS (.map-tiles-dark). Les tuiles sombres
+// CARTO exigent désormais une clé API et affichaient « API KEY REQUIRED ».
 const MAP_TILES = {
-    light: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',             attribution: '&copy; OpenStreetMap' },
-    dark:  { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',  attribution: '&copy; OpenStreetMap &copy; CARTO' }
+    light: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap', className: '' },
+    dark:  { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap', className: 'map-tiles-dark' }
 };
 
 function getMapTileConfig() {
@@ -1096,16 +1100,21 @@ function getMapTileConfig() {
 function applyMapTile(map, tileRef) {
     if (!map) return null;
     if (tileRef) map.removeLayer(tileRef);
-    const { url, attribution } = getMapTileConfig();
-    return L.tileLayer(url, { maxZoom: 19, attribution }).addTo(map);
+    const { url, attribution, className } = getMapTileConfig();
+    return L.tileLayer(url, { maxZoom: 19, attribution, className }).addTo(map);
 }
-const referencesOrangeMarkerIcon = L.divIcon({
-    className: 'cea-map-marker',
-    html: '<i class="fas fa-map-marker-alt" aria-hidden="true"></i>',
-    iconSize: [24, 30],
-    iconAnchor: [12, 30],
-    popupAnchor: [0, -28]
-});
+// Créée à la demande : si Leaflet (unpkg) ne charge pas, un L.divIcon au chargement du fichier
+// faisait planter tout script.js (formulaire de contact, références, menu…).
+let referencesOrangeMarkerIconCache = null;
+function referencesOrangeMarkerIcon() {
+    return referencesOrangeMarkerIconCache ||= L.divIcon({
+        className: 'cea-map-marker',
+        html: '<i class="fas fa-map-marker-alt" aria-hidden="true"></i>',
+        iconSize: [24, 30],
+        iconAnchor: [12, 30],
+        popupAnchor: [0, -28]
+    });
+}
 
 function getReferenceImages(ref) {
     if (Array.isArray(ref.images) && ref.images.length) {
@@ -1123,16 +1132,9 @@ function formatCount(value, suffix = '') {
     return `${Math.round(number)}${suffix}`;
 }
 
-function computeExperienceYears() {
-    const foundingYear = 2004;
-    const currentYear = new Date().getFullYear();
-    return Math.max(1, currentYear - foundingYear);
-}
-
 function updateTrustMetrics({ partnersCount = null, sectorsCount = null } = {}) {
     const clientsEl = document.getElementById('trustMetricClients');
     const sectorsEl = document.getElementById('trustMetricSectors');
-    const yearsEl = document.getElementById('trustMetricYears');
 
     if (clientsEl && Number.isFinite(partnersCount)) {
         clientsEl.textContent = formatCount(partnersCount, '+');
@@ -1140,10 +1142,6 @@ function updateTrustMetrics({ partnersCount = null, sectorsCount = null } = {}) 
 
     if (sectorsEl && Number.isFinite(sectorsCount)) {
         sectorsEl.textContent = formatCount(sectorsCount);
-    }
-
-    if (yearsEl) {
-        yearsEl.textContent = formatCount(computeExperienceYears(), '+');
     }
 }
 
@@ -1306,7 +1304,7 @@ async function loadTeam() {
                     ? `
                         <img
                             class="member-photo-img"
-                            src="${m.photo}"
+                            src="${escapeHtml(m.photo)}"
                             alt="${escapeHtml(fullName)}"
                             loading="lazy"
                             decoding="async"
@@ -1693,10 +1691,9 @@ function budgetShort(amount) {
     return `${new Intl.NumberFormat('fr-FR').format(n)} €`;
 }
 
+// Échappe aussi " et ' : utilisé dans des attributs (src="…", alt="…", data-tooltip="…")
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    return String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
 function updateMapHint(message) {
@@ -1745,7 +1742,7 @@ function buildPopupHtml(reference) {
     const images = getReferenceImages(reference).slice(0, 6);
     const city = extractReferenceCity(reference);
     const galleryHtml = images.length
-        ? `<div class="map-popup-gallery">${images.map((imagePath, index) => `<img src="${imagePath}" alt="${escapeHtml(reference.title || `Photo ${index + 1}`)}" loading="lazy">`).join('')}</div>`
+        ? `<div class="map-popup-gallery">${images.map((imagePath, index) => `<img src="${escapeHtml(imagePath)}" alt="${escapeHtml(reference.title || `Photo ${index + 1}`)}" loading="lazy">`).join('')}</div>`
         : '<p>Aucune photo disponible.</p>';
 
     return `
@@ -1767,7 +1764,7 @@ function createReferenceMarker(reference) {
 
     const marker = L.marker([latitude, longitude], {
         title: reference.title || 'Reference',
-        icon: referencesOrangeMarkerIcon
+        icon: referencesOrangeMarkerIcon()
     });
 
     const popup = L.popup({
@@ -1922,7 +1919,7 @@ async function initReferencesMap(references) {
         overseaRefs.forEach((reference) => {
             const lat = toCoordinate(reference.latitude);
             const lng = toCoordinate(reference.longitude);
-            const marker = L.marker([lat, lng], { icon: referencesOrangeMarkerIcon, title: reference.title || '' });
+            const marker = L.marker([lat, lng], { icon: referencesOrangeMarkerIcon(), title: reference.title || '' });
 
             const popup = L.popup({ maxWidth: 320, closeButton: false, closeOnClick: false, autoClose: true, offset: [0, -10] })
                 .setContent(buildPopupHtml(reference));
@@ -1985,7 +1982,7 @@ function initNebulaEnhancements() {
 
     // Inject CEA logo at the orbital center
     const centerImg = document.createElement('img');
-    centerImg.src = 'ico/CEAON.svg';
+    centerImg.src = 'ico/CEAON-nav.webp';
     centerImg.alt = 'CEA Ingénierie';
     centerImg.className = 'nebula-center-logo';
     nebula.appendChild(centerImg);
@@ -1993,7 +1990,7 @@ function initNebulaEnhancements() {
     // Update center logo when theme switches
     const observer = new MutationObserver(() => {
         const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        centerImg.src = dark ? 'ico/CEAOB.svg' : 'ico/CEAON.svg';
+        centerImg.src = dark ? 'ico/CEAOB-nav.webp' : 'ico/CEAON-nav.webp';
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -2364,8 +2361,12 @@ function initMapEasterEggs(map) {
             if (dist <= EASTER_EGG_RADIUS_M) {
                 const isNew = !easterEggsFound.has(egg.name);
                 if (isNew) easterEggsFound.add(egg.name);
-                document.getElementById('easter-egg-img').src = egg.img;
-                document.getElementById('easter-egg-img').alt = egg.name;
+                const eggImg = document.getElementById('easter-egg-img');
+                // Photo absente du site (images/arlo.jpg, images/chat.jpg) : on n'affiche pas d'image cassée
+                eggImg.hidden = false;
+                eggImg.onerror = () => { eggImg.hidden = true; };
+                eggImg.src = egg.img;
+                eggImg.alt = egg.name;
                 document.getElementById('easter-egg-msg').innerHTML =
                     isNew ? `🎉 Bravo tu as trouvé <span>${egg.name}</span> !`
                            : `Tu as encore trouvé <span>${egg.name}</span> !`;

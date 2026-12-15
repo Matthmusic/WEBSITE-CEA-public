@@ -14,9 +14,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.ici.fr/pikapi/images/a14e843b-c846-4e7d-a559-48be6e01f22d/1200x680"
+        "images/references/aeroportuaire/remplacement-du-systeme-de-videosurveillance-et-co-1776259794614.webp"
       ],
-      "imageUrl": "https://www.ici.fr/pikapi/images/a14e843b-c846-4e7d-a559-48be6e01f22d/1200x680",
+      "imageUrl": "images/references/aeroportuaire/remplacement-du-systeme-de-videosurveillance-et-co-1776259794614.webp",
       "id": 1776259794614,
       "updatedAt": "2026-04-16T13:55:15.381Z",
       "latitude": 0,
@@ -36,9 +36,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.bateliersdelacotedazur.com/wp-content/uploads/2023/08/aeroport-toulon.jpg"
+        "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp"
       ],
-      "imageUrl": "https://www.bateliersdelacotedazur.com/wp-content/uploads/2023/08/aeroport-toulon.jpg",
+      "imageUrl": "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp",
       "id": 1776427620265,
       "updatedAt": "2026-04-30T09:08:00.549Z",
       "latitude": 0,
@@ -80,9 +80,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.franceguide.info/fr/wp-content/uploads/sites/20/aeroport-sympa.jpg"
+        "images/references/aeroportuaire/remplacement-du-tgbt-p6-du-terminal-1-1701000004.webp"
       ],
-      "imageUrl": "https://www.franceguide.info/fr/wp-content/uploads/sites/20/aeroport-sympa.jpg",
+      "imageUrl": "images/references/aeroportuaire/remplacement-du-tgbt-p6-du-terminal-1-1701000004.webp",
       "id": "1701000004",
       "updatedAt": "2026-12-14T13:41:49.759Z",
       "latitude": null,
@@ -102,9 +102,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://i0.wp.com/aeroportlemag.net/wp-content/uploads/2025/05/25_RUN_NAO%E2%94%AC%C2%AESergeMarizy-copie.jpg?fit=1200%2C674&ssl=1"
+        "images/references/aeroportuaire/travaux-de-creation-d-un-poste-d-acces-routier-et--1776853929647.webp"
       ],
-      "imageUrl": "https://i0.wp.com/aeroportlemag.net/wp-content/uploads/2025/05/25_RUN_NAO%E2%94%AC%C2%AESergeMarizy-copie.jpg?fit=1200%2C674&ssl=1",
+      "imageUrl": "images/references/aeroportuaire/travaux-de-creation-d-un-poste-d-acces-routier-et--1776853929647.webp",
       "id": 1776853929647,
       "updatedAt": "2026-12-14T13:41:49.806Z",
       "latitude": 0,
@@ -166,9 +166,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.enia.fr/projects/diapos/Cr%C3%A9dit_enia-architectes_web_668e778a6cac2.jpeg"
+        "images/references/aeroportuaire/electrification-d-une-trentaine-de-postes-avions-1701000003.webp"
       ],
-      "imageUrl": "https://www.enia.fr/projects/diapos/Cr%C3%A9dit_enia-architectes_web_668e778a6cac2.jpeg",
+      "imageUrl": "images/references/aeroportuaire/electrification-d-une-trentaine-de-postes-avions-1701000003.webp",
       "id": "1701000003",
       "updatedAt": "2026-12-14T13:41:54.794Z",
       "latitude": 0,
@@ -188,9 +188,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://france3-regions.franceinfo.fr/image/T9jhzWY4zKYyMTqBFrov9-i4Kz4/930x620/filters:format(webp)/regions/2020/06/09/5edf2c5ae456f_maxnewsworld292383-3056915.jpg"
+        "images/references/aeroportuaire/eclairage-des-aires-de-stationnement-avion-1776427337034.webp"
       ],
-      "imageUrl": "https://france3-regions.franceinfo.fr/image/T9jhzWY4zKYyMTqBFrov9-i4Kz4/930x620/filters:format(webp)/regions/2020/06/09/5edf2c5ae456f_maxnewsworld292383-3056915.jpg",
+      "imageUrl": "images/references/aeroportuaire/eclairage-des-aires-de-stationnement-avion-1776427337034.webp",
       "id": 1776427337034,
       "createdAt": "2026-04-17T12:02:17.034Z",
       "latitude": 0,
@@ -211,9 +211,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.datocms-assets.com/17742/1575298936-img-aeroportlyon-blog.jpg?auto=format&w=1200"
+        "images/references/aeroportuaire/mise-a-disposition-de-moyens-de-substitution-aux-a-1701000002.webp"
       ],
-      "imageUrl": "https://www.datocms-assets.com/17742/1575298936-img-aeroportlyon-blog.jpg?auto=format&w=1200",
+      "imageUrl": "images/references/aeroportuaire/mise-a-disposition-de-moyens-de-substitution-aux-a-1701000002.webp",
       "id": "1701000002",
       "updatedAt": "2026-12-14T13:41:54.853Z",
       "latitude": 0,
@@ -235,9 +235,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://yacht-serviceazur.com/upload/iblock/ff4/ff42b551884d988ef4cd4dc4b7a97195.jpg"
+        "images/references/portuaire/construction-de-la-nouvelle-jetee-albert-edouard-1776426767186.webp"
       ],
-      "imageUrl": "https://yacht-serviceazur.com/upload/iblock/ff4/ff42b551884d988ef4cd4dc4b7a97195.jpg",
+      "imageUrl": "images/references/portuaire/construction-de-la-nouvelle-jetee-albert-edouard-1776426767186.webp",
       "id": 1776426767186,
       "createdAt": "2026-04-17T11:52:47.186Z",
       "latitude": 0,
@@ -259,9 +259,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.polesantesaintjean.fr/wp-content/uploads/2023/01/Facade-clinique-header-scaled-e1676974791318.jpg"
+        "images/references/hospitalier/creation-de-3-blocs-operatoires-1776426097930.webp"
       ],
-      "imageUrl": "https://www.polesantesaintjean.fr/wp-content/uploads/2023/01/Facade-clinique-header-scaled-e1676974791318.jpg",
+      "imageUrl": "images/references/hospitalier/creation-de-3-blocs-operatoires-1776426097930.webp",
       "id": 1776426097930,
       "createdAt": "2026-04-17T11:41:37.930Z",
       "latitude": 0,
@@ -281,9 +281,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://nicematin-focus.sirius.press/2025/06/25/0/0/0/0/1128/752/75/0/f4bd08a_upload-from-url-1-qmlp75rociqo-data-art-12399589-00tzicwu.jpg?width=1128&crop=3:2,smart&format=auto&quality=85&optimize=medium&upscale=false?width=1260&crop=3:2,smart"
+        "images/references/hospitalier/restructuration-partielle-d-installation-de-distri-1776426458928.webp"
       ],
-      "imageUrl": "https://nicematin-focus.sirius.press/2025/06/25/0/0/0/0/1128/752/75/0/f4bd08a_upload-from-url-1-qmlp75rociqo-data-art-12399589-00tzicwu.jpg?width=1128&crop=3:2,smart&format=auto&quality=85&optimize=medium&upscale=false?width=1260&crop=3:2,smart",
+      "imageUrl": "images/references/hospitalier/restructuration-partielle-d-installation-de-distri-1776426458928.webp",
       "id": 1776426458928,
       "createdAt": "2026-04-17T11:47:38.928Z",
       "latitude": 0,
@@ -303,9 +303,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/hospitalier/Clinique saint georges.png"
+        "images/references/hospitalier/installation-electrique-et-gtb-de-la-clinique-sain-1702000002.webp"
       ],
-      "imageUrl": "images/references/hospitalier/Clinique saint georges.png",
+      "imageUrl": "images/references/hospitalier/installation-electrique-et-gtb-de-la-clinique-sain-1702000002.webp",
       "id": "1702000002",
       "updatedAt": "2026-12-14T13:41:49.851Z",
       "latitude": 0,
@@ -327,9 +327,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://france3-regions.franceinfo.fr/image/objMlP_dBuBm-JvqAySrxSP3BRU/640x360/regions/2020/06/08/5edeacde9ce31_cadam.jpg"
+        "images/references/public/tgbt-cheiron-1704000001.webp"
       ],
-      "imageUrl": "https://france3-regions.franceinfo.fr/image/objMlP_dBuBm-JvqAySrxSP3BRU/640x360/regions/2020/06/08/5edeacde9ce31_cadam.jpg",
+      "imageUrl": "images/references/public/tgbt-cheiron-1704000001.webp",
       "id": "1704000001",
       "updatedAt": "2026-04-17T10:36:25.071Z",
       "latitude": 0,
@@ -349,9 +349,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://static.wixstatic.com/media/d36b30_c6bb33164d89411f883bc33b51832a69~mv2.jpg/v1/fill/w_1000,h_707,al_c,q_85,usm_0.66_1.00_0.01/d36b30_c6bb33164d89411f883bc33b51832a69~mv2.jpg"
+        "images/references/public/renouvellement-de-la-gtb-et-renovation-du-local-gt-1776419953426.webp"
       ],
-      "imageUrl": "https://static.wixstatic.com/media/d36b30_c6bb33164d89411f883bc33b51832a69~mv2.jpg/v1/fill/w_1000,h_707,al_c,q_85,usm_0.66_1.00_0.01/d36b30_c6bb33164d89411f883bc33b51832a69~mv2.jpg",
+      "imageUrl": "images/references/public/renouvellement-de-la-gtb-et-renovation-du-local-gt-1776419953426.webp",
       "id": 1776419953426,
       "updatedAt": "2026-12-14T13:41:49.694Z",
       "latitude": 0,
@@ -371,9 +371,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/public/1764670495087.jpg"
+        "images/references/public/creation-de-la-gtc-du-batiment-plaza-1704000003.webp"
       ],
-      "imageUrl": "images/references/public/1764670495087.jpg",
+      "imageUrl": "images/references/public/creation-de-la-gtc-du-batiment-plaza-1704000003.webp",
       "id": "1704000003",
       "updatedAt": "2026-12-14T13:41:49.875Z",
       "latitude": 0,
@@ -393,9 +393,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.premices-amo.fr/media/pages/references/extension-des-archives-departementales-creation-d-un-data-center-et-d-un-parking-souterrain-au-sein-du-cadam-nice/05d044dfbd-1738334927/pxl_20241029_095652449-1800x.webp"
+        "images/references/public/remplacement-du-tgbt-ginesy-1765183150373.webp"
       ],
-      "imageUrl": "https://www.premices-amo.fr/media/pages/references/extension-des-archives-departementales-creation-d-un-data-center-et-d-un-parking-souterrain-au-sein-du-cadam-nice/05d044dfbd-1738334927/pxl_20241029_095652449-1800x.webp",
+      "imageUrl": "images/references/public/remplacement-du-tgbt-ginesy-1765183150373.webp",
       "id": "1765183150373",
       "updatedAt": "2026-12-14T13:41:49.898Z",
       "latitude": 0,
@@ -417,9 +417,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/hospitalier/img-1776667640779-134.jpg"
+        "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp"
       ],
-      "imageUrl": "images/references/hospitalier/img-1776667640779-134.jpg",
+      "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
       "id": 1776667640805,
       "updatedAt": "2026-04-20T06:47:42.019Z",
       "latitude": 0,
@@ -463,9 +463,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://asset.montecarlosbm.com/styles/hero_desktop_wide_responsive_webp/s3/media/orphea/ca_casino_square_2020_0108.jpg.webp?h=83214b8f&itok=nnOkB924"
+        "images/references/commerces/modification-du-tgbt-1776410142215.webp"
       ],
-      "imageUrl": "https://asset.montecarlosbm.com/styles/hero_desktop_wide_responsive_webp/s3/media/orphea/ca_casino_square_2020_0108.jpg.webp?h=83214b8f&itok=nnOkB924",
+      "imageUrl": "images/references/commerces/modification-du-tgbt-1776410142215.webp",
       "id": 1776410142215,
       "updatedAt": "2026-04-17T12:52:16.298Z",
       "latitude": 0,
@@ -487,9 +487,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.nicecotedazur.org/wp-content/uploads/2020/11/port-de-nice.jpg"
+        "images/references/parking/evolution-irve-du-parking-port-lympia-1701000005.webp"
       ],
-      "imageUrl": "https://www.nicecotedazur.org/wp-content/uploads/2020/11/port-de-nice.jpg",
+      "imageUrl": "images/references/parking/evolution-irve-du-parking-port-lympia-1701000005.webp",
       "id": "1701000005",
       "updatedAt": "2026-12-14T13:41:50.053Z",
       "latitude": 0,

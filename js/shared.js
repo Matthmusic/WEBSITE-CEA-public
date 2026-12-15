@@ -16,7 +16,24 @@ const categoryAliases = {
   port: 'portuaire'
 };
 
-const esc = (t) => { const d = document.createElement('div'); d.textContent = String(t ?? ''); return d.innerHTML; };
+// Échappe aussi " et ' : utilisé dans des attributs (src="…", alt="…")
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// Titre, description et aperçu de partage propres à la page (projet, partenaire, site),
+// sinon toutes ces pages se ressemblent pour Google.
+function setPageMeta(title, description) {
+  const text = String(description || '').replace(/\s+/g, ' ').trim();
+  const short = text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…` : text;
+  document.title = `${title} — CEA Ingénierie`;
+  const metas = { 'name=description': short, 'property=og:title': document.title, 'property=og:description': short };
+  for (const [key, value] of Object.entries(metas)) {
+    if (!value) continue;
+    const [attr, name] = key.split('=');
+    let el = document.head.querySelector(`meta[${attr}="${name}"]`);
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, name); document.head.appendChild(el); }
+    el.setAttribute('content', value);
+  }
+}
 
 function budgetShort(amount) {
   const n = Number(amount);

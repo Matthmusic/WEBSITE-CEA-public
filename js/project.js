@@ -72,12 +72,16 @@ class SimpleGallery {
     (Array.isArray(references[category]) ? references[category] : []).map((ref) => ({ ...ref, category }))
   );
 
+  // Sans id, les cartes construisent « catégorie-titre » avec la catégorie normalisée
+  // (transports → aeroportuaire…) : on retombe sur le titre seul si la clé brute ne correspond pas.
   const match = flat.find((r) => String(r.id || '') === projectKey)
-    || flat.find((r) => `${r.category}-${slugify(r.title || 'projet')}` === projectKey);
+    || flat.find((r) => `${r.category}-${slugify(r.title || 'projet')}` === projectKey)
+    || flat.find((r) => !r.id && projectKey.endsWith(`-${slugify(r.title || 'projet')}`));
 
   const projContent = document.getElementById('projContent');
 
   if (!match) {
+    document.title = 'Projet introuvable — CEA Ingénierie';
     projContent.innerHTML = `
       <div class="proj-body">
         <h1 style="color:var(--text-primary);font-size:1.4rem;margin-bottom:0.5rem">Projet introuvable</h1>
@@ -107,6 +111,7 @@ class SimpleGallery {
     : '';
 
   const subParts = [site?.name, partner?.name].filter(Boolean);
+  setPageMeta(match.title || 'Projet', match.description || `Projet ${subParts.join(' — ')} réalisé par CEA Ingénierie, bureau d'étude électrique.`);
 
   projContent.innerHTML = `
     <div class="proj-hero" data-gallery="${galleryJson}" data-gallery-click="image">

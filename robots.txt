@@ -3,6 +3,6 @@
 User-agent: *
 Allow: /
 Disallow: /sounds/
-Disallow: *.mp3$
+Disallow: /*.mp3$
 
 Sitemap: https://www.cea-ingenierie.fr/sitemap.xml

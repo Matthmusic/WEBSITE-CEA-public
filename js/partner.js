@@ -12,8 +12,18 @@ const partnerKey = qp.get('partner') || '';
     (p) => String(p.slug || '').trim() === partnerKey || String(p.id) === partnerKey
   );
 
-  document.getElementById('partnerTitle').textContent = partner?.name || 'Partenaire';
-  if (partner?.logo) {
+  const grid = document.getElementById('partnerProjectsGrid');
+  if (!partner) {
+    // Sans ce garde-fou, l'id vide correspondait à tous les projets sans partenaire
+    document.getElementById('partnerTitle').textContent = 'Partenaire introuvable';
+    document.title = 'Partenaire introuvable — CEA Ingénierie';
+    grid.innerHTML = '<p class="references-empty">Ce partenaire n\'existe pas ou n\'est plus affiché.</p>';
+    return;
+  }
+
+  document.getElementById('partnerTitle').textContent = partner.name;
+  setPageMeta(partner.name, `Projets réalisés par CEA Ingénierie, bureau d'étude électrique, pour ${partner.name}.`);
+  if (partner.logo) {
     const box = document.getElementById('partnerLogoBox');
     const img = document.getElementById('partnerLogoImg');
     img.src = partner.logo;
@@ -37,10 +47,9 @@ const partnerKey = qp.get('partner') || '';
   const partnerById = new Map((Array.isArray(partners) ? partners : []).map((p) => [String(p.id), p]));
 
   const partnerRefs = flatRefs
-    .filter((r) => String(r.partnerId || '') === String(partner?.id || ''))
+    .filter((r) => String(r.partnerId || '') === String(partner.id))
     .sort((a, b) => (Number(b.weight) || 5) - (Number(a.weight) || 5) || new Date(b.date || 0) - new Date(a.date || 0));
 
-  const grid = document.getElementById('partnerProjectsGrid');
   if (!partnerRefs.length) {
     grid.innerHTML = '<p class="references-empty">Aucun projet lié à ce partenaire.</p>';
     return;
