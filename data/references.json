@@ -85,8 +85,8 @@
       "imageUrl": "images/references/aeroportuaire/remplacement-du-tgbt-p6-du-terminal-1-1701000004.webp",
       "id": "1701000004",
       "updatedAt": "2026-12-14T13:41:49.759Z",
-      "latitude": null,
-      "longitude": null
+      "latitude": 0,
+      "longitude": 0
     },
     {
       "category": "aeroportuaire",
@@ -120,7 +120,7 @@
       "date": "2026-02",
       "endDate": "",
       "address": "ibis budget Luxembourg Aéroport, Route de Trèves, Gréngewald, Niederanven, Canton Luxembourg, 2632, Luxembourg",
-      "budgetAmount": null,
+      "budgetAmount": 0,
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
@@ -128,7 +128,9 @@
       ],
       "imageUrl": "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp",
       "id": 1779094381499,
-      "updatedAt": "2026-12-14T13:41:49.971Z"
+      "updatedAt": "2026-12-14T13:41:49.971Z",
+      "latitude": null,
+      "longitude": null
     },
     {
       "category": "aeroportuaire",
@@ -432,20 +434,18 @@
       "partnerId": "1776407414405",
       "siteId": "1776342303380",
       "weight": 5,
-      "date": "2025-08-01",
+      "date": "2025-08",
       "endDate": "",
       "address": "Rue François Einesy, La Lepre, Cannes, Grasse, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06407, France",
       "budgetAmount": 0,
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://cannes.city-life.fr/images/fiche/1380/5043.jpg"
+        "images/references/hotellerie/3-14-cannes.webp"
       ],
-      "imageUrl": "https://cannes.city-life.fr/images/fiche/1380/5043.jpg",
+      "imageUrl": "images/references/hotellerie/3-14-cannes.webp",
       "id": 1776259427110,
-      "updatedAt": "2026-12-14T13:41:49.924Z",
-      "latitude": 0,
-      "longitude": 0
+      "updatedAt": "2026-12-15T09:47:52.632Z"
     }
   ],
   "commerces": [
