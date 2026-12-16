@@ -129,28 +129,6 @@
       "imageUrl": "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp",
       "id": 1779094381499,
       "updatedAt": "2026-12-14T13:41:49.971Z",
-      "latitude": null,
-      "longitude": null
-    },
-    {
-      "category": "aeroportuaire",
-      "title": "Électrification du terminal 1 au bâtiment Nodal",
-      "description": "Création d'un poste de transformation au terminal 1 pour l'électrification des aires de stationnement avion",
-      "partnerId": "1776343887130",
-      "siteId": "1776408149145",
-      "weight": 9,
-      "date": "2025-11-24",
-      "endDate": "",
-      "address": "Aéroport de Paris-Charles-de-Gaulle, Tremblay-en-France, Le Raincy, Seine-Saint-Denis, Île-de-France, France métropolitaine, 93290, France",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "https://media.lesechos.com/api/v1/images/view/638c7679f5ce90477c25716c/1280x720-webp/0702944200318-web-tete.webp"
-      ],
-      "imageUrl": "https://media.lesechos.com/api/v1/images/view/638c7679f5ce90477c25716c/1280x720-webp/0702944200318-web-tete.webp",
-      "id": "1776175141867",
-      "updatedAt": "2026-12-14T13:41:54.749Z",
       "latitude": 0,
       "longitude": 0
     },
@@ -220,6 +198,26 @@
       "updatedAt": "2026-12-14T13:41:54.853Z",
       "latitude": 0,
       "longitude": 0
+    },
+    {
+      "category": "aeroportuaire",
+      "title": "Électrification du terminal 1 au bâtiment Nodal",
+      "description": "Création d'un poste de transformation au terminal 1 pour l'électrification des aires de stationnement avion",
+      "partnerId": "1776343887130",
+      "siteId": "1776408149145",
+      "weight": 9,
+      "date": "2025-11",
+      "endDate": "",
+      "address": "Aéroport de Paris-Charles-de-Gaulle, Tremblay-en-France, Le Raincy, Seine-Saint-Denis, Île-de-France, France métropolitaine, 93290, France",
+      "budgetAmount": 0,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/aeroportuaire/images.webp"
+      ],
+      "imageUrl": "images/references/aeroportuaire/images.webp",
+      "id": "1776175141867",
+      "updatedAt": "2026-12-16T14:46:55.879Z"
     }
   ],
   "portuaire": [
@@ -445,7 +443,9 @@
       ],
       "imageUrl": "images/references/hotellerie/3-14-cannes.webp",
       "id": 1776259427110,
-      "updatedAt": "2026-12-15T09:47:52.632Z"
+      "updatedAt": "2026-12-15T09:47:52.632Z",
+      "latitude": null,
+      "longitude": null
     }
   ],
   "commerces": [

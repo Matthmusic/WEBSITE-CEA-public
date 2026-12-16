@@ -49,12 +49,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/project.html?project=1776175141867</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.cea-ingenierie.fr/project.html?project=1701000003</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
@@ -68,6 +62,12 @@
   </url>
   <url>
     <loc>https://www.cea-ingenierie.fr/project.html?project=1701000002</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/project.html?project=1776175141867</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
