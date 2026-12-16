@@ -1,6 +1,6 @@
 (() => {
   const BADGE_SELECTOR = '.ac-iridescent-badge';
-  const THREE_CDN = 'https://unpkg.com/three@0.160.0/build/three.module.min.js';
+  const THREE_URL = '/js/vendor/three.module.min.js';
   const BADGE_TEXTURE = '/images/badges/h.png';
   const instances = new Map();
   let rafId = null;
@@ -10,7 +10,7 @@
 
   function loadThree() {
     if (THREE) return Promise.resolve(THREE);
-    return import(THREE_CDN).then(mod => { THREE = mod; return THREE; });
+    return import(THREE_URL).then(mod => { THREE = mod; return THREE; });
   }
 
   function cleanupBadge(el) {

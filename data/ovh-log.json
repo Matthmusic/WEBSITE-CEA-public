@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-15T09:48:06.894Z",
+    "commit": "a5f6b36",
+    "fileCount": 271,
+    "version": "1.2.8"
+  },
+  {
     "date": "2026-12-15T09:35:33.846Z",
     "commit": "425cfb1",
     "fileCount": 270,

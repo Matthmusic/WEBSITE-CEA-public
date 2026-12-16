@@ -45,19 +45,15 @@
     <link rel="icon" href="ico/favicon.ico">
     <link rel="icon" type="image/png" href="ico/CEA%202.png">
 
-    <link rel="stylesheet" href="css/style.css?v=1.2.8">
+    <link rel="stylesheet" href="css/style.css?v=1.2.9">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
-    <link rel="preload" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" as="style" onload="this.onload=null;this.rel='stylesheet'"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
     <!-- Swiper CSS -->
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
 
     <!-- AOS — Animate On Scroll -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
@@ -769,20 +765,15 @@
     </div>
 
     <!-- Swiper JS -->
-    <script src="js/init.js?v=1.2.8"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"
-        integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    <script src="js/ac-badge-three.js?v=1.2.8" defer></script>
-    <script src="js/ref-card.js?v=1.2.8" defer></script>
-    <script src="js/script.js?v=1.2.8" defer></script>
+    <script src="js/init.js?v=1.2.9"></script>
+    <script src="js/vendor/swiper-bundle.min.js?v=1.2.9"></script>
+    <script src="js/vendor/leaflet.js?v=1.2.9" defer></script>
+    <script src="js/ac-badge-three.js?v=1.2.9" defer></script>
+    <script src="js/ref-card.js?v=1.2.9" defer></script>
+    <script src="js/script.js?v=1.2.9" defer></script>
 
     <!-- AOS init -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      // Sans aos.js, les éléments data-aos resteraient invisibles (opacity 0 du CSS d'AOS)
-      if (window.AOS) AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 }); else document.querySelectorAll('[data-aos]').forEach((el) => el.removeAttribute('data-aos'));
-    </script>
+    <script src="js/vendor/aos.js?v=1.2.9"></script>
+    <script src="js/aos-init.js?v=1.2.9"></script>
 </body>
 </html>

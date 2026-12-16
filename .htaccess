@@ -9,9 +9,12 @@ Options -Indexes
     RewriteCond %{QUERY_STRING} ^id=(.+)$
     RewriteRule ^project\.html$ /project.html?project=%1 [R=301,L]
 
-    # Force HTTPS + www en une seule redirection (hôte canonique déclaré dans les balises
-    # canonical / robots.txt / sitemap) ; avant, http://cea-ingenierie.fr redirigeait deux fois
-    RewriteCond %{HTTPS} off [OR]
+    # 1) HTTP -> HTTPS sur le MÊME hôte : le navigateur doit recevoir l'en-tête HSTS de
+    #    chaque hôte (cea-ingenierie.fr compris) avant d'être envoyé ailleurs
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 2) Puis hôte nu -> www (hôte canonique déclaré dans canonical / robots.txt / sitemap)
     RewriteCond %{HTTP_HOST} ^cea-ingenierie\.fr$ [NC]
     RewriteRule ^ https://www.cea-ingenierie.fr%{REQUEST_URI} [L,R=301]
 </IfModule>
@@ -40,9 +43,10 @@ Options -Indexes
     Header always set X-XSS-Protection "1; mode=block"
 
     # Content Security Policy
-    # unsafe-inline requis : scripts inline (AOS.init, canonical URL dynamique)
-    # Sources externes inventoriées : googleapis, gstatic, cdnjs, jsdelivr, unpkg
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    # Scripts : uniquement des fichiers du site (bibliothèques copiées dans js/vendor/),
+    # aucun script ni gestionnaire on*="" inline -> pas de 'unsafe-inline' ni de CDN.
+    # Styles : CDN (googleapis, cdnjs, jsdelivr, unpkg) + inline (attributs style="").
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 # Cache navigateur. Les pages publiées citent css/js avec ?v=<version> : une publication

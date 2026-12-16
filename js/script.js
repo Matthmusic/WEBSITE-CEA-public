@@ -1308,7 +1308,6 @@ async function loadTeam() {
                             alt="${escapeHtml(fullName)}"
                             loading="lazy"
                             decoding="async"
-                            onerror="this.classList.add('img-error')"
                         >
                         <div class="photo-placeholder" role="img" aria-label="Icône utilisateur ${escapeHtml(fullName)}"><i class="fas fa-user"></i></div>
                     `
@@ -1329,6 +1328,10 @@ async function loadTeam() {
                     </div>
                 </div>`;
             }).join('');
+            // Écouteur plutôt qu'un onerror inline (interdit par la CSP)
+            grid.querySelectorAll('.member-photo-img').forEach((img) => {
+                img.addEventListener('error', () => img.classList.add('img-error'), { once: true });
+            });
             initTeamCascadeAnimations();
         }
     } catch {}
