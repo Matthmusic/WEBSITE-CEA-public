@@ -58,9 +58,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "https://www.chambery-business-airport.com/sites/default/files/inline-images/contact-et-acces.jpg"
+        "images/references/aeroportuaire/contact-et-acces.webp"
       ],
-      "imageUrl": "https://www.chambery-business-airport.com/sites/default/files/inline-images/contact-et-acces.jpg",
+      "imageUrl": "images/references/aeroportuaire/contact-et-acces.webp",
       "id": 1776259606639,
       "updatedAt": "2026-05-06T06:48:09.468Z",
       "latitude": 0,

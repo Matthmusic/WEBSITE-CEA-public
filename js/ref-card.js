@@ -124,7 +124,7 @@ const RefCard = (() => {
           <i class="fas fa-location-dot"></i>
           <span>${esc(site?.name || 'Site non renseigné')}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div class="ref-card-footer-chips">
           ${budget ? `<span class="budget-chip"><i class="fas fa-money-bill-wave"></i> ${esc(budget)}</span>` : ''}
         </div>
       </div>

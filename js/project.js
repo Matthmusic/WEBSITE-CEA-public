@@ -84,7 +84,7 @@ class SimpleGallery {
     document.title = 'Projet introuvable — CEA Ingénierie';
     projContent.innerHTML = `
       <div class="proj-body">
-        <h1 style="color:var(--text-primary);font-size:1.4rem;margin-bottom:0.5rem">Projet introuvable</h1>
+        <h1 class="proj-not-found-title">Projet introuvable</h1>
         <p class="proj-sub">Aucun projet correspondant à cet identifiant.</p>
       </div>`;
     return;

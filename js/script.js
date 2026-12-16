@@ -1168,7 +1168,7 @@ function renderCertifiedPartners(partners, partnerIdsWithProjects = new Set()) {
 
     if (!certified.length) return;
 
-    block.style.display = 'block';
+    block.classList.remove('js-hidden');
     grid.innerHTML = certified.map((p) => {
         const logoSrc = escapeHtml(p.logo);
         const name = escapeHtml(p.name);
@@ -1276,7 +1276,7 @@ async function loadTestimonials() {
         const grid = document.getElementById('temoignagesGrid');
         if (!section || !grid) return;
         grid.innerHTML = data.map((t, i) => `
-            <div class="temoignage-card" style="--card-index:${i % 4}">
+            <div class="temoignage-card">
                 <div class="temoignage-quote-icon"><i class="fas fa-quote-left"></i></div>
                 <p class="temoignage-text">${escapeHtml(t.text)}</p>
                 <div class="temoignage-footer">
@@ -1285,7 +1285,7 @@ async function loadTestimonials() {
                 </div>
             </div>
         `).join('');
-        section.style.display = 'block';
+        section.classList.remove('js-hidden');
     } catch {}
 }
 
@@ -2330,30 +2330,7 @@ function initMapEasterEggs(map) {
         </div>`;
     document.body.appendChild(overlay);
 
-    const style = document.createElement('style');
-    style.textContent = `
-        #easter-egg-overlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,.7); z-index: 99999;
-            align-items: center; justify-content: center;
-        }
-        #easter-egg-overlay.visible { display: flex; }
-        #easter-egg-box {
-            background: #1a1a1a; border: 2px solid var(--primary-orange, #ff9d5c);
-            border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%;
-            text-align: center; position: relative; animation: eggPop .35s cubic-bezier(.16,1,.3,1);
-        }
-        @keyframes eggPop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        #easter-egg-img { max-width: 100%; max-height: 300px; border-radius: 10px; margin-bottom: 1rem; object-fit: cover; }
-        #easter-egg-msg { color: #fff; font-size: 1.2rem; font-weight: 600; margin: 0; }
-        #easter-egg-msg span { color: var(--primary-orange, #ff9d5c); }
-        #easter-egg-close {
-            position: absolute; top: .75rem; right: .75rem;
-            background: none; border: none; color: #aaa; font-size: 1.2rem; cursor: pointer;
-        }
-        #easter-egg-close:hover { color: #fff; }
-    `;
-    document.head.appendChild(style);
+    // Styles de l'overlay : dans css/style.css (« Easter egg carte »), la CSP interdit les <style> injectés
 
     document.getElementById('easter-egg-close').addEventListener('click', () => overlay.classList.remove('visible'));
     overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('visible'); });

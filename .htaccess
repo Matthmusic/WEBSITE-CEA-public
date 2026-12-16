@@ -43,10 +43,11 @@ Options -Indexes
     Header always set X-XSS-Protection "1; mode=block"
 
     # Content Security Policy
-    # Scripts : uniquement des fichiers du site (bibliothèques copiées dans js/vendor/),
-    # aucun script ni gestionnaire on*="" inline -> pas de 'unsafe-inline' ni de CDN.
-    # Styles : CDN (googleapis, cdnjs, jsdelivr, unpkg) + inline (attributs style="").
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    # Tout est servi par le site lui-même (bibliothèques dans js/vendor/ et css/vendor/,
+    # polices Google comprises) : aucun script/style inline ni attribut on*="" / style="".
+    # Seules images externes : tuiles OpenStreetMap de la carte. Les images des références
+    # doivent être sur le site (l'admin télécharge les URL externes en WebP local).
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: blob: https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 # Cache navigateur. Les pages publiées citent css/js avec ?v=<version> : une publication

@@ -34,7 +34,7 @@ const partnerKey = qp.get('partner') || '';
         '<span class="partner-page-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié" data-tooltip="Accord cadre"><span class="ac-iridescent-badge__core">AC</span></span>'
       );
     }
-    box.style.display = '';
+    box.classList.remove('js-hidden');
   }
 
   const flatRefs = Object.keys(references || {}).flatMap((cat) =>

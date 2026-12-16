@@ -27,6 +27,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     reply(405, 'error', 'Méthode non autorisée.');
 }
 
+// Anti-CSRF : n'accepter que les envois faits depuis le site lui-même. Les navigateurs
+// envoient toujours Origin sur un POST ; Referer sert de secours pour les plus anciens.
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin === '' && !empty($_SERVER['HTTP_REFERER'])) {
+    $origin = preg_replace('#^(https?://[^/]+).*$#', '$1', $_SERVER['HTTP_REFERER']);
+}
+if (!in_array(strtolower($origin), ['https://www.cea-ingenierie.fr', 'https://cea-ingenierie.fr'], true)) {
+    reply(403, 'error', 'Requête refusée.');
+}
+
 // Piège à robots : champ invisible pour un humain, rempli par les robots.
 // On répond « succès » pour ne pas leur apprendre à le contourner.
 if (!empty($_POST['website'])) {
