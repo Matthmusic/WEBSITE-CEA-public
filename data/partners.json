@@ -15,7 +15,8 @@
     "slug": "aeroport-lyon",
     "weight": 10,
     "certified": true,
-    "certifiedDescription": ""
+    "certifiedDescription": "",
+    "certifiedOrder": 2
   },
   {
     "id": 3,
@@ -141,7 +142,8 @@
     "slug": "aeroports-de-paris",
     "weight": 10,
     "certified": true,
-    "certifiedDescription": ""
+    "certifiedDescription": "",
+    "certifiedOrder": 1
   },
   {
     "id": 1776346002735,

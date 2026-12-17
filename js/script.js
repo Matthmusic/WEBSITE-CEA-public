@@ -1164,7 +1164,9 @@ function renderCertifiedPartners(partners, partnerIdsWithProjects = new Set()) {
 
     const certified = partners
         .filter((p) => p.certified && p.name && p.logo)
-        .sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name, 'fr'));
+        // Rang choisi dans l'admin (« Ordre des accords-cadres »), puis poids, puis nom
+        .sort((a, b) => (a.certifiedOrder ?? Infinity) - (b.certifiedOrder ?? Infinity)
+            || b.weight - a.weight || a.name.localeCompare(b.name, 'fr'));
 
     if (!certified.length) return;
 
