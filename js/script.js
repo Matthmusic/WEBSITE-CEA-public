@@ -2406,3 +2406,15 @@ function launchConfetti() {
     frame = requestAnimationFrame(draw);
     setTimeout(() => { cancelAnimationFrame(frame); canvas.remove(); }, 4000);
 }
+
+// Illustration « Nos domaines » de nuit : chargée seulement quand le thème sombre est actif
+// (les deux versions sont superposées ; sans ça, le navigateur téléchargeait les deux).
+function loadDarkThemeImages() {
+    if (document.documentElement.getAttribute('data-theme') !== 'dark') return;
+    document.querySelectorAll('img[data-dark-src]').forEach((img) => {
+        img.src = img.dataset.darkSrc;
+        img.removeAttribute('data-dark-src');
+    });
+}
+new MutationObserver(loadDarkThemeImages).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+loadDarkThemeImages();

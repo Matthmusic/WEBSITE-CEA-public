@@ -1,6 +1,9 @@
 # Désactive le listing de répertoire (ex: /data/ affichait la liste des fichiers)
 Options -Indexes
 
+# Adresse inexistante : page 404 aux couleurs du site (au lieu de la page grise d'OVH)
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 

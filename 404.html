@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Servie par OVH pour toute adresse inexistante, à n'importe quelle profondeur : <base> recale les liens -->
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Page introuvable — CEA Ingénierie</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="shortcut icon" href="ico/favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=1.2.14">
+    <link rel="stylesheet" href="css/vendor/fonts/fonts.css?v=1.2.14">
+    <link rel="stylesheet" href="css/vendor/fontawesome/fa-subset.css?v=1.2.14">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" aria-label="Retour à l'accueil">
+                    <img src="ico/CEAON-nav.webp" alt="CEA Ingénierie" class="logo" id="navLogo">
+                </a>
+            </div>
+            <ul class="nav-menu" id="nav-menu-list">
+                <li class="nav-item"><a href="index.html#accueil" class="nav-link">Accueil</a></li>
+                <li class="nav-item"><a href="index.html#domaines" class="nav-link">Domaines</a></li>
+                <li class="nav-item"><a href="index.html#missions" class="nav-link">Missions</a></li>
+                <li class="nav-item"><a href="references.html" class="nav-link">Références</a></li>
+                <li class="nav-item nav-item--dropdown" id="entreprise-dropdown">
+                    <button class="nav-link nav-link--dropdown" aria-expanded="false" aria-haspopup="true">
+                        Notre entreprise <i class="fas fa-chevron-down nav-chevron" aria-hidden="true"></i>
+                    </button>
+                    <ul class="nav-dropdown" role="menu">
+                        <li role="none"><a href="index.html#expertise" class="nav-dropdown-link" role="menuitem">Notre expertise</a></li>
+                        <li role="none"><a href="index.html#equipe" class="nav-dropdown-link" role="menuitem">Notre équipe</a></li>
+                        <li role="none"><a href="index.html#moyens-techniques" class="nav-dropdown-link" role="menuitem">Moyens &amp; outils</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" aria-label="Changer de thème">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="hamburger" aria-controls="nav-menu-list" aria-expanded="false" aria-label="Menu de navigation">
+                    <span class="bar" aria-hidden="true"></span>
+                    <span class="bar" aria-hidden="true"></span>
+                    <span class="bar" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-page-main notfound-main">
+        <div class="container notfound">
+            <p class="notfound-code" aria-hidden="true">4<span>0</span>4</p>
+            <h1>Cette page n'existe pas</h1>
+            <p>Le lien est peut-être ancien, ou la page a été déplacée.</p>
+            <div class="notfound-actions">
+                <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                <a href="references.html" class="btn btn-secondary">Nos références</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="legal-footer-simple">
+        <div class="container">
+            <nav class="footer-nav">
+                <a href="index.html" class="footer-nav-link">Accueil</a>
+                <a href="references.html" class="footer-nav-link">Références</a>
+                <a href="index.html#contact" class="footer-nav-link">Contact</a>
+                <a href="mentions-legales.html" class="footer-nav-link">Mentions légales</a>
+                <a href="politique-de-confidentialite.html" class="footer-nav-link">Politique de confidentialité</a>
+            </nav>
+            <p class="legal-copyright">© 2026 CEA Ingénierie. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/init.js?v=1.2.14"></script>
+    <script src="js/nav.js?v=1.2.14" defer></script>
+</body>
+</html>

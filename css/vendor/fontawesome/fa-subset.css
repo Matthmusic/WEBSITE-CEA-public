@@ -1,0 +1,50 @@
+/* Font Awesome 6.0.0 Free (CC BY 4.0 / SIL OFL 1.1) — réduit aux 45 icônes du site par tools/fa-subset.mjs */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(webfonts/fa-subset.woff2) format("woff2")}
+.fa,.fas,.fa-solid{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;font-family:"Font Awesome 6 Free";font-weight:900}
+.fa-spin{animation:fa-spin 2s linear infinite}@keyframes fa-spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.fa-spin{animation:none}}
+.fa-anchor:before{content:"\f13d"}
+.fa-arrow-right:before{content:"\f061"}
+.fa-arrow-up:before{content:"\f062"}
+.fa-bolt:before{content:"\f0e7"}
+.fa-briefcase:before{content:"\f0b1"}
+.fa-building:before{content:"\f1ad"}
+.fa-bus:before{content:"\f207"}
+.fa-calendar-check:before{content:"\f274"}
+.fa-calendar-day:before{content:"\f783"}
+.fa-certificate:before{content:"\f0a3"}
+.fa-check-circle:before{content:"\f058"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-chevron-left:before{content:"\f053"}
+.fa-chevron-right:before{content:"\f054"}
+.fa-drafting-compass:before{content:"\f568"}
+.fa-envelope:before{content:"\f0e0"}
+.fa-exclamation-circle:before{content:"\f06a"}
+.fa-file-contract:before{content:"\f56c"}
+.fa-folder-open:before{content:"\f07c"}
+.fa-hard-hat:before{content:"\f807"}
+.fa-hospital:before{content:"\f0f8"}
+.fa-hotel:before{content:"\f594"}
+.fa-image:before{content:"\f03e"}
+.fa-images:before{content:"\f302"}
+.fa-industry:before{content:"\f275"}
+.fa-landmark:before{content:"\f66f"}
+.fa-laptop-code:before{content:"\f5fc"}
+.fa-location-dot:before{content:"\f3c5"}
+.fa-map-marker-alt:before{content:"\f3c5"}
+.fa-money-bill-wave:before{content:"\f53a"}
+.fa-moon:before{content:"\f186"}
+.fa-network-wired:before{content:"\f6ff"}
+.fa-paper-plane:before{content:"\f1d8"}
+.fa-parking:before{content:"\f540"}
+.fa-phone:before{content:"\f095"}
+.fa-plane-departure:before{content:"\f5b0"}
+.fa-print:before{content:"\f02f"}
+.fa-quote-left:before{content:"\f10d"}
+.fa-search:before{content:"\f002"}
+.fa-server:before{content:"\f233"}
+.fa-spinner:before{content:"\f110"}
+.fa-store:before{content:"\f54e"}
+.fa-sun:before{content:"\f185"}
+.fa-user:before{content:"\f007"}
+.fa-users:before{content:"\f0c0"}

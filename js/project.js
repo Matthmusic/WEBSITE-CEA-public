@@ -1,5 +1,6 @@
 const qp = new URLSearchParams(location.search);
-const projectKey = qp.get('project') || '';
+// project.html?project=<id>, ou page statique /projets/<slug>.html (<body data-project="<id>">)
+const projectKey = qp.get('project') || document.body.dataset.project || '';
 
 function imageList(reference) {
   if (Array.isArray(reference?.images) && reference.images.length) return reference.images.filter(Boolean);
@@ -59,14 +60,26 @@ class SimpleGallery {
   }
 }
 
+// Ancienne adresse project.html?project=… : le lien canonique désigne la page statique du projet
+// (générée à la publication) ; la page statique porte déjà le sien dans le <head>.
+function setCanonical(pages) {
+  if (document.querySelector('link[rel="canonical"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'canonical';
+  link.href = 'https://www.cea-ingenierie.fr/' + (pages[projectKey] || `project.html?project=${encodeURIComponent(projectKey)}`);
+  document.head.appendChild(link);
+}
+
 (async function init() {
   new SimpleGallery();
 
-  const [partners, sites, references] = await Promise.all([
+  const [partners, sites, references, pages] = await Promise.all([
     fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
     fetch('data/sites.json').then((r) => r.ok ? r.json() : []),
-    fetch('data/references.json').then((r) => r.ok ? r.json() : {})
+    fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
+    fetch('data/project-pages.json').then((r) => r.ok ? r.json() : {}).catch(() => ({}))
   ]);
+  setCanonical(pages);
 
   const flat = Object.keys(references || {}).flatMap((category) =>
     (Array.isArray(references[category]) ? references[category] : []).map((ref) => ({ ...ref, category }))
