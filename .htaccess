@@ -50,7 +50,7 @@ ErrorDocument 404 /404.html
     # polices Google comprises) : aucun script/style inline ni attribut on*="" / style="".
     # Seules images externes : tuiles OpenStreetMap de la carte. Les images des références
     # doivent être sur le site (l'admin télécharge les URL externes en WebP local).
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: blob: https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: blob: https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; connect-src 'self' https://gateway.umami.is; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 # Cache navigateur. Les pages publiées citent css/js avec ?v=<version> : une publication
