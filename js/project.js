@@ -107,7 +107,7 @@ class SimpleGallery {
     : '';
 
   const badgeHtml = partnerCertified
-    ? `<span class="ac-badge-tooltip-wrap proj-logo-badge" data-tooltip="Accord cadre"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><span class="ac-iridescent-badge__core">AC</span></span></span>`
+    ? `<span class="ac-badge-tooltip-wrap proj-logo-badge"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><svg class="ac-badge-check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span class="ac-iridescent-badge__core">Accord-cadre</span></span></span>`
     : '';
 
   const subParts = [site?.name, partner?.name].filter(Boolean);

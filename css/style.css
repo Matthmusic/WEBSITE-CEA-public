@@ -4704,90 +4704,79 @@ section[id] {
 .ref-card-partner-logo > .ac-badge-tooltip-wrap {
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translate(50%, -50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 36;
 }
 
 .ref-card-partner-logo > .ac-badge-tooltip-wrap > .ref-card-certified-badge {
-    --badge-size: 54px;
-    display: block;
+    font-size: 8.5px;
+    padding: 3px 8px 3px 4px;
 }
 
+.ref-card-partner-logo > .ac-badge-tooltip-wrap > .ref-card-certified-badge .ac-badge-check {
+    width: 11px;
+    height: 11px;
+}
+
+/* Badge « accord-cadre » : pastille irisée animée en CSS (remplace l'étoile 3D three.js).
+   Les couleurs holographiques défilent lentement et un reflet la traverse. */
 .ac-iridescent-badge {
-    --badge-size: 63px;
-    width: var(--badge-size);
-    height: var(--badge-size);
-    min-width: var(--badge-size);
-    min-height: var(--badge-size);
-    aspect-ratio: 1 / 1;
     position: relative;
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
-    justify-content: center;
-    clip-path: polygon(50% 0%, 60% 15%, 75% 7%, 80% 23%, 96% 24%, 87% 38%, 100% 50%, 87% 62%, 96% 76%, 80% 77%, 75% 93%, 60% 85%, 50% 100%, 40% 85%, 25% 93%, 20% 77%, 4% 76%, 13% 62%, 0% 50%, 13% 38%, 4% 24%, 20% 23%, 25% 7%, 40% 15%);
-    background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92) 0 12%, transparent 46%),
-        conic-gradient(from 15deg, #76d9ff 0deg, #7cf4e3 55deg, #b5ff8f 110deg, #ffe17f 165deg, #ff8fc4 220deg, #bda4ff 280deg, #76d9ff 360deg);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow:
-        0 8px 18px rgba(82, 54, 173, 0.32),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-        inset 0 -4px 8px rgba(34, 10, 96, 0.36);
-    transform-style: preserve-3d;
-    transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+    gap: 5px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 800 10.5px/1.2 'Inter', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #241a4a;
+    background: linear-gradient(100deg, #76d9ff, #b5a4ff, #ff9fd0, #ffe17f, #7cf4e3, #76d9ff);
+    background-size: 300% 100%;
+    box-shadow: 0 6px 14px -6px rgba(110, 80, 200, 0.6);
+    animation: ac-iris 5s linear infinite;
+    transition: box-shadow 0.28s ease, filter 0.28s ease;
 }
 
 .ac-iridescent-badge::before {
     content: '';
     position: absolute;
-    inset: 16%;
-    clip-path: inherit;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08));
-    mix-blend-mode: screen;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.8) 50%, transparent 70%);
+    transform: translateX(-130%);
+    animation: ac-shine 3s ease-in-out infinite;
     pointer-events: none;
 }
 
 .ac-iridescent-badge__core {
     position: relative;
     z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 56%;
-    height: 56%;
-    border-radius: 50%;
-    font-size: 0.5rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5), rgba(17, 17, 34, 0.86));
-    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.38), 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-.ac-iridescent-badge--three {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    overflow: visible;
+.ac-badge-check {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    flex: none;
 }
 
-.ac-badge-three-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    display: block;
-    pointer-events: none;
-    z-index: 0;
+.ac-badge-check circle { fill: #fff; }
+.ac-badge-check path { fill: none; stroke: #6b4fd1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes ac-iris { to { background-position: 300% 0; } }
+@keyframes ac-shine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-iridescent-badge,
+    .ac-iridescent-badge::before { animation: none; }
 }
 
-.ac-iridescent-badge--three .ac-iridescent-badge__core {
-    z-index: 2;
-    opacity: 0;
-}
+
+
 
 .ac-badge-tooltip-wrap {
     position: relative;
@@ -4847,10 +4836,7 @@ section[id] {
 
 .ref-card-partner-logo:hover .ac-iridescent-badge,
 .certified-partner-card:hover .ac-iridescent-badge {
-    box-shadow:
-        0 12px 24px rgba(76, 50, 164, 0.4),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.58),
-        inset 0 -5px 9px rgba(34, 10, 96, 0.45);
+    box-shadow: 0 8px 18px -6px rgba(110, 80, 200, 0.75);
     filter: saturate(1.15);
 }
 
@@ -5015,9 +5001,8 @@ section[id] {
 .partner-page-certified-badge {
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translate(42%, -42%);
-    --badge-size: 54px;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 4;
 }
 
@@ -5881,8 +5866,9 @@ section[id]:not(#accueil):not(#domaines) {
 .certified-partners-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 220px));
-    gap: 0.9rem;
+    gap: 1.6rem 0.9rem; /* la pastille « accord-cadre » dépasse en haut de chaque carte */
     justify-content: center;
+    padding-top: 0.9rem;
 }
 
 .certified-partner-card {
@@ -5909,14 +5895,13 @@ section[id]:not(#accueil):not(#domaines) {
 .certified-partner-card > .ac-badge-tooltip-wrap {
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translate(50%, -50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 2;
 }
 
 .certified-badge {
-    --badge-size: 68px;
-    display: block;
+    font-size: 11.5px;
 }
 
 .reference-detail-card {
@@ -7130,14 +7115,14 @@ section[id]:not(#accueil) > .container {
 .proj-logo-badge {
     position: absolute;
     top: 0;
-    right: 0;
-    transform: translate(50%, -50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10;
 }
 
 .proj-logo-badge .ref-card-certified-badge {
-    --badge-size: 50px;
-    display: block;
+    font-size: 8.5px;
+    padding: 3px 8px 3px 4px;
 }
 
 .proj-title {

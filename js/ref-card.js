@@ -106,7 +106,7 @@ const RefCard = (() => {
         ${partnerUrl ? `<a class="ref-card-partner-link" href="${esc(partnerUrl)}">` : '<div class="ref-card-partner-link ref-card-partner-link--static">'}
           <div class="ref-card-partner-logo">
             ${resolvedLogo ? `<img src="${esc(resolvedLogo)}" alt="${esc(partner?.name || 'Partenaire')}" loading="eager" fetchpriority="high">` : '<i class="fas fa-building"></i>'}
-            ${partnerCertified ? '<span class="ac-badge-tooltip-wrap" data-tooltip="Accord cadre"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><span class="ac-iridescent-badge__core">AC</span></span></span>' : ''}
+            ${partnerCertified ? '<span class="ac-badge-tooltip-wrap"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><svg class="ac-badge-check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span class="ac-iridescent-badge__core">Accord-cadre</span></span></span>' : ''}
           </div>
           <div class="reference-partner">${esc(partner?.name || 'Partenaire non renseigné')}</div>
         ${partnerUrl ? '</a>' : '</div>'}

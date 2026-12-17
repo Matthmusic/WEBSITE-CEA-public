@@ -1176,7 +1176,7 @@ function renderCertifiedPartners(partners, partnerIdsWithProjects = new Set()) {
         const hasProjects = partnerIdsWithProjects.has(String(p.id));
         const href = `partner.html?partner=${encodeURIComponent(p.slug || p.name)}`;
         const inner = `
-            <span class="ac-badge-tooltip-wrap" data-tooltip="Accord cadre"><div class="certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><span class="ac-iridescent-badge__core">AC</span></div></span>
+            <span class="ac-badge-tooltip-wrap"><div class="certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><svg class="ac-badge-check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span class="ac-iridescent-badge__core">Accord-cadre</span></div></span>
             <div class="certified-partner-logo">
                 <img src="${logoSrc}" alt="${name}" loading="lazy">
             </div>

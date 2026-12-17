@@ -13,8 +13,8 @@
     "name": "Aéroport Lyon",
     "logo": "images/Confiance/AEROPORT DE LYON.png",
     "slug": "aeroport-lyon",
-    "weight": 9,
-    "certified": false,
+    "weight": 10,
+    "certified": true,
     "certifiedDescription": ""
   },
   {
@@ -320,6 +320,24 @@
     "logo": "images/references/partners/le-negresco-1797316721753-0.webp",
     "slug": "le-negresco",
     "weight": 7,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1797502110006,
+    "name": "Aéroport Clermont-Ferrand Auvergne",
+    "logo": "images/references/partners/aeroport-clermont-ferrand-auvergne-1797259729037-0.webp",
+    "slug": "aeroport-clermont-ferrand-auvergne",
+    "weight": 6,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1797502120040,
+    "name": "Hôpital privé Tzanck Mougins",
+    "logo": "images/references/partners/hopital-prive-tzanck-mougins-1797317556431-0.webp",
+    "slug": "hopital-prive-tzanck-mougins",
+    "weight": 5,
     "certified": false,
     "certifiedDescription": ""
   }
