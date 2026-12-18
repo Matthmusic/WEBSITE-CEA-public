@@ -144,11 +144,13 @@ function renderGrid() {
   if (window.gsap) {
     gsap.from(gridEl.querySelectorAll('.ref-card'), {
       opacity: 0,
-      y: 28,
-      duration: 0.5,
-      stagger: 0.055,
-      ease: 'power2.out',
-      clearProps: 'opacity,transform'
+      y: 22,
+      scale: 0.97,
+      filter: 'blur(6px)',
+      duration: 0.75,
+      stagger: 0.07,
+      ease: 'expo.out',
+      clearProps: 'opacity,transform,filter'
     });
   }
 
@@ -197,11 +199,19 @@ class GalleryManager {
 
 document.addEventListener('DOMContentLoaded', async () => {
   new GalleryManager();
-  const [referencesPayload, partnersPayload, sitesPayload] = await Promise.all([
-    fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
-    fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
-    fetch('data/sites.json').then((r) => r.ok ? r.json() : [])
-  ]);
+  let referencesPayload, partnersPayload, sitesPayload;
+  try {
+    [referencesPayload, partnersPayload, sitesPayload] = await Promise.all([
+      fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
+      fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
+      fetch('data/sites.json').then((r) => r.ok ? r.json() : [])
+    ]);
+  } catch {
+    // Sans réseau, les cartes fantômes ne doivent pas rester affichées indéfiniment
+    gridEl.innerHTML = '<p class="references-empty">Les références n\'ont pas pu être chargées. Réessaie dans un instant.</p>';
+    gridEl.removeAttribute('aria-busy');
+    return;
+  }
   refs = normalizeReferences(referencesPayload);
   partners = Array.isArray(partnersPayload) ? partnersPayload : [];
   sites = Array.isArray(sitesPayload) ? sitesPayload : [];
@@ -213,4 +223,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   buildFilterControls();
   renderGrid();
+  gridEl.removeAttribute('aria-busy');
 });

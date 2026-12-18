@@ -196,164 +196,254 @@ class ContactFormManager {
     }
 
     init() {
-        if (this.form) {
-            const shownAt = this.form.querySelector('input[name="form_ts"]');
-            if (shownAt) shownAt.value = String(Date.now());
-            this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-            this.setupFormValidation();
+        if (!this.form) return;
+        const shownAt = this.form.querySelector('input[name="form_ts"]');
+        if (shownAt) shownAt.value = String(Date.now());
+
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.groups = Array.from(this.form.querySelectorAll('.form-group[data-field]'));
+        this.summary = this.form.querySelector('.form-summary');
+        this.serverError = this.form.querySelector('.form-server-error');
+        this.live = this.form.querySelector('.form-live');
+        this.sendBtn = this.form.querySelector('.form-send');
+        this.done = this.form.querySelector('.form-done');
+        this.count = this.form.querySelector('.form-count');
+        // Texte d'aide d'origine de chaque champ, remis en place quand l'erreur est corrigée
+        this.defaultHints = new Map(this.groups.map((g) => [g, Array.from(g.querySelector('.form-hint').childNodes)]));
+
+        this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+        this.form.querySelector('.form-again')?.addEventListener('click', () => this.resetForm());
+        this.setupFormValidation();
+        this.setupCounter();
+    }
+
+    fieldOf(group) {
+        return group.querySelector('input, textarea');
+    }
+
+    // Message qui dit quoi corriger, ou '' si le champ est bon
+    checkField(group) {
+        const value = this.fieldOf(group).value.trim();
+        const rule = group.dataset.field;
+        if (!value) {
+            return {
+                name: 'Indiquez votre nom.',
+                email: 'Indiquez votre adresse email pour qu’on puisse vous répondre.',
+                subject: 'Donnez un sujet en quelques mots.',
+                message: 'Écrivez votre message.'
+            }[rule] || 'Ce champ est requis.';
         }
+        if (rule === 'email') {
+            if (/\s/.test(value)) return 'Il y a une espace dans l’adresse.';
+            if (!value.includes('@')) return 'Il manque le @ dans l’adresse.';
+            const [user, domain = ''] = value.split('@');
+            if (!user) return 'Il manque le début de l’adresse, avant le @.';
+            if (!/^[^\s@]+\.[a-z]{2,}$/i.test(domain)) return 'Il manque la fin de l’adresse, par exemple .fr ou .com.';
+        }
+        if (rule === 'message' && value.length < 15) return 'Quelques mots de plus nous aideront à vous répondre.';
+        return '';
+    }
+
+    showFieldState(group, message, shake = false) {
+        const field = this.fieldOf(group);
+        const hint = group.querySelector('.form-hint');
+        group.classList.toggle('has-error', Boolean(message));
+        group.classList.toggle('is-valid', !message);
+        field.setAttribute('aria-invalid', message ? 'true' : 'false');
+        hint.replaceChildren();
+        if (message) {
+            const errorEl = document.createElement('span');
+            errorEl.className = 'field-error';
+            errorEl.textContent = message;
+            hint.appendChild(errorEl);
+            if (shake && !this.reduceMotion) {
+                group.classList.remove('is-shaking');
+                void group.offsetWidth;
+                group.classList.add('is-shaking');
+            }
+        } else {
+            this.defaultHints.get(group).forEach((n) => hint.appendChild(n));
+        }
+        if (group.dataset.field === 'message' && this.count && !hint.contains(this.count)) hint.appendChild(this.count);
+        this.refreshSummary();
+    }
+
+    // L'encadré récapitulatif suit les corrections : il se met à jour, puis disparaît quand tout est bon
+    refreshSummary() {
+        if (!this.summary || this.summary.hidden) return;
+        const errors = this.groups.filter((g) => g.classList.contains('has-error')).map((g) => [g, g.querySelector('.field-error')?.textContent || '']);
+        if (errors.length) this.showSummary(errors);
+        else this.summary.hidden = true;
+    }
+
+    clearFieldState(group) {
+        group.classList.remove('has-error', 'is-valid', 'is-shaking');
+        this.fieldOf(group).removeAttribute('aria-invalid');
+        const hint = group.querySelector('.form-hint');
+        hint.replaceChildren(...this.defaultHints.get(group));
+        if (group.dataset.field === 'message' && this.count && !hint.contains(this.count)) hint.appendChild(this.count);
+    }
+
+    setupFormValidation() {
+        this.groups.forEach((group) => {
+            const field = this.fieldOf(group);
+            // Vérifié en quittant le champ, seulement s'il a été rempli (pas d'erreur au simple passage)
+            field.addEventListener('blur', () => {
+                if (field.value.trim() || group.classList.contains('has-error')) this.showFieldState(group, this.checkField(group), true);
+            });
+            // L'erreur disparaît dès que la saisie devient correcte
+            field.addEventListener('input', () => {
+                if (group.classList.contains('has-error')) {
+                    if (!this.checkField(group)) this.showFieldState(group, '');
+                } else {
+                    group.classList.remove('is-valid');
+                }
+                if (this.serverError) this.serverError.hidden = true;
+            });
+            group.addEventListener('animationend', () => group.classList.remove('is-shaking'));
+        });
+    }
+
+    setupCounter() {
+        const message = this.form.querySelector('#message');
+        if (!message || !this.count) return;
+        let warned = false;
+        this.updateCount = () => {
+            const n = message.value.length;
+            const near = n > 4500;
+            this.count.textContent = `${n} / 5000`;
+            this.count.classList.toggle('is-near', near);
+            if (near && !warned) this.announce(`Plus que ${5000 - n} caractères disponibles.`);
+            warned = near;
+        };
+        message.addEventListener('input', this.updateCount);
+    }
+
+    announce(text) {
+        if (!this.live) return;
+        this.live.textContent = '';
+        window.requestAnimationFrame(() => { this.live.textContent = text; });
+    }
+
+    showSummary(errors) {
+        this.summary.replaceChildren();
+        const title = document.createElement('p');
+        title.className = 'form-summary-title';
+        title.textContent = errors.length > 1 ? `${errors.length} champs sont à corriger :` : '1 champ est à corriger :';
+        const list = document.createElement('ul');
+        errors.forEach(([group, message]) => {
+            const field = this.fieldOf(group);
+            const label = group.querySelector('label').textContent;
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = `#${field.id}`;
+            link.textContent = `${label} : ${message}`;
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                field.focus();
+            });
+            item.appendChild(link);
+            list.appendChild(item);
+        });
+        this.summary.append(title, list);
+        this.summary.hidden = false;
+    }
+
+    wait(ms) {
+        return new Promise((resolve) => window.setTimeout(resolve, this.reduceMotion ? 0 : ms));
     }
 
     async handleSubmit(e) {
         e.preventDefault();
+        if (this.sendBtn.disabled) return;
 
-        // Validate all fields
-        const inputs = this.form.querySelectorAll('input, textarea');
-        let isFormValid = true;
-        inputs.forEach(input => {
-            if (!this.validateField(input)) {
-                isFormValid = false;
-            }
+        const errors = this.groups.map((g) => [g, this.checkField(g)]).filter(([, m]) => m);
+        this.groups.forEach((g) => this.showFieldState(g, this.checkField(g), true));
+        if (errors.length) {
+            this.showSummary(errors);
+            this.announce(`${errors.length} champ${errors.length > 1 ? 's' : ''} à corriger.`);
+            this.fieldOf(errors[0][0]).focus();
+            return;
+        }
+        this.summary.hidden = true;
+        this.serverError.hidden = true;
+
+        // Le bouton raconte l'envoi : l'avion s'envole, attente, puis coche
+        this.sendBtn.disabled = true;
+        this.sendBtn.classList.add('is-flying');
+        this.announce('Envoi du message en cours.');
+        const flight = this.wait(450).then(() => {
+            this.sendBtn.classList.remove('is-flying');
+            this.sendBtn.classList.add('is-loading');
         });
 
-        if (!isFormValid) return;
-
-        // Show loading state
-        const submitBtn = this.form.querySelector('button[type="submit"]');
-        const originalChildren = Array.from(submitBtn.childNodes).filter(n => !n.classList?.contains('ripple'));
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
-        submitBtn.disabled = true;
-
+        let outcome;
         try {
-            const formData = new FormData(this.form);
             const response = await fetch(this.form.action, {
                 method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                body: new FormData(this.form),
+                headers: { 'Accept': 'application/json' }
             });
-
             const result = await response.json();
-
-            if (response.ok) {
-                this.showSuccessMessage();
-                this.form.reset();
-                // Effacer les messages d'erreur des champs après succès
-                inputs.forEach(input => this.clearFieldError(input));
-            } else {
-                // Affiche l'erreur renvoyée par le serveur PHP
-                this.showErrorMessage(result.message || 'Une erreur serveur est survenue.');
-            }
-
+            outcome = response.ok ? { ok: true } : { ok: false, message: result.message || 'Une erreur serveur est survenue.' };
         } catch (error) {
             console.error('Erreur lors de l\'envoi du formulaire:', error);
-            this.showErrorMessage('Impossible de contacter le serveur. Veuillez réessayer.');
-        } finally {
-            submitBtn.innerHTML = '';
-            originalChildren.forEach(n => submitBtn.appendChild(n));
-            submitBtn.disabled = false;
+            outcome = { ok: false, message: 'Le message n’a pas pu partir : le serveur ne répond pas.' };
         }
-    }
+        await flight;
+        this.sendBtn.classList.remove('is-loading');
 
-    setupFormValidation() {
-        const inputs = this.form.querySelectorAll('input, textarea');
-
-        inputs.forEach(input => {
-            input.addEventListener('blur', () => this.validateField(input));
-            input.addEventListener('input', () => this.clearFieldError(input));
-        });
-    }
-
-    validateField(field) {
-        const value = field.value.trim();
-        let isValid = true;
-        let errorMessage = '';
-
-        // Remove existing error
-        this.clearFieldError(field);
-
-        // Validation rules
-        if (field.hasAttribute('required') && !value) {
-            isValid = false;
-            errorMessage = 'Ce champ est requis';
-        } else if (field.type === 'email' && value && !this.isValidEmail(value)) {
-            isValid = false;
-            errorMessage = 'Veuillez entrer une adresse email valide';
+        if (!outcome.ok) {
+            // Le texte saisi reste en place ; on propose le téléphone en secours
+            this.showServerError(outcome.message);
+            this.sendBtn.disabled = false;
+            return;
         }
 
-        if (!isValid) {
-            this.showFieldError(field, errorMessage);
-        }
-
-        return isValid;
+        this.sendBtn.classList.add('is-done');
+        this.announce('Message envoyé.');
+        await this.wait(700);
+        this.showSuccessMessage();
     }
 
-    showFieldError(field, message) {
-        field.closest('.form-group').classList.add('has-error');
-
-        // Create error message element
-        const errorEl = document.createElement('div');
-        errorEl.className = 'field-error';
-        errorEl.textContent = message;
-
-        field.parentNode.appendChild(errorEl);
-    }
-
-    clearFieldError(field) {
-        field.closest('.form-group').classList.remove('has-error');
-        const errorEl = field.parentNode.querySelector('.field-error');
-        if (errorEl) {
-            errorEl.remove();
-        }
-    }
-
-    isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
+    showServerError(message) {
+        this.serverError.replaceChildren();
+        const text = document.createElement('p');
+        text.textContent = `${message} Votre texte est conservé : réessayez dans un instant ou appelez-nous au `;
+        const phone = document.createElement('a');
+        phone.href = 'tel:+33493872517';
+        phone.textContent = '04 93 87 25 17';
+        text.append(phone, '.');
+        this.serverError.appendChild(text);
+        this.serverError.hidden = false;
     }
 
     showSuccessMessage() {
-        const rawName = this.form.querySelector('#name').value.trim() || 'Mr/Mme';
-
-        const successDiv = document.createElement('div');
-        successDiv.className = 'success-message';
-        successDiv.innerHTML = `
-            <i class="fas fa-check-circle"></i>
-            <div class="success-content">
-                <strong></strong>
-                <p>Merci de nous avoir contactés !</p>
-                <p>Nous reviendrons très vite vers vous.</p>
-                <p>Bonne journée,<br><em>L'équipe CEA Ingénierie</em></p>
-            </div>
-        `;
-        successDiv.querySelector('strong').textContent = `Bonjour ${rawName},`;
-
-        this.form.insertBefore(successDiv, this.form.firstChild);
-
-        this.launchConfetti();
-
-        // Remove success message after 5 seconds
-        setTimeout(() => {
-            successDiv.remove();
-        }, 5000);
+        const name = this.form.querySelector('#name').value.trim();
+        const title = this.done.querySelector('.form-done-title');
+        title.textContent = name ? `Bonjour ${name},` : 'Bonjour,';
+        this.done.hidden = false;
+        void this.done.offsetWidth;
+        this.done.classList.add('is-shown');
+        this.form.classList.add('is-sent');
+        title.focus({ preventScroll: true });
+        if (!this.reduceMotion) this.launchConfetti();
     }
 
-    showErrorMessage(message = 'Une erreur est survenue. Veuillez réessayer.') {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'error-message';
-        const icon = document.createElement('i');
-        icon.className = 'fas fa-exclamation-circle';
-        const text = document.createTextNode(' ' + message);
-        errorDiv.appendChild(icon);
-        errorDiv.appendChild(text);
-
-        this.form.insertBefore(errorDiv, this.form.firstChild);
-
-        // Remove error message after 5 seconds
-        setTimeout(() => {
-            errorDiv.remove();
-        }, 5000);
+    resetForm() {
+        this.form.reset();
+        this.updateCount?.();
+        this.groups.forEach((g) => this.clearFieldState(g));
+        this.summary.hidden = true;
+        this.serverError.hidden = true;
+        this.sendBtn.classList.remove('is-done');
+        this.sendBtn.disabled = false;
+        this.done.classList.remove('is-shown');
+        this.done.hidden = true;
+        this.form.classList.remove('is-sent');
+        const shownAt = this.form.querySelector('input[name="form_ts"]');
+        if (shownAt) shownAt.value = String(Date.now());
+        this.form.querySelector('#name').focus({ preventScroll: true });
     }
 
     launchConfetti() {
@@ -809,10 +899,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const glow = document.createElement('div');
     glow.id = 'cursor-glow';
     document.body.appendChild(glow);
+    let glowX = 0, glowY = 0, glowFrame = 0;
     document.addEventListener('mousemove', (e) => {
-        glow.style.left = `${e.clientX}px`;
-        glow.style.top  = `${e.clientY}px`;
-    });
+        glowX = e.clientX; glowY = e.clientY;
+        if (glowFrame) return;
+        glowFrame = requestAnimationFrame(() => {
+            glowFrame = 0;
+            glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+        });
+    }, { passive: true });
 
     fetch('data/version.json').then(r => r.json()).then(d => {
         console.log(`🚀 CEA Ingénierie website loaded successfully! — v${d.version}`);
@@ -1319,14 +1414,14 @@ async function loadTeam() {
                     <div class="member-photo-shell team-anim-photo">
                         <div class="member-shape team-anim-shape" aria-hidden="true"></div>
                         <div class="member-photo">${photoHtml}</div>
-                        <div class="member-text-overlay team-anim-name">
-                            <div class="member-name-overlay">
-                                <span class="member-firstname">${escapeHtml(m.firstName || '')}</span>
-                                <span class="member-lastname">${escapeHtml(m.lastName || '')}</span>
-                            </div>
-                            <p class="member-role team-anim-role">${escapeHtml(m.role || '')}</p>
-                            ${m.description ? `<p class="member-description-overlay">${escapeHtml(m.description)}</p>` : ''}
-                        </div>
+                        ${m.description ? `<p class="member-description-overlay">${escapeHtml(m.description)}</p>` : ''}
+                    </div>
+                    <div class="member-caption team-anim-name">
+                        <p class="member-name">
+                            <span class="member-firstname">${escapeHtml(m.firstName || '')}</span>
+                            <span class="member-lastname">${escapeHtml(m.lastName || '')}</span>
+                        </p>
+                        <p class="member-role team-anim-role">${escapeHtml(m.role || '')}</p>
                     </div>
                 </div>`;
             }).join('');
@@ -2161,21 +2256,45 @@ function initializeStatsCounter() {
 
         const prefix = element.getAttribute('data-prefix') || '';
         const suffix = element.getAttribute('data-suffix') || '';
-        const duration = 2000; // 2 seconds
-        const increment = target / (duration / 16); // 60fps
-        let current = 0;
+        const finalText = prefix + target + suffix;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            element.textContent = finalText;
+            return;
+        }
 
-        const updateCounter = () => {
-            current += increment;
-            if (current < target) {
-                element.textContent = prefix + Math.floor(current) + suffix;
-                requestAnimationFrame(updateCounter);
-            } else {
-                element.textContent = prefix + target + suffix;
-            }
+        // Compteur à rouleaux : chaque chiffre tourne d'un tour complet, les unités après les dizaines
+        element.setAttribute('aria-label', finalText);
+        element.textContent = '';
+        element.classList.add('odo');
+        const affix = (text) => {
+            const span = document.createElement('span');
+            span.className = 'odo-affix';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = text;
+            element.appendChild(span);
         };
-
-        updateCounter();
+        if (prefix) affix(prefix);
+        const digits = String(target).split('');
+        const wheels = digits.map((digit, k) => {
+            const wheel = document.createElement('span');
+            wheel.className = 'odo-digit';
+            wheel.setAttribute('aria-hidden', 'true');
+            const strip = document.createElement('span');
+            for (let n = 0; n < 20; n++) {
+                const figure = document.createElement('i');
+                figure.textContent = String(n % 10);
+                strip.appendChild(figure);
+            }
+            wheel.appendChild(strip);
+            wheel.style.setProperty('--k', digits.length - 1 - k);
+            wheel.style.setProperty('--d', 0);
+            element.appendChild(wheel);
+            return [wheel, Number(digit)];
+        });
+        if (suffix) affix(suffix);
+        void element.offsetWidth;
+        element.classList.add('odo--run');
+        wheels.forEach(([wheel, digit]) => wheel.style.setProperty('--d', 10 + digit));
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -2312,6 +2431,22 @@ function addScrollToTopButton() {
     callBtn.setAttribute('aria-label', 'Appeler CEA Ingénierie');
 
     document.body.appendChild(callBtn);
+
+    // Sonnerie ponctuelle : une première fois après 6 s, puis toutes les 20 s, jusqu'à ce qu'on le touche
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ring = () => {
+            if (document.hidden) return;
+            callBtn.classList.remove('is-ringing');
+            void callBtn.offsetWidth;
+            callBtn.classList.add('is-ringing');
+        };
+        let ringTimer = window.setTimeout(function next() {
+            ring();
+            ringTimer = window.setTimeout(next, 20000);
+        }, 6000);
+        callBtn.addEventListener('animationend', () => callBtn.classList.remove('is-ringing'));
+        callBtn.addEventListener('pointerdown', () => window.clearTimeout(ringTimer), { once: true });
+    }
 }
 
 const EASTER_EGGS = [

@@ -24,50 +24,6 @@
     },
     {
       "category": "aeroportuaire",
-      "title": "Modernisation du système de contrôle d'accès et de vidéo surveillance",
-      "description": "MOE - Conception et suivi de chantier des travaux de modernisation du système de contrôle d'accès et de vidéo surveillance de l'aéroport Toulon Hyères",
-      "partnerId": "3",
-      "siteId": "1776427473248",
-      "weight": 5,
-      "date": "2026-04-17",
-      "endDate": "",
-      "address": "Aéroport, Hyères, Toulon, Var, Provence-Alpes-Côte d'Azur, France métropolitaine, 83400, France",
-      "budgetAmount": 400000,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp"
-      ],
-      "imageUrl": "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp",
-      "id": 1776427620265,
-      "updatedAt": "2026-04-30T09:08:00.549Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "category": "aeroportuaire",
-      "title": "Restructuration du système de contrôle d'accès et de vidéosurveillance",
-      "description": "MOE - Restructuration complète du système de contrôle d'accès et de vidéosurveillance",
-      "partnerId": "1776348471571",
-      "siteId": "1776342303373",
-      "weight": 5,
-      "date": "2025-01",
-      "endDate": "",
-      "address": "Aéroport, D 17, Voglans, Chambéry, Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 73420, France",
-      "budgetAmount": 400000,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/aeroportuaire/contact-et-acces.webp"
-      ],
-      "imageUrl": "images/references/aeroportuaire/contact-et-acces.webp",
-      "id": 1776259606639,
-      "updatedAt": "2026-05-06T06:48:09.468Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "category": "aeroportuaire",
       "title": "Remplacement du TGBT P6 du terminal 1",
       "description": "MOE - Travaux de remplacement du TGBT P6 du terminal 1 de l'aéroport Nice Côte d'Azur.",
       "partnerId": "1",
@@ -107,28 +63,6 @@
       "imageUrl": "images/references/aeroportuaire/travaux-de-creation-d-un-poste-d-acces-routier-et--1776853929647.webp",
       "id": 1776853929647,
       "updatedAt": "2026-12-14T13:41:49.806Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "category": "aeroportuaire",
-      "title": "Déploiement de solutions PCA",
-      "description": "AUDIT - Déploiement de solutions PCA.",
-      "partnerId": "1777583288814",
-      "siteId": "1777583344884",
-      "weight": 6,
-      "date": "2026-02",
-      "endDate": "",
-      "address": "ibis budget Luxembourg Aéroport, Route de Trèves, Gréngewald, Niederanven, Canton Luxembourg, 2632, Luxembourg",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp"
-      ],
-      "imageUrl": "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp",
-      "id": 1779094381499,
-      "updatedAt": "2026-12-14T13:41:49.971Z",
       "latitude": 0,
       "longitude": 0
     },
@@ -217,7 +151,69 @@
       ],
       "imageUrl": "images/references/aeroportuaire/images.webp",
       "id": "1776175141867",
-      "updatedAt": "2026-12-16T14:46:55.879Z"
+      "updatedAt": "2026-12-16T14:46:55.879Z",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "category": "aeroportuaire",
+      "title": "Déploiement de solutions PCA",
+      "description": "AUDIT - Déploiement de solutions PCA.",
+      "partnerId": "1777583288814",
+      "siteId": "1777583344884",
+      "weight": 6,
+      "date": "2026-02",
+      "endDate": "2026-05",
+      "address": "ibis budget Luxembourg Aéroport, Route de Trèves, Gréngewald, Niederanven, Canton Luxembourg, 2632, Luxembourg",
+      "budgetAmount": 0,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp"
+      ],
+      "imageUrl": "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp",
+      "id": 1779094381499,
+      "updatedAt": "2026-12-18T07:14:14.757Z"
+    },
+    {
+      "category": "aeroportuaire",
+      "title": "Restructuration du système de contrôle d'accès et de vidéosurveillance",
+      "description": "MOE - Restructuration complète du système de contrôle d'accès et de vidéosurveillance",
+      "partnerId": "1776348471571",
+      "siteId": "1776342303373",
+      "weight": 5,
+      "date": "2025-01",
+      "endDate": "2026-07",
+      "address": "Aéroport, D 17, Voglans, Chambéry, Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 73420, France",
+      "budgetAmount": 400000,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/aeroportuaire/contact-et-acces.webp"
+      ],
+      "imageUrl": "images/references/aeroportuaire/contact-et-acces.webp",
+      "id": 1776259606639,
+      "updatedAt": "2026-12-18T07:14:40.887Z"
+    },
+    {
+      "category": "aeroportuaire",
+      "title": "Modernisation du système de contrôle d'accès et de vidéo surveillance",
+      "description": "MOE - Conception et suivi de chantier des travaux de modernisation du système de contrôle d'accès et de vidéo surveillance de l'aéroport Toulon Hyères",
+      "partnerId": "3",
+      "siteId": "1776427473248",
+      "weight": 5,
+      "date": "2026-04",
+      "endDate": "2026-07",
+      "address": "Aéroport, Hyères, Toulon, Var, Provence-Alpes-Côte d'Azur, France métropolitaine, 83400, France",
+      "budgetAmount": 400000,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp"
+      ],
+      "imageUrl": "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp",
+      "id": 1776427620265,
+      "updatedAt": "2026-12-18T07:17:45.434Z"
     }
   ],
   "portuaire": [
@@ -296,8 +292,8 @@
       "partnerId": "10",
       "siteId": "1776342303375",
       "weight": 5,
-      "date": "2023-10-15",
-      "endDate": "",
+      "date": "2023-10",
+      "endDate": "2024-10",
       "address": "Polyclinique Saint-George, 2, Avenue de Rimiez, Vallon des Fleurs, Rimiez, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06730, France",
       "budgetAmount": 0,
       "budgetCurrency": "EUR",
@@ -307,9 +303,7 @@
       ],
       "imageUrl": "images/references/hospitalier/installation-electrique-et-gtb-de-la-clinique-sain-1702000002.webp",
       "id": "1702000002",
-      "updatedAt": "2026-12-14T13:41:49.851Z",
-      "latitude": 0,
-      "longitude": 0
+      "updatedAt": "2026-12-18T07:18:18.755Z"
     }
   ],
   "public": [
@@ -444,8 +438,8 @@
       "imageUrl": "images/references/hotellerie/3-14-cannes.webp",
       "id": 1776259427110,
       "updatedAt": "2026-12-15T09:47:52.632Z",
-      "latitude": null,
-      "longitude": null
+      "latitude": 0,
+      "longitude": 0
     }
   ],
   "commerces": [

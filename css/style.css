@@ -7315,3 +7315,844 @@ section[id]:not(#accueil) > .container {
 .notfound h1 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin: 0; color: var(--text-primary); }
 .notfound p { margin: 0; color: var(--text-secondary); max-width: 40ch; }
 .notfound-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 0.8rem; }
+
+/* ==========================================================================
+   Effets « courant » (js/effects.js) : jauge de lecture, titres câblés, frise des missions
+   ========================================================================== */
+.nav-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--primary-orange), var(--primary-orange-dark));
+  box-shadow: 0 0 8px rgba(255, 157, 92, 0.7);
+  pointer-events: none;
+}
+.nav-progress.is-idle { display: none; }
+
+.wire-header .wire-word { display: inline-block; }
+.wire-header:not(.is-wired) .wire-word { opacity: 0; transform: translateY(45%); }
+.wire-header:not(.is-wired) .section-title::after { transform: scaleX(0); }
+.wire-header:not(.is-wired) .section-subtitle { opacity: 0; }
+.wire-header.is-wired .wire-word {
+  animation: wire-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.wire-header.is-wired .section-title::after { animation: wire-draw 0.6s 0.3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.wire-header.is-wired .section-title::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, #ffd27a 45%, rgba(255, 157, 92, 0) 70%);
+  pointer-events: none;
+  animation: wire-spark 0.6s 0.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.wire-header.is-wired .section-subtitle { animation: wire-fade 0.6s 0.75s both; }
+@keyframes wire-rise { from { opacity: 0; transform: translateY(45%); } to { opacity: 1; transform: none; } }
+@keyframes wire-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes wire-spark {
+  0% { transform: translateX(-40px); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { transform: translateX(40px); opacity: 0; }
+}
+@keyframes wire-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.timeline-current {
+  position: absolute;
+  top: 0;
+  left: 31px;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--primary-orange), var(--primary-orange-dark));
+  box-shadow: 0 0 10px rgba(255, 157, 92, 0.6);
+  z-index: 1;
+  pointer-events: none;
+}
+.timeline-current.is-flowing::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, #ffd27a 45%, rgba(255, 157, 92, 0) 70%);
+  animation: timeline-spark 0.35s infinite alternate;
+}
+@keyframes timeline-spark { to { transform: scale(1.5); opacity: 0.7; } }
+.timeline-item.is-lit .timeline-icon {
+  border-color: var(--primary-orange);
+  background: var(--primary-orange);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 157, 92, 0.18);
+}
+@media (max-width: 768px) {
+  .timeline-current { left: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-current.is-flowing::after { animation: none; }
+}
+
+/* ==========================================================================
+   Équipe : nom et fonction sous la photo, forme et portrait qui réagissent au survol
+   ========================================================================== */
+.member-shape { transition: border-radius 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.member-photo { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.team-member:hover .member-shape,
+.team-member:focus-within .member-shape {
+  border-radius: 42% 58% 38% 62% / 58% 40% 60% 42%;
+  transform: rotate(-17deg) scale(1.05);
+}
+.team-member:hover .member-photo { transform: translateY(-8px) scale(1.03); }
+.member-photo-shell > .member-description-overlay {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: auto;
+  z-index: 5;
+}
+.member-caption { text-align: center; display: grid; gap: 0.15rem; }
+.member-name {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+.member-name .member-firstname,
+.member-name .member-lastname { display: inline; }
+.member-caption .member-role {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  text-shadow: none;
+  color: var(--primary-orange-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .member-shape, .member-photo { transition: none; }
+}
+
+/* ==========================================================================
+   Page projet : autres projets (même site, même secteur) et projet précédent / suivant
+   ========================================================================== */
+.proj-related { margin-top: 3.5rem; display: grid; gap: 2.5rem; }
+.proj-related-group h2 { font-size: 1.45rem; margin: 0 0 1.1rem; color: var(--text-primary); }
+.proj-related .ref-content[data-project-url] { cursor: pointer; }
+.proj-pager { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+.proj-pager a {
+  display: grid;
+  gap: 0.25rem;
+  max-width: calc(50% - 0.5rem);
+  padding: 0.9rem 1.25rem;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.proj-pager a:hover { border-color: var(--primary-orange); transform: translateY(-2px); }
+.proj-pager small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-orange-dark);
+}
+.proj-pager .proj-pager-next { margin-left: auto; text-align: right; }
+@media (max-width: 640px) {
+  .proj-pager a { max-width: 100%; flex: 1 1 100%; }
+}
+
+/* Cartes références sur écran large : photo sur 44 % de la carte au lieu de 34 %,
+   ce qui supprime le grand blanc sous la description */
+@media (min-width: 1200px) {
+  .ref-card .ref-image { height: 44%; }
+  .references .ref-content { height: 56%; }
+}
+
+/* Frise : le trait passe derrière les icônes (les étapes animées par AOS forment leur propre empilement) */
+.timeline-item { z-index: 1; }
+.timeline-current { z-index: 0; }
+
+/* ==========================================================================
+   Grilles de cartes (Références, partenaire, site, autres projets) :
+   hauteur selon le contenu au lieu du format 4/5 imposé, qui forçait une largeur
+   minimale (débordement à droite, bas de carte coupé entre 1000 et 1100 px et vers 600 px)
+   ========================================================================== */
+.references-page-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .references-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .references-page-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.references-page-grid .ref-card {
+    aspect-ratio: auto;
+}
+
+.references-page-grid .ref-card .ref-image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    flex: none;
+}
+
+.references-page-grid .ref-content {
+    min-height: 0;
+    padding-bottom: 1rem;
+}
+
+.references-page-grid .ref-card-bottom {
+    min-height: 0;
+    padding-top: 0.9rem;
+}
+
+/* Page Références : l'espacement générique des sections s'ajoutait sous les filtres */
+.references-page-main > .container > section {
+    padding: 0;
+}
+
+/* Début + fin sur une carte étroite : la fin passe à la ligne au lieu de dépasser */
+.references-page-grid .ref-card-dates {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+
+/* Téléphone : les trois filtres empilés à la même largeur */
+@media (max-width: 600px) {
+    .references-page-filters .cselect {
+        width: 100%;
+        max-width: 340px;
+        min-width: 0;
+    }
+}
+
+/* ==========================================================================
+   Fluidité : le fond de page « fixed » forçait le navigateur à repeindre tout l'écran
+   à chaque pixel de défilement. Même rendu avec un calque fixe peint une seule fois.
+   ========================================================================== */
+body,
+.references-page-body {
+    background-attachment: scroll;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--page-background);
+    pointer-events: none;
+}
+
+/* Halo du curseur : déplacé par transform (script.js), plus par left/top */
+#cursor-glow {
+    left: -160px;
+    top: -160px;
+    transform: none;
+}
+
+/* Transitions limitées à ce qui bouge réellement (au lieu de « all ») */
+.btn,
+.bento-card,
+.timeline-icon,
+.timeline-content {
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity, filter;
+}
+
+/* ==========================================================================
+   Apparitions en cascade : départ plus proche, léger flou qui se dissipe, fin très douce
+   (surcharge aos.css, chargé après : sélecteurs doublés pour l'emporter, ceux d'arrivée restent plus forts)
+   ========================================================================== */
+[data-aos^=fade][data-aos^=fade][data-aos^=fade] {
+    transition-property: opacity, transform, filter;
+    filter: blur(6px);
+}
+[data-aos][data-aos][data-aos] {
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-aos=fade-up][data-aos=fade-up] { transform: translate3d(0, 24px, 0) scale(0.98); }
+[data-aos=fade-right][data-aos=fade-right] { transform: translate3d(-32px, 0, 0); }
+[data-aos=fade-left][data-aos=fade-left] { transform: translate3d(32px, 0, 0); }
+[data-aos^=fade][data-aos^=fade][data-aos^=fade].aos-animate {
+    filter: none;
+}
+
+/* ==========================================================================
+   Chiffres clés : compteur à rouleaux (script.js, initializeStatsCounter)
+   ========================================================================== */
+.stat-number.odo { line-height: 1; white-space: nowrap; }
+.odo-affix,
+.odo-digit { display: inline-block; vertical-align: top; }
+.odo-digit {
+    height: 1em;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.odo-digit > span {
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(0, calc(var(--d) * -1em), 0);
+}
+.odo-digit > span > i { font-style: normal; height: 1em; display: block; }
+.odo--run .odo-digit > span {
+    transition: transform 1.9s cubic-bezier(0.16, 1.12, 0.3, 1);
+    transition-delay: calc(var(--k) * 110ms);
+}
+
+/* ==========================================================================
+   Boutons d'action aimantés (effects.js) : « translate » s'ajoute au transform du survol
+   ========================================================================== */
+.btn.btn-magnetic {
+    translate: var(--mx, 0px) var(--my, 0px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), translate 0.6s cubic-bezier(0.2, 1.4, 0.3, 1),
+        box-shadow 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+}
+.btn.btn-magnetic.is-pulled {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), translate 0.12s linear,
+        box-shadow 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+}
+.btn-magnetic > span,
+.btn-magnetic > i {
+    translate: var(--tx, 0px) var(--ty, 0px);
+    transition: translate 0.6s cubic-bezier(0.2, 1.4, 0.3, 1);
+}
+.btn-magnetic.is-pulled > span,
+.btn-magnetic.is-pulled > i {
+    transition: translate 0.12s linear;
+}
+.btn-magnetic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 50%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+.btn-magnetic:hover::before,
+.btn-magnetic:focus-visible::before {
+    animation: btn-sweep 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes btn-sweep { to { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+    .btn-magnetic:hover::before,
+    .btn-magnetic:focus-visible::before { animation: none; }
+}
+
+/* ==========================================================================
+   Menu sur téléphone : le panneau descend en rideau, les rubriques arrivent l'une après l'autre
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-menu {
+        clip-path: inset(0 0 100% 0 round 16px);
+        transition: clip-path 0.45s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.2s ease, visibility 0.45s;
+    }
+    .nav-menu.active {
+        clip-path: inset(0 0 0 0 round 16px);
+    }
+    .nav-menu > .nav-item {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .nav-menu.active > .nav-item {
+        opacity: 1;
+        transform: none;
+    }
+    .nav-menu.active > .nav-item:nth-child(1) { transition-delay: 0.12s; }
+    .nav-menu.active > .nav-item:nth-child(2) { transition-delay: 0.17s; }
+    .nav-menu.active > .nav-item:nth-child(3) { transition-delay: 0.22s; }
+    .nav-menu.active > .nav-item:nth-child(4) { transition-delay: 0.27s; }
+    .nav-menu.active > .nav-item:nth-child(5) { transition-delay: 0.32s; }
+    .nav-menu.active > .nav-item:nth-child(6) { transition-delay: 0.37s; }
+    .bar { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, background-color 0.3s; }
+}
+
+/* ==========================================================================
+   Bouton d'appel : sonne ponctuellement (script.js) au lieu d'en continu
+   ========================================================================== */
+.floating-call-btn {
+    animation: none;
+}
+.floating-call-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #00b894;
+    opacity: 0;
+    pointer-events: none;
+}
+.floating-call-btn.is-ringing {
+    animation: call-ring 1.3s ease-in-out;
+}
+.floating-call-btn.is-ringing::before {
+    animation: call-wave 1.3s ease-out;
+}
+@keyframes call-ring {
+    0%, 100% { transform: rotate(0); box-shadow: 0 4px 20px rgba(0, 184, 148, 0.4); }
+    10% { transform: rotate(-14deg) scale(1.06); }
+    20% { transform: rotate(12deg) scale(1.06); }
+    30% { transform: rotate(-9deg) scale(1.06); }
+    40% { transform: rotate(6deg) scale(1.03); }
+    50% { transform: rotate(0); box-shadow: 0 0 0 14px rgba(0, 184, 148, 0); }
+}
+@keyframes call-wave {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.9); opacity: 0; }
+}
+
+/* ==========================================================================
+   Cartes de domaines éclairées sous la souris (effects.js)
+   ========================================================================== */
+.domain-card.is-lightable,
+.domain-services-card.is-lightable {
+    position: relative;
+    isolation: isolate;
+}
+.is-lightable::before,
+.is-lightable::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.is-lightable::before {
+    padding: 1.5px;
+    background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), var(--primary-orange), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.is-lightable::after {
+    z-index: -1;
+    background: radial-gradient(300px circle at var(--lx, 50%) var(--ly, 50%), rgba(255, 157, 92, 0.12), transparent 60%);
+}
+.is-lightable.is-lit::before,
+.is-lightable.is-lit::after {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Bouton de thème : soleil qui se change en lune (SVG ajouté par effects.js)
+   ========================================================================== */
+.theme-toggle--svg > i { display: none; }
+.theme-icon { width: 22px; height: 22px; overflow: visible; }
+.theme-icon-core {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-icon-bite {
+    transform: translate(26px, -22px);
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.theme-icon-rays {
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    fill: none;
+    transform-origin: 20px 20px;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+}
+[data-theme="dark"] .theme-icon-core { transform: scale(1.45); }
+[data-theme="dark"] .theme-icon-bite { transform: translate(7px, -6px); }
+[data-theme="dark"] .theme-icon-rays { transform: rotate(90deg) scale(0.4); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu,
+    .nav-menu > .nav-item,
+    .theme-icon-core,
+    .theme-icon-bite,
+    .theme-icon-rays { transition: none; }
+}
+
+/* ==========================================================================
+   Page 404 : le 0 est une prise murale, la fiche pend à côté et se rebranche
+   au survol de « Retour à l'accueil »
+   ========================================================================== */
+.notfound-plug { width: min(380px, 88vw); height: auto; overflow: hidden; }
+.notfound-plug text { font: 800 120px 'Outfit', sans-serif; fill: var(--text-primary); }
+.nf-socket { fill: var(--bg-card-solid); stroke: var(--border-color); stroke-width: 6; transition: stroke 0.4s ease, filter 0.4s ease; }
+.nf-hole { fill: var(--text-muted); }
+.nf-plug {
+    transform-box: view-box;
+    transform-origin: 176px 88px;
+    transform: translate(40px, 44px) rotate(18deg);
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.nf-body { fill: var(--primary-orange-dark); }
+.nf-pin { fill: var(--text-muted); transition: opacity 0.3s ease; }
+.nf-cable { fill: none; stroke: var(--text-primary); stroke-width: 5; stroke-linecap: round; }
+.nf-spark {
+    fill: #ffd27a;
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: 190px 128px;
+    animation: nf-zap 3.2s ease-out infinite 1s;
+}
+@keyframes nf-zap {
+    0% { opacity: 0; transform: scale(0.3); }
+    4% { opacity: 1; transform: scale(1.1); }
+    14%, 100% { opacity: 0; transform: scale(1.5); }
+}
+.notfound:has(.notfound-actions .btn-primary:hover, .notfound-actions .btn-primary:focus-visible) .nf-plug { transform: none; }
+.notfound:has(.notfound-actions .btn-primary:hover, .notfound-actions .btn-primary:focus-visible) .nf-pin { opacity: 0; }
+.notfound:has(.notfound-actions .btn-primary:hover, .notfound-actions .btn-primary:focus-visible) .nf-socket {
+    stroke: var(--primary-orange);
+    filter: drop-shadow(0 0 10px rgba(255, 157, 92, 0.7));
+}
+.notfound:has(.notfound-actions .btn-primary:hover, .notfound-actions .btn-primary:focus-visible) .nf-spark { animation: none; }
+
+/* ==========================================================================
+   Page Références : cartes fantômes pendant le chargement (remplacées par references.js)
+   ========================================================================== */
+.ref-skeleton {
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--bg-card-solid);
+    box-shadow: 0 4px 16px var(--shadow-color);
+}
+.ref-skeleton-img { aspect-ratio: 16 / 10; }
+.ref-skeleton-text { padding: 1.4rem 1.25rem 1.6rem; display: grid; gap: 0.7rem; }
+.ref-skeleton-text i { display: block; height: 10px; border-radius: 5px; }
+.ref-skeleton-text i:nth-child(1) { width: 45%; margin: 0 auto 0.4rem; }
+.ref-skeleton-text i:nth-child(2) { width: 80%; margin: 0 auto 0.6rem; height: 13px; }
+.ref-skeleton-text i:nth-child(4) { width: 65%; }
+.ref-skeleton-img,
+.ref-skeleton-text i {
+    background: linear-gradient(100deg, var(--border-color) 30%, var(--bg-card) 50%, var(--border-color) 70%);
+    background-size: 300% 100%;
+    animation: ref-shimmer 1.4s linear infinite;
+}
+@keyframes ref-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* ==========================================================================
+   Liens du pied de page et des pages légales : soulignement qui se trace au survol
+   ========================================================================== */
+.footer-link,
+.footer-nav-link,
+.legal-content a {
+    text-decoration: none;
+    background-image: linear-gradient(var(--primary-orange), var(--primary-orange));
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    background-position: 100% 100%;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, background-size 0.4s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.footer-link:hover,
+.footer-link:focus-visible,
+.footer-nav-link:hover,
+.footer-nav-link:focus-visible,
+.legal-content a:hover,
+.legal-content a:focus-visible {
+    text-decoration: none;
+    background-size: 100% 2px;
+    background-position: 0 100%;
+}
+
+/* ==========================================================================
+   Pastilles de statut : voyant actif pour « En cours », coche pour « Livré »
+   ========================================================================== */
+.project-status-badge--ongoing::before,
+.project-status-badge--delivered::before {
+    content: '';
+    flex: none;
+    margin-right: 0.4rem;
+}
+.project-status-badge--ongoing::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+}
+.project-status-badge--ongoing::after {
+    content: '';
+    position: absolute;
+    left: 0.68rem;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+    animation: badge-led 2s ease-out infinite;
+}
+@keyframes badge-led {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(2.8); opacity: 0; }
+}
+.project-status-badge--delivered::before {
+    width: 4px;
+    height: 8px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nf-spark,
+    .ref-skeleton-img,
+    .ref-skeleton-text i,
+    .project-status-badge--ongoing::after { animation: none; }
+    .nf-plug,
+    .footer-link,
+    .footer-nav-link,
+    .legal-content a { transition: none; }
+}
+
+/* ==========================================================================
+   Formulaire de contact retravaillé (script.js, ContactFormManager) :
+   libellés qui montent, trait orange, coche, secousse, bouton qui raconte l'envoi
+   ========================================================================== */
+.contact-form .form-group { margin-bottom: 0.9rem; }
+.form-box { position: relative; }
+.contact-form .form-box input,
+.contact-form .form-box textarea {
+    padding: 1.4rem 2.5rem 0.5rem 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.contact-form .form-box textarea { padding-top: 1.65rem; min-height: 8rem; resize: vertical; display: block; }
+.form-box label {
+    position: absolute;
+    left: 0.9rem;
+    top: 0.95rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s ease;
+}
+[data-theme="dark"] .form-box label { color: var(--text-muted); }
+.form-box input:focus + label,
+.form-box input:not(:placeholder-shown) + label,
+.form-box textarea:focus + label,
+.form-box textarea:not(:placeholder-shown) + label {
+    transform: translateY(-0.6rem) scale(0.76);
+}
+.form-box input:focus + label,
+.form-box textarea:focus + label { color: var(--primary-orange-dark); }
+.form-line {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--primary-orange-dark), var(--primary-orange), #ffd27a);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+}
+.form-box:focus-within .form-line { transform: scaleX(1); }
+.form-mark {
+    position: absolute;
+    right: 0.85rem;
+    top: 1rem;
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+    pointer-events: none;
+}
+.form-mark path {
+    fill: none;
+    stroke: #1f9d55;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    transition: stroke-dashoffset 0.4s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-theme="dark"] .form-mark path { stroke: #4cd870; }
+.form-group.is-valid .form-mark { opacity: 1; transform: none; }
+.form-group.is-valid .form-mark path { stroke-dashoffset: 0; }
+.form-group.has-error label { color: #ff4757; }
+.form-group.is-shaking { animation: form-shake 0.42s ease-in-out; }
+@keyframes form-shake {
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+}
+.form-hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 1.2em;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.form-hint:empty { display: none; }
+.form-hint .field-error { margin-top: 0; font-weight: 500; }
+.form-count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.form-count.is-near { color: var(--primary-orange-dark); font-weight: 600; }
+
+.form-summary,
+.form-server-error {
+    border-radius: 10px;
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: #e03445;
+    background: rgba(255, 71, 87, 0.08);
+    border: 1px solid rgba(255, 71, 87, 0.45);
+}
+[data-theme="dark"] .form-summary,
+[data-theme="dark"] .form-server-error { color: #ff7b88; }
+.form-summary:focus { outline: none; }
+.form-summary-title { margin: 0 0 0.25rem; font-weight: 600; }
+.form-summary ul { margin: 0; padding-left: 1.1rem; }
+.form-summary a,
+.form-server-error a { color: inherit; text-decoration: underline; }
+.form-server-error p { margin: 0; }
+
+/* Bouton d'envoi : avion qui s'envole, roue d'attente, puis coche */
+.contact-form .btn.form-send {
+    height: 52px;
+    min-width: 170px;
+    padding-block: 0;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), translate 0.6s cubic-bezier(0.2, 1.4, 0.3, 1),
+        min-width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+.contact-form .btn.form-send.is-pulled {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), translate 0.12s linear,
+        box-shadow 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+.form-send-label { transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.form-send > .fa-paper-plane { transition: opacity 0.2s ease; }
+.form-send-spin {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(45, 16, 0, 0.25);
+    border-top-color: #2d1000;
+    opacity: 0;
+}
+.form-send-check { position: absolute; width: 24px; height: 24px; opacity: 0; }
+.form-send-check path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+}
+.form-send.is-flying > .fa-paper-plane { animation: form-fly 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+.form-send.is-flying .form-send-label,
+.form-send.is-loading .form-send-label,
+.form-send.is-done .form-send-label { opacity: 0; transform: translateY(-6px); }
+.contact-form .btn.form-send.is-loading,
+.contact-form .btn.form-send.is-done { min-width: 52px; width: 52px; padding: 0; }
+.form-send.is-loading .form-send-label,
+.form-send.is-done .form-send-label { position: absolute; }
+.form-send.is-loading > .fa-paper-plane,
+.form-send.is-done > .fa-paper-plane { opacity: 0; position: absolute; }
+.form-send.is-loading .form-send-spin { opacity: 1; animation: form-spin 0.8s linear infinite; }
+.contact-form .btn.form-send.is-done { background: #1f9d55; color: #fff; box-shadow: 0 10px 24px rgba(31, 157, 85, 0.3); }
+.form-send.is-done .form-send-check { opacity: 1; }
+.form-send.is-done .form-send-check path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.contact-form .btn.form-send:disabled { cursor: default; }
+@keyframes form-fly {
+    30% { transform: translate(-4px, 3px) rotate(-8deg); }
+    100% { transform: translate(120px, -60px) rotate(-20deg) scale(0.6); opacity: 0; }
+}
+@keyframes form-spin { to { transform: rotate(360deg); } }
+
+/* Message de remerciement : remplace le formulaire et reste affiché */
+.form-done {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background: var(--bg-card-solid);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s ease 0.1s, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+}
+.form-done.is-shown { opacity: 1; transform: none; }
+.form-done[hidden] { display: none; }
+.form-done p { margin: 0; color: var(--text-secondary); max-width: 36ch; }
+.form-done em { color: var(--text-primary); }
+.form-done-title { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--text-primary) !important; }
+.form-done-title:focus { outline: none; }
+.form-done-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(31, 157, 85, 0.14);
+    display: grid;
+    place-items: center;
+}
+.form-done-icon svg { width: 34px; height: 34px; }
+.form-done-icon path {
+    fill: none;
+    stroke: #1f9d55;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+}
+.form-done.is-shown .form-done-icon path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.form-done .form-again { margin-top: 0.4rem; }
+.contact-form.is-sent { min-height: 22rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .form-box label,
+    .form-line,
+    .form-mark,
+    .form-mark path,
+    .form-done,
+    .form-done-icon path,
+    .contact-form .btn.form-send { transition: none; }
+    .form-group.is-shaking,
+    .form-send.is-flying > .fa-paper-plane,
+    .form-send.is-loading .form-send-spin { animation: none; }
+}

@@ -45,18 +45,18 @@
     <link rel="icon" href="ico/favicon.ico">
     <link rel="icon" type="image/png" href="ico/CEA%202.png">
 
-    <link rel="stylesheet" href="css/style.css?v=1.2.15">
-    <link rel="stylesheet" href="css/vendor/fonts/fonts.css?v=1.2.15">
-    <link rel="stylesheet" href="css/vendor/fontawesome/fa-subset.css?v=1.2.15">
-    <link rel="stylesheet" href="css/vendor/leaflet/leaflet.css?v=1.2.15">
+    <link rel="stylesheet" href="css/style.css?v=1.2.16">
+    <link rel="stylesheet" href="css/vendor/fonts/fonts.css?v=1.2.16">
+    <link rel="stylesheet" href="css/vendor/fontawesome/fa-subset.css?v=1.2.16">
+    <link rel="stylesheet" href="css/vendor/leaflet/leaflet.css?v=1.2.16">
 
     <!-- Swiper CSS -->
-    <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css?v=1.2.15">
+    <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css?v=1.2.16">
 
     <!-- AOS — Animate On Scroll -->
-    <link rel="stylesheet" href="css/vendor/aos.css?v=1.2.15">
+    <link rel="stylesheet" href="css/vendor/aos.css?v=1.2.16">
     <!-- Animate.css -->
-    <link rel="stylesheet" href="css/vendor/animate.min.css?v=1.2.15">
+    <link rel="stylesheet" href="css/vendor/animate.min.css?v=1.2.16">
 
     <!-- Schema.org structured data -->
     <script type="application/ld+json">
@@ -189,7 +189,7 @@
       }
     }
     </script>
-    <script src="js/vendor/umami.js?v=1.2.15" data-website-id="0e59bf27-b08d-4709-a3c4-e232c31d6265" data-domains="www.cea-ingenierie.fr" defer></script>
+    <script src="js/vendor/umami.js?v=1.2.16" data-website-id="0e59bf27-b08d-4709-a3c4-e232c31d6265" data-domains="www.cea-ingenierie.fr" defer></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -275,7 +275,7 @@
     <!-- Domaine d’Activité Section -->
     <section id="domaines" class="section-domaines">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Nos domaines de compétences</h2>
                 <p class="section-subtitle">Survolez les points pour découvrir nos domaines — cliquez pour voir les réalisations</p>
             </div>
@@ -353,7 +353,7 @@
     <!-- Missions Section -->
     <section id="missions" class="missions">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Nos Missions</h2>
                 <p class="section-subtitle">
                     Maîtrise d'œuvre complète : un accompagnement de bout en bout, de l'étude à l'exploitation.
@@ -418,7 +418,7 @@
     <!-- Références Section -->
     <section id="references" class="references">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Nos Références</h2>
                 <p class="section-subtitle">
                     Projets d'envergure réalisés dans divers secteurs d'activité, avec des interventions sur l'ensemble du territoire français.
@@ -444,7 +444,7 @@
     <!-- Notre Expertise Section -->
     <section id="expertise" class="expertise">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Notre Expertise</h2>
                 <p class="section-subtitle">
                     Ce que nous faisons au quotidien
@@ -517,7 +517,7 @@
     <!-- Témoignages Section -->
     <section id="temoignages" class="temoignages js-hidden">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Ce qu'ils disent</h2>
                 <p class="section-subtitle">Témoignages de nos clients et partenaires</p>
             </div>
@@ -529,7 +529,7 @@
     <!-- Équipe Section -->
     <section id="equipe" class="team">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Notre Équipe</h2>
                 <p id="team-subtitle" class="section-subtitle pre-line">Trois associés, une vision commune</p>
             </div>
@@ -541,7 +541,7 @@
     <!-- Moyens Techniques Section -->
     <section id="moyens-techniques" class="moyens-techniques">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Moyens Techniques</h2>
                 <p class="section-subtitle">
                     Équipements de pointe pour une qualité optimale
@@ -637,7 +637,7 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header">
                 <h2 class="section-title">Contactez-Nous</h2>
                 <p class="section-subtitle">
                     Discutons de votre projet
@@ -667,22 +667,44 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" action="send_email.php" method="POST" data-aos="fade-left">
-                    <div class="form-group">
-                        <label for="name" class="sr-only">Votre nom</label>
-                        <input type="text" id="name" name="name" placeholder="Votre nom" maxlength="200" required>
+                <form class="contact-form" action="send_email.php" method="POST" data-aos="fade-left" novalidate>
+                    <div class="form-summary" tabindex="-1" hidden></div>
+                    <div class="form-server-error" role="alert" hidden></div>
+                    <div class="form-group" data-field="name">
+                        <div class="form-box">
+                            <input type="text" id="name" name="name" placeholder=" " maxlength="200" autocomplete="name" required aria-describedby="hint-name">
+                            <label for="name">Votre nom</label>
+                            <span class="form-line" aria-hidden="true"></span>
+                            <svg class="form-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
+                        </div>
+                        <div class="form-hint" id="hint-name"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="email" class="sr-only">Votre email</label>
-                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+                    <div class="form-group" data-field="email">
+                        <div class="form-box">
+                            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" inputmode="email" required aria-describedby="hint-email">
+                            <label for="email">Votre email</label>
+                            <span class="form-line" aria-hidden="true"></span>
+                            <svg class="form-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
+                        </div>
+                        <div class="form-hint" id="hint-email"><span>Pour vous répondre, par exemple nom@entreprise.fr</span></div>
                     </div>
-                    <div class="form-group">
-                        <label for="subject" class="sr-only">Sujet</label>
-                        <input type="text" id="subject" name="subject" placeholder="Sujet" maxlength="200" required>
+                    <div class="form-group" data-field="subject">
+                        <div class="form-box">
+                            <input type="text" id="subject" name="subject" placeholder=" " maxlength="200" required aria-describedby="hint-subject">
+                            <label for="subject">Sujet</label>
+                            <span class="form-line" aria-hidden="true"></span>
+                            <svg class="form-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
+                        </div>
+                        <div class="form-hint" id="hint-subject"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="message" class="sr-only">Votre message</label>
-                        <textarea id="message" name="message" placeholder="Votre message" rows="5" maxlength="5000" required></textarea>
+                    <div class="form-group" data-field="message">
+                        <div class="form-box">
+                            <textarea id="message" name="message" placeholder=" " rows="5" maxlength="5000" required aria-describedby="hint-message"></textarea>
+                            <label for="message">Votre message</label>
+                            <span class="form-line" aria-hidden="true"></span>
+                            <svg class="form-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>
+                        </div>
+                        <div class="form-hint" id="hint-message"><span>Le lieu, le type de bâtiment et vos délais nous aident à vous répondre vite.</span><span class="form-count">0 / 5000</span></div>
                     </div>
                     <!-- Anti-spam : champ invisible (les robots le remplissent) + heure d'affichage -->
                     <div class="form-trap" aria-hidden="true">
@@ -690,10 +712,20 @@
                         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                     </div>
                     <input type="hidden" name="form_ts" value="">
-                    <button type="submit" class="btn btn-primary">
-                        <span>Envoyer</span>
-                        <i class="fas fa-paper-plane"></i>
+                    <button type="submit" class="btn btn-primary form-send">
+                        <span class="form-send-label">Envoyer</span>
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        <span class="form-send-spin" aria-hidden="true"></span>
+                        <svg class="form-send-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
                     </button>
+                    <p class="sr-only form-live" aria-live="polite"></p>
+                    <div class="form-done" hidden>
+                        <span class="form-done-icon" aria-hidden="true"><svg viewBox="0 0 34 34" focusable="false"><path d="M8 17.5l6 6L26 11"/></svg></span>
+                        <p class="form-done-title" tabindex="-1">Bonjour,</p>
+                        <p>Merci de nous avoir contactés ! Nous reviendrons très vite vers vous.</p>
+                        <p>Bonne journée,<br><em>L'équipe CEA Ingénierie</em></p>
+                        <button type="button" class="btn btn-secondary form-again">Écrire un autre message</button>
+                    </div>
                 </form>
             </div>
         </div>
@@ -764,14 +796,15 @@
     </div>
 
     <!-- Swiper JS -->
-    <script src="js/init.js?v=1.2.15"></script>
-    <script src="js/vendor/swiper-bundle.min.js?v=1.2.15"></script>
-    <script src="js/vendor/leaflet.js?v=1.2.15" defer></script>
-    <script src="js/ref-card.js?v=1.2.15" defer></script>
-    <script src="js/script.js?v=1.2.15" defer></script>
+    <script src="js/init.js?v=1.2.16"></script>
+    <script src="js/vendor/swiper-bundle.min.js?v=1.2.16"></script>
+    <script src="js/vendor/leaflet.js?v=1.2.16" defer></script>
+    <script src="js/ref-card.js?v=1.2.16" defer></script>
+    <script src="js/script.js?v=1.2.16" defer></script>
+    <script src="js/effects.js?v=1.2.16" defer></script>
 
     <!-- AOS init -->
-    <script src="js/vendor/aos.js?v=1.2.15"></script>
-    <script src="js/aos-init.js?v=1.2.15"></script>
+    <script src="js/vendor/aos.js?v=1.2.16"></script>
+    <script src="js/aos-init.js?v=1.2.16"></script>
 </body>
 </html>

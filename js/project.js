@@ -70,6 +70,50 @@ function setCanonical(pages) {
   document.head.appendChild(link);
 }
 
+// Sous la fiche : projets du même site, puis du même secteur, et liens projet précédent / suivant
+function renderRelated(match, flat, partners, sites, pages) {
+  const box = document.getElementById('projRelated');
+  if (!box || typeof RefCard === 'undefined') return;
+  const byId = (list, id) => (Array.isArray(list) ? list : []).find((x) => String(x.id) === String(id || ''));
+  const weight = (r) => Number(r.weight) || 0;
+  const ranked = (list) => list.sort((a, b) => weight(b) - weight(a) || new Date(b.date || 0) - new Date(a.date || 0));
+  const others = flat.filter((r) => r !== match);
+  const sameSite = match.siteId ? ranked(others.filter((r) => String(r.siteId || '') === String(match.siteId))).slice(0, 3) : [];
+  const sameCategory = ranked(others.filter((r) => r.category === match.category && !sameSite.includes(r))).slice(0, 3);
+  const urlOf = (r) => pages[r.id] || `project.html?project=${encodeURIComponent(r.id || '')}`;
+  const cards = (list) => list.map((r) => RefCard.buildHTML(r, byId(partners, r.partnerId), byId(sites, r.siteId))).join('');
+
+  const site = byId(sites, match.siteId);
+  const groups = [
+    sameSite.length && `<div class="proj-related-group"><h2>Sur le même site${site?.name ? ` : ${esc(site.name)}` : ''}</h2><div class="references-page-grid">${cards(sameSite)}</div></div>`,
+    sameCategory.length && `<div class="proj-related-group"><h2>Dans le même secteur</h2><div class="references-page-grid">${cards(sameCategory)}</div></div>`
+  ].filter(Boolean);
+
+  const i = flat.indexOf(match);
+  const prev = flat[(i - 1 + flat.length) % flat.length];
+  const next = flat[(i + 1) % flat.length];
+  const pager = flat.length > 1 ? `
+    <nav class="proj-pager" aria-label="Autres projets">
+      <a href="${esc(urlOf(prev))}" class="proj-pager-prev"><small>← Projet précédent</small>${esc(prev.title || 'Projet')}</a>
+      ${next !== prev ? `<a href="${esc(urlOf(next))}" class="proj-pager-next"><small>Projet suivant →</small>${esc(next.title || 'Projet')}</a>` : ''}
+    </nav>` : '';
+
+  if (!groups.length && !pager) return;
+  box.innerHTML = groups.join('') + pager;
+  box.hidden = false;
+  // Cartes cliquables comme sur les pages site et partenaire (sauf liens internes), vers la page statique
+  const shown = [...sameSite, ...sameCategory];
+  box.querySelectorAll('.ref-card').forEach((card, n) => {
+    const url = urlOf(shown[n]);
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      window.location.href = url;
+    });
+    const titleLink = card.querySelector('.ref-card-title-link');
+    if (titleLink) titleLink.href = url;
+  });
+}
+
 (async function init() {
   new SimpleGallery();
 
@@ -123,7 +167,8 @@ function setCanonical(pages) {
     ? `<span class="ac-badge-tooltip-wrap proj-logo-badge"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><svg class="ac-badge-check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span class="ac-iridescent-badge__core">Accord-cadre</span></span></span>`
     : '';
 
-  const subParts = [site?.name, partner?.name].filter(Boolean);
+  // Site et client portent parfois le même nom (« Pôle Santé Saint Jean ») : on ne l'affiche qu'une fois
+  const subParts = [...new Set([site?.name, partner?.name].filter(Boolean))];
   setPageMeta(match.title || 'Projet', match.description || `Projet ${subParts.join(' — ')} réalisé par CEA Ingénierie, bureau d'étude électrique.`);
 
   projContent.innerHTML = `
@@ -160,6 +205,8 @@ function setCanonical(pages) {
       ${match.description ? `<p class="proj-desc">${esc(match.description)}</p>` : ''}
     </div>
   `;
+
+  renderRelated(match, flat, partners, sites, pages);
 
   const galleryEl = document.getElementById('projectGalleryGrid');
   if (!images.length) {
