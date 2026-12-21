@@ -127,15 +127,6 @@
     "certifiedDescription": ""
   },
   {
-    "id": 1776260995811,
-    "name": "Hospices Civils de Lyon",
-    "logo": "images/Confiance/hospices-civils-de-lyon.svg",
-    "slug": "hospices-civils-de-lyon",
-    "weight": 5,
-    "certified": false,
-    "certifiedDescription": ""
-  },
-  {
     "id": 1776343887130,
     "name": "Aéroports de Paris",
     "logo": "images/Confiance/aeroports-de-paris.svg",
