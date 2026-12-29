@@ -15,7 +15,8 @@ function isDelivered(endDate) {
   const [partners, sites, references] = await Promise.all([
     fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
     fetch('data/sites.json').then((r) => r.ok ? r.json() : []),
-    fetch('data/references.json').then((r) => r.ok ? r.json() : {})
+    fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
+    RefCard.loadPages()
   ]);
 
   const site = (Array.isArray(sites) ? sites : []).find((s) => String(s.slug || '') === siteKey || String(s.id) === siteKey);

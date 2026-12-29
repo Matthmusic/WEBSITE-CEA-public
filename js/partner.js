@@ -5,7 +5,8 @@ const partnerKey = qp.get('partner') || '';
   const [partners, sites, references] = await Promise.all([
     fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
     fetch('data/sites.json').then((r) => r.ok ? r.json() : []),
-    fetch('data/references.json').then((r) => r.ok ? r.json() : {})
+    fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
+    RefCard.loadPages()
   ]);
 
   const partner = (Array.isArray(partners) ? partners : []).find(

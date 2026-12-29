@@ -20,6 +20,53 @@ ErrorDocument 404 /404.html
     # 2) Puis hôte nu -> www (hôte canonique déclaré dans canonical / robots.txt / sitemap)
     RewriteCond %{HTTP_HOST} ^cea-ingenierie\.fr$ [NC]
     RewriteRule ^ https://www.cea-ingenierie.fr%{REQUEST_URI} [L,R=301]
+
+    # 3) Anciennes fiches project.html?project=<id> -> /projets/<slug>.html
+    #    (règles ajoutées ici à chaque publication : voir withProjectRedirects dans server.js)
+    RewriteCond %{QUERY_STRING} (^|&)project=1701000002(&|$)
+    RewriteRule ^project\.html$ /projets/mise-a-disposition-de-moyens-de-substitution-aux-apu.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1701000003(&|$)
+    RewriteRule ^project\.html$ /projets/electrification-d-une-trentaine-de-postes-avions.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1701000004(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-p6-du-terminal-1.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1701000005(&|$)
+    RewriteRule ^project\.html$ /projets/evolution-irve-du-parking-port-lympia.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1702000002(&|$)
+    RewriteRule ^project\.html$ /projets/installation-electrique-et-gtb-de-la-clinique-saint-georges.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1704000001(&|$)
+    RewriteRule ^project\.html$ /projets/tgbt-cheiron.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1704000003(&|$)
+    RewriteRule ^project\.html$ /projets/creation-de-la-gtc-du-batiment-plaza.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776259794614(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-du-systeme-de-videosurveillance-et-controle-d-acces.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776853929647(&|$)
+    RewriteRule ^project\.html$ /projets/travaux-de-creation-d-un-poste-d-acces-routier-et-d-inspection-filtrage-parif.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776427337034(&|$)
+    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avion.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776175141867(&|$)
+    RewriteRule ^project\.html$ /projets/electrification-du-terminal-1-au-batiment-nodal.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1779094381499(&|$)
+    RewriteRule ^project\.html$ /projets/deploiement-de-solutions-pca.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776259606639(&|$)
+    RewriteRule ^project\.html$ /projets/restructuration-du-systeme-de-controle-d-acces-et-de-videosurveillance.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776427620265(&|$)
+    RewriteRule ^project\.html$ /projets/modernisation-du-systeme-de-controle-d-acces-et-de-video-surveillance.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776426767186(&|$)
+    RewriteRule ^project\.html$ /projets/construction-de-la-nouvelle-jetee-albert-edouard.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776426097930(&|$)
+    RewriteRule ^project\.html$ /projets/creation-de-3-blocs-operatoires.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776426458928(&|$)
+    RewriteRule ^project\.html$ /projets/restructuration-partielle-d-installation-de-distribution-electrique-ht-bt.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776419953426(&|$)
+    RewriteRule ^project\.html$ /projets/renouvellement-de-la-gtb-et-renovation-du-local-gtb.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1765183150373(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-ginesy.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776667640805(&|$)
+    RewriteRule ^project\.html$ /projets/modification-de-la-gtb-du-grand-hotel-du-cap.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776259427110(&|$)
+    RewriteRule ^project\.html$ /projets/rehabilitation-complete-de-l-hotel-3-14.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776410142215(&|$)
+    RewriteRule ^project\.html$ /projets/modification-du-tgbt.html? [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

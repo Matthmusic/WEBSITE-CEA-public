@@ -141,7 +141,10 @@ function renderGrid() {
     return RefCard.buildHTML(reference, partner, site);
   }).join('');
 
-  if (window.gsap) {
+  // Cartes déjà présentes dans le HTML : pas d'animation d'entrée, elles clignoteraient
+  const prerendered = gridEl.dataset.prerendered !== undefined;
+  delete gridEl.dataset.prerendered;
+  if (window.gsap && !prerendered) {
     gsap.from(gridEl.querySelectorAll('.ref-card'), {
       opacity: 0,
       y: 22,
@@ -204,7 +207,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     [referencesPayload, partnersPayload, sitesPayload] = await Promise.all([
       fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
       fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
-      fetch('data/sites.json').then((r) => r.ok ? r.json() : [])
+      fetch('data/sites.json').then((r) => r.ok ? r.json() : []),
+      RefCard.loadPages()
     ]);
   } catch {
     // Sans réseau, les cartes fantômes ne doivent pas rester affichées indéfiniment

@@ -1628,7 +1628,8 @@ async function loadReferencesFromJSON() {
         const [referencesResponse, sitesResponse, partnersResponse] = await Promise.all([
             fetch('data/references.json'),
             fetch('data/sites.json'),
-            fetch('data/partners.json')
+            fetch('data/partners.json'),
+            RefCard.loadPages()
         ]);
         const data = await referencesResponse.json();
         const sites = sitesResponse.ok ? await sitesResponse.json() : [];
@@ -1902,7 +1903,7 @@ function createReferenceMarker(reference) {
         if (reference.siteId && reference.projectCount > 1) {
             window.location.href = `site.html?site=${reference.siteId}`;
         } else if (reference.id) {
-            window.location.href = `project.html?project=${reference.id}`;
+            window.location.href = RefCard.projectUrlOf(reference.id);
         }
     });
 
@@ -2038,7 +2039,7 @@ async function initReferencesMap(references) {
             });
             marker.on('click', () => {
                 if (reference.siteId && reference.projectCount > 1) window.location.href = `site.html?site=${reference.siteId}`;
-                else if (reference.id) window.location.href = `project.html?project=${reference.id}`;
+                else if (reference.id) window.location.href = RefCard.projectUrlOf(reference.id);
             });
 
             marker.addTo(insetLayer);

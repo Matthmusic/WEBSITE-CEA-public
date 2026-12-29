@@ -67,6 +67,15 @@ const RefCard = (() => {
         return String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'projet';
     }
 
+    // Adresse des pages projet statiques (data/project-pages.json : id → projets/<slug>.html).
+    // À charger avant buildHTML ; sans elle, repli sur project.html?project=<id>.
+    let pages = {};
+    const setPages = (map) => { pages = map && typeof map === 'object' ? map : {}; };
+    const loadPages = () => fetch('data/project-pages.json')
+        .then((r) => r.ok ? r.json() : {}).catch(() => ({}))
+        .then((map) => { setPages(map); return pages; });
+    const projectUrlOf = (id) => pages[id] || `project.html?project=${encodeURIComponent(String(id))}`;
+
     // opts.basePath   — '' (public) | '../' (admin)
     // opts.projectBase — 'project.html' (default) | null (no link)
     // opts.extraClass — additional class on the article (e.g. 'swiper-slide')
@@ -88,7 +97,7 @@ const RefCard = (() => {
         const partnerCertified = !!partner?.certified;
         const galleryData = images.length ? ` data-gallery="${JSON.stringify(images).replace(/"/g, '&quot;')}"` : '';
         const projectKey = encodeURIComponent(String(reference.id || `${category}-${slugify(reference.title || 'projet')}`));
-        const projectUrl = projectBase ? `${projectBase}?project=${projectKey}` : '';
+        const projectUrl = !projectBase ? '' : pages[reference.id] ? base + pages[reference.id] : `${projectBase}?project=${projectKey}`;
         const rawPartnerSlug = String(partner?.slug || '').trim();
         const partnerUrl = rawPartnerSlug ? `${base}partner.html?partner=${encodeURIComponent(rawPartnerSlug)}` : '';
 
@@ -133,7 +142,7 @@ const RefCard = (() => {
 </article>`;
     }
 
-    return { buildHTML, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
+    return { buildHTML, setPages, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
 })();
 
 if (typeof window !== 'undefined') {
