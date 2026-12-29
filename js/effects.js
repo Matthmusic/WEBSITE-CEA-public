@@ -4,6 +4,53 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollHandlers = [];
+
+  // Précharge la page visée : après 65 ms de survol à la souris, ou dès l'appui du doigt
+  const dejaCharge = new Set([location.pathname + location.search]);
+  const precharger = (cible) => {
+    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '')) return;
+    const adresse = cible.closest?.('a[href]')?.href || cible.closest?.('[data-project-url]')?.dataset.projectUrl;
+    if (!adresse) return;
+    const url = new URL(adresse, document.baseURI), cle = url.pathname + url.search;
+    if (url.origin !== location.origin || !/(\/|\.html)$/.test(url.pathname) || dejaCharge.has(cle)) return;
+    dejaCharge.add(cle);
+    const lien = document.createElement('link');
+    lien.rel = 'prefetch';
+    lien.href = cle;
+    document.head.appendChild(lien);
+  };
+  let survol;
+  document.addEventListener('pointerover', (e) => {
+    clearTimeout(survol);
+    if (e.pointerType === 'mouse') survol = setTimeout(() => precharger(e.target), 65);
+  }, { passive: true });
+  document.addEventListener('pointerdown', (e) => precharger(e.target), { passive: true });
+
+  // Menu mobile et galerie : retient le point de départ (bouton ou photo cliquée) pour s'ouvrir depuis lui
+  // et s'y refermer. Posé sans transition, sinon l'ancien point de départ serait animé.
+  const poserDepart = (el, vars) => {
+    el.style.transition = 'none';
+    Object.entries(vars).forEach(([k, v]) => el.style.setProperty(k, `${Math.round(v)}px`));
+    void el.offsetWidth;
+    el.style.transition = '';
+  };
+  document.addEventListener('click', (e) => {
+    const burger = e.target.closest?.('.hamburger');
+    const menu = document.getElementById('nav-menu-list');
+    if (burger && menu && !menu.classList.contains('active')) {
+      const b = burger.getBoundingClientRect(), m = menu.getBoundingClientRect();
+      const x = b.left + b.width / 2 - m.left, y = b.top + b.height / 2 - m.top;
+      poserDepart(menu, { '--ox': x, '--oy': y, '--or': Math.hypot(Math.max(x, m.width - x), Math.max(y, m.height + 160 - y)) }); // 160 : sous-menu déplié
+    }
+    const card = e.target.closest?.('[data-gallery]');
+    const modal = document.getElementById('gallery-modal');
+    const photo = modal?.querySelector('.gallery-content');
+    if (card && photo && !modal.classList.contains('visible')) {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+      poserDepart(photo, { '--gx': x - window.innerWidth / 2, '--gy': y - window.innerHeight / 2 });
+    }
+  }, true);
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;

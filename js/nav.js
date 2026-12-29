@@ -35,4 +35,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Sous-menu « Notre entreprise » (sur l'accueil : initNavDropdown dans script.js)
+  const dropdown = document.getElementById('entreprise-dropdown');
+  const trigger = dropdown?.querySelector('.nav-link--dropdown');
+  if (trigger) {
+    const setOpen = (open) => { dropdown.classList.toggle('open', open); trigger.setAttribute('aria-expanded', String(open)); };
+    trigger.addEventListener('click', () => setOpen(!dropdown.classList.contains('open')));
+    document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) setOpen(false); });
+  }
 });

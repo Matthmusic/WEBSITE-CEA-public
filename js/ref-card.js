@@ -71,13 +71,17 @@ const RefCard = (() => {
     // À charger avant buildHTML ; sans elle, repli sur project.html?project=<id>.
     let pages = {};
     const setPages = (map) => { pages = map && typeof map === 'object' ? map : {}; };
-    const loadPages = () => fetch('data/project-pages.json')
-        .then((r) => r.ok ? r.json() : {}).catch(() => ({}))
-        .then((map) => { setPages(map); return pages; });
+    // Aperçus flous (data/image-previews.json : chemin → petite image), affichés pendant le chargement des photos
+    let previews = {};
+    const setPreviews = (map) => { previews = map && typeof map === 'object' ? map : {}; };
+    const getJson = (url) => fetch(url).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
+    const loadPages = () => Promise.all([getJson('data/project-pages.json'), getJson('data/image-previews.json')])
+        .then(([map, blur]) => { setPages(map); setPreviews(blur); return pages; });
     const projectUrlOf = (id) => pages[id] || `project.html?project=${encodeURIComponent(String(id))}`;
 
     // opts.basePath   — '' (public) | '../' (admin)
     // opts.projectBase — 'project.html' (default) | null (no link)
+    // opts.priority   — vrai pour la première carte de la page : photo chargée tout de suite
     // opts.extraClass — additional class on the article (e.g. 'swiper-slide')
     function buildHTML(reference, partner, site, opts = {}) {
         const base = opts.basePath || '';
@@ -105,7 +109,8 @@ const RefCard = (() => {
   <div class="ref-image">
     <div class="project-status-badge project-status-badge--${esc(status.key)}">${esc(status.label)}</div>
     <span class="reference-category-chip reference-category-chip--bridge">${esc(categoryLabels[category] || category)}</span>
-    ${primaryImage ? `<img src="${esc(primaryImage)}" alt="${esc(reference.title || 'Projet')}" class="ref-img" loading="lazy" fetchpriority="low">` : ''}
+    ${previews[primaryImage] ? `<img src="${esc(previews[primaryImage])}" alt="" aria-hidden="true" class="ref-blur">` : ''}
+    ${primaryImage ? `<img src="${esc(primaryImage)}" alt="${esc(reference.title || 'Projet')}" class="ref-img" ${opts.priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : ''}
     <div class="image-placeholder"><i class="fas ${categoryIcons[category] || 'fa-folder-open'}"></i></div>
     ${images.length > 1 ? `<div class="photo-count-badge"><i class="fas fa-images"></i> ${images.length}</div>` : ''}
   </div>
@@ -114,7 +119,7 @@ const RefCard = (() => {
       <div class="ref-card-partner">
         ${partnerUrl ? `<a class="ref-card-partner-link" href="${esc(partnerUrl)}">` : '<div class="ref-card-partner-link ref-card-partner-link--static">'}
           <div class="ref-card-partner-logo">
-            ${resolvedLogo ? `<img src="${esc(resolvedLogo)}" alt="${esc(partner?.name || 'Partenaire')}" loading="eager" fetchpriority="high">` : '<i class="fas fa-building"></i>'}
+            ${resolvedLogo ? `<img src="${esc(resolvedLogo)}" alt="${esc(partner?.name || 'Partenaire')}" loading="lazy">` : '<i class="fas fa-building"></i>'}
             ${partnerCertified ? '<span class="ac-badge-tooltip-wrap"><span class="ref-card-certified-badge ac-iridescent-badge" aria-label="Partenaire certifié"><svg class="ac-badge-check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span class="ac-iridescent-badge__core">Accord-cadre</span></span></span>' : ''}
           </div>
           <div class="reference-partner">${esc(partner?.name || 'Partenaire non renseigné')}</div>
@@ -142,7 +147,7 @@ const RefCard = (() => {
 </article>`;
     }
 
-    return { buildHTML, setPages, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
+    return { buildHTML, setPages, setPreviews, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
 })();
 
 if (typeof window !== 'undefined') {

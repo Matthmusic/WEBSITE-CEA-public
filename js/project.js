@@ -121,7 +121,7 @@ function renderRelated(match, flat, partners, sites, pages) {
     fetch('data/partners.json').then((r) => r.ok ? r.json() : []),
     fetch('data/sites.json').then((r) => r.ok ? r.json() : []),
     fetch('data/references.json').then((r) => r.ok ? r.json() : {}),
-    fetch('data/project-pages.json').then((r) => r.ok ? r.json() : {}).catch(() => ({}))
+    RefCard.loadPages()
   ]);
   setCanonical(pages);
 

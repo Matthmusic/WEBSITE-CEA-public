@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": "Aéroport Nice Côte d'Azur",
-    "logo": "images/Confiance/Aeroport_Nice_Cote_d'Azur_logo.svg.png",
+    "logo": "images/Confiance/Aeroport_Nice_Cote_d'Azur_logo.webp",
     "slug": "aeroport-nice-cote-d-azur",
     "weight": 9,
     "certified": false,
@@ -11,7 +11,7 @@
   {
     "id": 2,
     "name": "Aéroport Lyon",
-    "logo": "images/Confiance/AEROPORT DE LYON.png",
+    "logo": "images/Confiance/AEROPORT DE LYON-400.webp",
     "slug": "aeroport-lyon",
     "weight": 10,
     "certified": true,
@@ -66,7 +66,7 @@
   {
     "id": 8,
     "name": "CCI Nice Côte d'Azur",
-    "logo": "images/Confiance/CCI NICE COTE D'AZUR.png",
+    "logo": "images/Confiance/CCI NICE COTE D'AZUR-400.webp",
     "slug": "cci-nice-cote-d-azur",
     "weight": 5,
     "certified": false,
@@ -75,7 +75,7 @@
   {
     "id": 9,
     "name": "Sea Wergie Énergie",
-    "logo": "images/Confiance/sea Wergie.png",
+    "logo": "images/Confiance/sea Wergie-400.webp",
     "slug": "sea-wergie-energie",
     "weight": 5,
     "certified": false,
@@ -84,7 +84,7 @@
   {
     "id": 10,
     "name": "Groupe Kantys",
-    "logo": "images/Confiance/KANTYS.png",
+    "logo": "images/Confiance/KANTYS-400.webp",
     "slug": "groupe-kantys",
     "weight": 8,
     "certified": false,
@@ -93,7 +93,7 @@
   {
     "id": 11,
     "name": "Centre Hospitalier Intercommunal Fréjus",
-    "logo": "images/Confiance/CHI FREJUS.png",
+    "logo": "images/Confiance/CHI FREJUS-400.webp",
     "slug": "centre-hospitalier-intercommunal-frejus",
     "weight": 3,
     "certified": false,
@@ -102,7 +102,7 @@
   {
     "id": 13,
     "name": "Silcen Industrie",
-    "logo": "images/Confiance/SILCEN.png",
+    "logo": "images/Confiance/SILCEN-400.webp",
     "slug": "silcen-industrie",
     "weight": 3,
     "certified": false,
@@ -111,7 +111,7 @@
   {
     "id": 14,
     "name": "Transcan Groupe",
-    "logo": "images/Confiance/transcan-groupe.png",
+    "logo": "images/Confiance/transcan-groupe-400.webp",
     "slug": "transcan-groupe",
     "weight": 2,
     "certified": false,
@@ -120,7 +120,7 @@
   {
     "id": 16,
     "name": "Aéroport de Bordeaux Mérignac",
-    "logo": "images/Confiance/ADBM.png",
+    "logo": "images/Confiance/ADBM-400.webp",
     "slug": "aeroport-de-bordeaux-merignac",
     "weight": 8,
     "certified": false,
@@ -184,7 +184,7 @@
   {
     "id": 1776428726490,
     "name": "Nice Parc Azur",
-    "logo": "images/references/partners/logo-1776428715904.png",
+    "logo": "images/references/partners/logo-1776428715904.webp",
     "slug": "nice-parc-azur",
     "weight": 5,
     "certified": false,
@@ -211,7 +211,7 @@
   {
     "id": 1776433706640,
     "name": "Pullman",
-    "logo": "images/Confiance/pullman.png",
+    "logo": "images/Confiance/pullman.webp",
     "slug": "pullman",
     "weight": 5,
     "certified": false,
@@ -247,7 +247,7 @@
   {
     "id": 1776434188655,
     "name": "CV3E",
-    "logo": "images/references/partners/cv3e.png",
+    "logo": "images/references/partners/cv3e.webp",
     "slug": "cv3e",
     "weight": 1,
     "certified": false,
@@ -256,7 +256,7 @@
   {
     "id": 1776434222210,
     "name": "Europ'Elec",
-    "logo": "images/references/partners/logo-1776434213064.png",
+    "logo": "images/references/partners/logo-1776434213064.webp",
     "slug": "europ-elec",
     "weight": 1,
     "certified": false,
@@ -265,7 +265,7 @@
   {
     "id": 1776667450033,
     "name": "SOGET",
-    "logo": "images/references/partners/soget.jpg",
+    "logo": "images/references/partners/soget.webp",
     "slug": "soget",
     "weight": 4,
     "certified": false,
@@ -301,7 +301,7 @@
   {
     "id": 1778838709907,
     "name": "Piazza",
-    "logo": "images/references/partners/i-1778838691323.jpg",
+    "logo": "images/references/partners/i-1778838691323.webp",
     "slug": "piazza",
     "weight": 1,
     "certified": false,

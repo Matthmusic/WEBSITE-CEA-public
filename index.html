@@ -43,20 +43,27 @@
 
     <!-- Favicon -->
     <link rel="icon" href="ico/favicon.ico">
-    <link rel="icon" type="image/png" href="ico/CEA%202.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="ico/icon-96.png">
+    <link rel="apple-touch-icon" href="ico/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="css/style.css?v=1.2.19">
-    <link rel="stylesheet" href="css/vendor/fonts/fonts.css?v=1.2.19">
-    <link rel="stylesheet" href="css/vendor/fontawesome/fa-subset.css?v=1.2.19">
-    <link rel="stylesheet" href="css/vendor/leaflet/leaflet.css?v=1.2.19">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="images/jour-960.webp" media="(max-width: 768px) and (prefers-color-scheme: light)">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="images/jour.webp" media="(min-width: 769px) and (prefers-color-scheme: light)">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="images/nuit-960.webp" media="(max-width: 768px) and (prefers-color-scheme: dark)">
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="images/nuit.webp" media="(min-width: 769px) and (prefers-color-scheme: dark)">
+    <link rel="preload" as="font" type="font/woff2" href="./css/vendor/fonts/inter-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./css/vendor/fonts/outfit-QGYvz_MVcBeNP4NJtEtq.woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=1.2.20">
+    <link rel="stylesheet" href="css/vendor/fonts/fonts.css?v=1.2.20">
+    <link rel="stylesheet" href="css/vendor/fontawesome/fa-subset.css?v=1.2.20">
+    <link rel="stylesheet" href="css/vendor/leaflet/leaflet.css?v=1.2.20">
 
     <!-- Swiper CSS -->
-    <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css?v=1.2.19">
+    <link rel="stylesheet" href="css/vendor/swiper-bundle.min.css?v=1.2.20">
 
     <!-- AOS — Animate On Scroll -->
-    <link rel="stylesheet" href="css/vendor/aos.css?v=1.2.19">
+    <link rel="stylesheet" href="css/vendor/aos.css?v=1.2.20">
     <!-- Animate.css -->
-    <link rel="stylesheet" href="css/vendor/animate.min.css?v=1.2.19">
+    <link rel="stylesheet" href="css/vendor/animate.min.css?v=1.2.20">
 
     <!-- Schema.org structured data -->
     <script type="application/ld+json">
@@ -184,7 +191,7 @@
       }
     }
     </script>
-    <script src="js/vendor/umami.js?v=1.2.19" data-website-id="0e59bf27-b08d-4709-a3c4-e232c31d6265" data-domains="www.cea-ingenierie.fr" defer></script>
+    <script src="js/vendor/umami.js?v=1.2.20" data-website-id="0e59bf27-b08d-4709-a3c4-e232c31d6265" data-domains="www.cea-ingenierie.fr" defer></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -254,12 +261,12 @@
             <div class="hero-visual">
                 <div class="hero-photo">
                     <picture>
-                        <source srcset="images/jour.webp" type="image/webp">
-                        <img class="hero-image hero-image--light" src="images/jour.png" alt="Ingénierie électrique urbaine et infrastructures haute tension" aria-hidden="false">
+                        <source media="(max-width: 768px)" srcset="images/jour-960.webp" type="image/webp">
+                        <img class="hero-image hero-image--light" src="images/jour.webp" width="1448" height="1086" fetchpriority="high" alt="Ingénierie électrique urbaine et infrastructures haute tension" aria-hidden="false">
                     </picture>
                     <picture>
-                        <source srcset="images/nuit.webp" type="image/webp">
-                        <img class="hero-image hero-image--dark" src="images/nuit.png" alt="" aria-hidden="true">
+                        <source media="(max-width: 768px)" data-dark-srcset="images/nuit-960.webp" type="image/webp">
+                        <img class="hero-image hero-image--dark" data-dark-src="images/nuit.webp" width="1448" height="1086" alt="" aria-hidden="true">
                     </picture>
                     <div class="hero-photo-overlay"></div>
                 </div>
@@ -281,7 +288,7 @@
             </div>
 
             <div class="domains-refined-grid">
-                <article class="domain-card domain-card--strong" data-aos="fade-up" data-aos-delay="100">
+                <article class="domain-card domain-card--strong" data-aos="fade-up" data-aos-delay="50">
                     <div class="domain-card-head">
                         <span class="domain-icon"><i class="fas fa-bolt"></i></span>
                         <h3>Courants Forts (CFO)</h3>
@@ -297,7 +304,7 @@
                     </div>
                 </article>
 
-                <article class="domain-card domain-card--soft" data-aos="fade-up" data-aos-delay="200">
+                <article class="domain-card domain-card--soft" data-aos="fade-up" data-aos-delay="100">
                     <div class="domain-card-head">
                         <span class="domain-icon"><i class="fas fa-network-wired"></i></span>
                         <h3>Courants Faibles (CFA)</h3>
@@ -315,7 +322,7 @@
                     </div>
                 </article>
 
-                <aside class="domain-services-card" data-aos="fade-up" data-aos-delay="300">
+                <aside class="domain-services-card" data-aos="fade-up" data-aos-delay="150">
                     <h3>Services Transverses</h3>
                     <p class="domain-services-intro">Prestations complémentaires mobilisables sur tous les projets, en CFO comme en CFA.</p>
                     <ul class="domain-services-list">
@@ -363,21 +370,21 @@
                         <p>Études réglementaires, analyses de l'existant, faisabilité et expertises de départ pour sécuriser les fondations de chaque projet.</p>
                     </div>
                 </div>
-                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="50">
                     <div class="timeline-icon"><i class="fas fa-drafting-compass"></i></div>
                     <div class="timeline-content">
                         <h3>Conception Technique</h3>
                         <p>Études de conception, dimensionnement, établissement des DCE (Dossier de Consultation des Entreprises) précis et optimisés.</p>
                     </div>
                 </div>
-                <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
                     <div class="timeline-icon"><i class="fas fa-file-contract"></i></div>
                     <div class="timeline-content">
                         <h3>Assistance aux Marchés (ACT)</h3>
                         <p>Analyse minutieuse des offres entreprises pour garantir le respect des enveloppes budgétaires et des choix technologiques.</p>
                     </div>
                 </div>
-                <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="150">
                     <div class="timeline-icon"><i class="fas fa-hard-hat"></i></div>
                     <div class="timeline-content">
                         <h3>Suivi & Réception (DET / AOR)</h3>
@@ -555,47 +562,47 @@
 
             <div class="moyens-grid">
                 <!-- Logiciels -->
-                <div class="moyens-col" data-aos="fade-right" data-aos-delay="100">
+                <div class="moyens-col" data-aos="fade-right" data-aos-delay="50">
                     <h3><i class="fas fa-laptop-code"></i> Logiciels de Conception</h3>
                     <ul class="logiciels-list">
                         <li>
-                            <img src="images/logo_logiciel/AUTOCAD.svg" alt="AutoCAD" class="software-logo">
+                            <img src="images/logo_logiciel/AUTOCAD.svg" alt="AutoCAD" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>AUTOCAD</strong> - Production de plans, synoptiques et schémas
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/REVIT.svg" alt="Revit" class="software-logo">
+                            <img src="images/logo_logiciel/REVIT.svg" alt="Revit" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>REVIT</strong> - Maquettes 3D et BIM
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/CANECO.webp" alt="Caneco" class="software-logo">
+                            <img src="images/logo_logiciel/CANECO.webp" alt="Caneco" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>CANECO HT/BT</strong> - Notes de calculs haute et basse tension
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/MULTIDOC.webp" alt="Multidoc" class="software-logo">
+                            <img src="images/logo_logiciel/MULTIDOC.webp" alt="Multidoc" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>MULTIDOC</strong> - Pièces écrites CCTP et DPGF
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/DIALUX.svg" alt="Dialux" class="software-logo">
+                            <img src="images/logo_logiciel/DIALUX.svg" alt="Dialux" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>DIALUX</strong> - Notes de calculs d'éclairement
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/PROJECT PRO.svg" alt="Project Pro" class="software-logo">
+                            <img src="images/logo_logiciel/PROJECT PRO.svg" alt="Project Pro" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>PROJECT PRO 2023</strong> - Planification et gestion de projets
                             </div>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/batiscript.svg" alt="Batiscript" class="software-logo">
+                            <img src="images/logo_logiciel/batiscript.svg" alt="Batiscript" class="software-logo" loading="lazy">
                             <div class="software-info">
                                 <strong>BATISCRIPT</strong> - Organisation et suivi de chantier
                             </div>
@@ -604,23 +611,23 @@
                 </div>
 
                 <!-- Matériel -->
-                <div class="moyens-col" data-aos="fade-left" data-aos-delay="200">
+                <div class="moyens-col" data-aos="fade-left" data-aos-delay="100">
                     <h3><i class="fas fa-print"></i> Matériel d'Impression</h3>
                     <ul class="materiel-list">
                         <li>
-                            <img src="images/logo_logiciel/TRACEUR.png" alt="Traceur" class="hardware-logo">
+                            <img src="images/logo_logiciel/TRACEUR.webp" alt="Traceur" class="hardware-logo" loading="lazy">
                             <strong>Traceur grand format</strong>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/COPIEUR.png" alt="Copieur" class="hardware-logo">
+                            <img src="images/logo_logiciel/COPIEUR.png" alt="Copieur" class="hardware-logo" loading="lazy">
                             <strong>Copieur professionnel</strong>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/IMPRIMANTE.png" alt="Imprimante" class="hardware-logo">
+                            <img src="images/logo_logiciel/IMPRIMANTE.webp" alt="Imprimante" class="hardware-logo" loading="lazy">
                             <strong>Imprimante haute qualité</strong>
                         </li>
                         <li>
-                            <img src="images/logo_logiciel/SCANNER.png" alt="Scanner" class="hardware-logo">
+                            <img src="images/logo_logiciel/SCANNER.webp" alt="Scanner" class="hardware-logo" loading="lazy">
                             <strong>Scanner haute résolution</strong>
                         </li>
                     </ul>
@@ -791,15 +798,15 @@
     </div>
 
     <!-- Swiper JS -->
-    <script src="js/init.js?v=1.2.19"></script>
-    <script src="js/vendor/swiper-bundle.min.js?v=1.2.19"></script>
-    <script src="js/vendor/leaflet.js?v=1.2.19" defer></script>
-    <script src="js/ref-card.js?v=1.2.19" defer></script>
-    <script src="js/script.js?v=1.2.19" defer></script>
-    <script src="js/effects.js?v=1.2.19" defer></script>
+    <script src="js/init.js?v=1.2.20"></script>
+    <script src="js/vendor/swiper-bundle.min.js?v=1.2.20"></script>
+    <script src="js/vendor/leaflet.js?v=1.2.20" defer></script>
+    <script src="js/ref-card.js?v=1.2.20" defer></script>
+    <script src="js/script.js?v=1.2.20" defer></script>
+    <script src="js/effects.js?v=1.2.20" defer></script>
 
     <!-- AOS init -->
-    <script src="js/vendor/aos.js?v=1.2.19"></script>
-    <script src="js/aos-init.js?v=1.2.19"></script>
+    <script src="js/vendor/aos.js?v=1.2.20"></script>
+    <script src="js/aos-init.js?v=1.2.20"></script>
 </body>
 </html>

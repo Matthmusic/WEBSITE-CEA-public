@@ -135,24 +135,24 @@ function renderGrid() {
     return;
   }
 
-  gridEl.innerHTML = visible.map((reference) => {
+  gridEl.innerHTML = visible.map((reference, i) => {
     const partner = partnerById.get(String(reference.partnerId || ''));
     const site = siteById.get(String(reference.siteId || ''));
-    return RefCard.buildHTML(reference, partner, site);
+    return RefCard.buildHTML(reference, partner, site, { priority: i === 0 });
   }).join('');
 
   // Cartes déjà présentes dans le HTML : pas d'animation d'entrée, elles clignoteraient
   const prerendered = gridEl.dataset.prerendered !== undefined;
   delete gridEl.dataset.prerendered;
   if (window.gsap && !prerendered) {
-    gsap.from(gridEl.querySelectorAll('.ref-card'), {
+    gsap.from([...gridEl.querySelectorAll('.ref-card')].slice(0, 12), {
       opacity: 0,
       y: 22,
       scale: 0.97,
       filter: 'blur(6px)',
-      duration: 0.75,
-      stagger: 0.07,
-      ease: 'expo.out',
+      duration: 0.3,
+      stagger: 0.021,
+      ease: 'power2.out',
       clearProps: 'opacity,transform,filter'
     });
   }

@@ -670,7 +670,6 @@ class GalleryManager {
 
     close() {
         this.modal.classList.remove('visible');
-        this.modal.classList.remove('gallery-modal--portrait');
         document.body.style.overflow = 'auto';
     }
 
@@ -1442,7 +1441,7 @@ function initTeamCascadeAnimations() {
         if (card.dataset.animated === 'true') return;
         card.dataset.animated = 'true';
 
-        const baseDelay = Number(card.dataset.teamIndex || 0) * 170;
+        const baseDelay = Number(card.dataset.teamIndex || 0) * 55;
         const photo = card.querySelector('.team-anim-photo');
         const shape = card.querySelector('.team-anim-shape');
         const name = card.querySelector('.team-anim-name');
@@ -1450,9 +1449,9 @@ function initTeamCascadeAnimations() {
 
         const queue = [
             { el: photo, delay: baseDelay + 0, anim: 'animate__fadeInUp' },
-            { el: shape, delay: baseDelay + 170, anim: 'animate__fadeIn' },
-            { el: name, delay: baseDelay + 560, anim: 'animate__fadeInUp' },
-            { el: role, delay: baseDelay + 980, anim: 'animate__fadeInUp' }
+            { el: shape, delay: baseDelay + 34, anim: 'animate__fadeIn' },
+            { el: name, delay: baseDelay + 55, anim: 'animate__fadeInUp' },
+            { el: role, delay: baseDelay + 89, anim: 'animate__fadeInUp' }
         ];
 
         queue.forEach(({ el, delay, anim }) => {
@@ -2143,7 +2142,7 @@ function initCarousels() {
             spaceBetween: 24,
             rewind: slideCount > 2,
             grabCursor: slideCount > 2,
-            speed: 500,
+            speed: 300,
             autoplay: false, // started only when the carousel enters the viewport
             breakpoints: {
                 640: {
@@ -2547,6 +2546,10 @@ function launchConfetti() {
 // (les deux versions sont superposées ; sans ça, le navigateur téléchargeait les deux).
 function loadDarkThemeImages() {
     if (document.documentElement.getAttribute('data-theme') !== 'dark') return;
+    document.querySelectorAll('source[data-dark-srcset]').forEach((s) => {
+        s.srcset = s.dataset.darkSrcset;
+        s.removeAttribute('data-dark-srcset');
+    });
     document.querySelectorAll('img[data-dark-src]').forEach((img) => {
         img.src = img.dataset.darkSrc;
         img.removeAttribute('data-dark-src');
