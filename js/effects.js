@@ -5,6 +5,9 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollHandlers = [];
 
+  // Safari sur iPhone n'applique :active (bouton enfoncé) que si la page écoute le toucher
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   // Précharge la page visée : après 65 ms de survol à la souris, ou dès l'appui du doigt
   const dejaCharge = new Set([location.pathname + location.search]);
   const precharger = (cible) => {
