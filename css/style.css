@@ -7923,11 +7923,10 @@ body::before {
 .project-status-badge--ongoing::after {
     content: '';
     position: absolute;
-    left: 0.68rem;
-    top: 50%;
+    left: var(--sp-13); /* = marge intérieure du badge, pour rester centré sur le point */
+    top: calc(50% - 3.5px);
     width: 7px;
     height: 7px;
-    margin-top: calc(var(--sp-3) * -1);
     border-radius: 50%;
     background: #fff;
     pointer-events: none;
@@ -7973,7 +7972,7 @@ body::before {
 .contact-form .form-box textarea { padding-top: var(--sp-21); min-height: 8rem; resize: vertical; display: block; }
 .form-box label {
     position: absolute;
-    left: 0.9rem;
+    left: calc(var(--sp-13) + 1px); /* marge + bordure du champ */
     top: 0.95rem;
     font-size: var(--fs-16);
     color: var(--text-secondary);
