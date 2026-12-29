@@ -147,9 +147,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/aeroportuaire/images.webp"
+        "images/references/aeroportuaire/electrification-terminal-1-aeroport-paris-cdg.webp"
       ],
-      "imageUrl": "images/references/aeroportuaire/images.webp",
+      "imageUrl": "images/references/aeroportuaire/electrification-terminal-1-aeroport-paris-cdg.webp",
       "id": "1776175141867",
       "updatedAt": "2026-12-16T14:46:55.879Z",
       "latitude": null,
@@ -169,9 +169,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp"
+        "images/references/aeroportuaire/solutions-pca-aeroport-luxembourg.webp"
       ],
-      "imageUrl": "images/references/aeroportuaire/Luxairport-smartcities-1400x700.webp",
+      "imageUrl": "images/references/aeroportuaire/solutions-pca-aeroport-luxembourg.webp",
       "id": 1779094381499,
       "updatedAt": "2026-12-18T07:14:14.757Z"
     },
@@ -189,9 +189,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/aeroportuaire/contact-et-acces.webp"
+        "images/references/aeroportuaire/controle-acces-videosurveillance-aeroport-chambery.webp"
       ],
-      "imageUrl": "images/references/aeroportuaire/contact-et-acces.webp",
+      "imageUrl": "images/references/aeroportuaire/controle-acces-videosurveillance-aeroport-chambery.webp",
       "id": 1776259606639,
       "updatedAt": "2026-12-18T07:14:40.887Z"
     },
@@ -433,9 +433,9 @@
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/hotellerie/3-14-cannes.webp"
+        "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp"
       ],
-      "imageUrl": "images/references/hotellerie/3-14-cannes.webp",
+      "imageUrl": "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp",
       "id": 1776259427110,
       "updatedAt": "2026-12-15T09:47:52.632Z",
       "latitude": 0,

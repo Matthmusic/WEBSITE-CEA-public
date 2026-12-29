@@ -110,7 +110,7 @@ const RefCard = (() => {
     <div class="project-status-badge project-status-badge--${esc(status.key)}">${esc(status.label)}</div>
     <span class="reference-category-chip reference-category-chip--bridge">${esc(categoryLabels[category] || category)}</span>
     ${previews[primaryImage] ? `<img src="${esc(previews[primaryImage])}" alt="" aria-hidden="true" class="ref-blur">` : ''}
-    ${primaryImage ? `<img src="${esc(primaryImage)}" alt="${esc(reference.title || 'Projet')}" class="ref-img" ${opts.priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : ''}
+    ${primaryImage ? `<img src="${esc(primaryImage)}" alt="${esc(altOf(reference, site))}" class="ref-img" ${opts.priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : ''}
     <div class="image-placeholder"><i class="fas ${categoryIcons[category] || 'fa-folder-open'}"></i></div>
     ${images.length > 1 ? `<div class="photo-count-badge"><i class="fas fa-images"></i> ${images.length}</div>` : ''}
   </div>
@@ -154,6 +154,9 @@ const RefCard = (() => {
         { key: 'tgbt', label: 'TGBT et distribution basse tension', test: /\bTGBT\b/i },
         { key: 'hta', label: 'Postes HTA/BT', test: /\bHTA\b|\bHT\/BT\b|poste de transformation/i }
     ];
+    // Texte descriptif d'une photo : titre du projet et lieu
+    const altOf = (r, site) => [r?.title || 'Projet', site?.name].filter((v, i, a) => v && (i === 0 || !a[0].includes(v))).join(' – ');
+
     const tradesOf = (r) => TRADES.filter((t) => t.test.test(`${r?.title || ''} ${r?.description || ''}`));
 
     // Bas des fiches projet : même site, même métier, même secteur, puis projet précédent / suivant.
@@ -182,7 +185,7 @@ const RefCard = (() => {
         return html + pager;
     }
 
-    return { buildHTML, tradesOf, relatedHTML, setPages, setPreviews, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
+    return { buildHTML, altOf, tradesOf, relatedHTML, setPages, setPreviews, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
 })();
 
 if (typeof window !== 'undefined') {

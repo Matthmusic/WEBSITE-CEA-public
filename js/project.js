@@ -147,7 +147,7 @@ function renderRelated(match, flat, partners, sites) {
     <div class="proj-hero" data-gallery="${galleryJson}" data-gallery-click="image">
       <div class="proj-hero-bg">
         ${hero
-          ? `<img src="${esc(hero)}" alt="${esc(match.title || 'Projet')}" class="proj-hero-img" loading="eager" fetchpriority="high">`
+          ? `<img src="${esc(hero)}" alt="${esc(RefCard.altOf(match, site))}" class="proj-hero-img" loading="eager" fetchpriority="high">`
           : `<div class="proj-hero-empty"><i class="fas fa-image"></i></div>`}
       </div>
       <div class="proj-hero-overlay">
@@ -198,7 +198,7 @@ function renderRelated(match, flat, partners, sites) {
 
   galleryEl.innerHTML = images.map((img, i) => `
     <div class="project-bento-item" data-orientation="${orientations[i]}" data-gallery="${galleryJson}" data-gallery-click="image" data-gallery-index="${i}">
-      <img src="${esc(img)}" alt="${esc(match.title || `Photo ${i + 1}`)}">
+      <img src="${esc(img)}" alt="${esc(RefCard.altOf(match, site))}${images.length > 1 ? `, photo ${i + 1}` : ''}">
     </div>
   `).join('');
 })();
