@@ -43,9 +43,11 @@ if (!empty($_POST['website'])) {
     reply(200, 'success', 'Message envoyé avec succès !');
 }
 
-// Formulaire envoyé moins de 3 secondes après l'affichage de la page : robot
-$shown_at = (int) ($_POST['form_ts'] ?? 0);
-if ($shown_at > 0 && (time() - intdiv($shown_at, 1000)) < 3) {
+// Formulaire envoyé moins de 3 secondes après l'affichage de la page : robot.
+// La durée est mesurée par le navigateur : comparer son heure à celle du serveur faisait
+// perdre les messages des visiteurs dont l'horloge avance.
+$elapsed = (string) ($_POST['form_elapsed'] ?? '');
+if (preg_match('/^\d+$/', $elapsed) && (int) $elapsed < 3000) {
     reply(200, 'success', 'Message envoyé avec succès !');
 }
 
@@ -75,8 +77,12 @@ if ($count >= $max_per_hour) {
 }
 @file_put_contents($counter_file, (string) ($count + 1), LOCK_EX);
 
+// 3 liens ou plus : message signalé dans l'objet, mais toujours transmis
+$links = preg_match_all('#(?:https?://|\bwww\.)\S+#iu', "$name $subject $message");
+$prefix = $links >= 3 ? '[Spam possible] ' : '';
+
 // Construction de l'email
-$email_subject = mb_encode_mimeheader("Nouveau message du site CEA : " . $subject, 'UTF-8', 'B', "\r\n");
+$email_subject = mb_encode_mimeheader($prefix . "Nouveau message du site CEA : " . $subject, 'UTF-8', 'B', "\r\n");
 
 $email_body = "Vous avez reçu un nouveau message depuis le formulaire de contact de votre site.\n\n";
 $email_body .= "Nom: $name\n";

@@ -197,8 +197,7 @@ class ContactFormManager {
 
     init() {
         if (!this.form) return;
-        const shownAt = this.form.querySelector('input[name="form_ts"]');
-        if (shownAt) shownAt.value = String(Date.now());
+        this.shownAt = performance.now();
 
         this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.groups = Array.from(this.form.querySelectorAll('.form-group[data-field]'));
@@ -377,6 +376,10 @@ class ContactFormManager {
             this.sendBtn.classList.add('is-loading');
         });
 
+        // Anti-spam : durée de remplissage, indépendante de l'heure de l'ordinateur
+        const elapsed = this.form.querySelector('input[name="form_elapsed"]');
+        if (elapsed) elapsed.value = String(Math.round(performance.now() - this.shownAt));
+
         let outcome;
         try {
             const response = await fetch(this.form.action, {
@@ -441,8 +444,6 @@ class ContactFormManager {
         this.done.classList.remove('is-shown');
         this.done.hidden = true;
         this.form.classList.remove('is-sent');
-        const shownAt = this.form.querySelector('input[name="form_ts"]');
-        if (shownAt) shownAt.value = String(Date.now());
         this.form.querySelector('#name').focus({ preventScroll: true });
     }
 
