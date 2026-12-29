@@ -147,7 +147,42 @@ const RefCard = (() => {
 </article>`;
     }
 
-    return { buildHTML, setPages, setPreviews, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
+    // Métiers d'un projet, d'après son titre et sa description (sert aux « projets similaires » et aux données pour Google)
+    const TRADES = [
+        { key: 'gtb', label: 'GTB / GTC', test: /\bGT[BC]\b|gestion technique/i },
+        { key: 'surete', label: 'Contrôle d’accès et vidéosurveillance', test: /contr[ôo]le d.acc[èe]s|vid[ée]o ?surveillance|\bPARIF\b/i },
+        { key: 'tgbt', label: 'TGBT et distribution basse tension', test: /\bTGBT\b/i },
+        { key: 'hta', label: 'Postes HTA/BT', test: /\bHTA\b|\bHT\/BT\b|poste de transformation/i }
+    ];
+    const tradesOf = (r) => TRADES.filter((t) => t.test.test(`${r?.title || ''} ${r?.description || ''}`));
+
+    // Bas des fiches projet : même site, même métier, même secteur, puis projet précédent / suivant.
+    // Écrit dans le HTML par le serveur (liens lisibles par Google sans JS), puis repris à l'identique par project.js.
+    function relatedHTML(match, flat, partners, sites) {
+        const byId = (list, id) => (Array.isArray(list) ? list : []).find((x) => String(x.id) === String(id || ''));
+        const weight = (r) => Number(r.weight) || 0;
+        const shown = [];
+        const pick = (test, max) => {
+            const list = flat.filter((r) => String(r.id) !== String(match.id) && !shown.includes(r) && test(r))
+                .sort((a, b) => weight(b) - weight(a) || new Date(b.date || 0) - new Date(a.date || 0)).slice(0, Math.max(0, max));
+            shown.push(...list);
+            return list;
+        };
+        const group = (title, list) => list.length ? `<div class="proj-related-group"><h2>${esc(title)}</h2><div class="references-page-grid">${list.map((r) => buildHTML(r, byId(partners, r.partnerId), byId(sites, r.siteId))).join('')}</div></div>` : '';
+        const site = byId(sites, match.siteId);
+        const trade = tradesOf(match)[0];
+        const html = [
+            group(`Sur le même site${site?.name ? ` : ${site.name}` : ''}`, match.siteId ? pick((r) => String(r.siteId || '') === String(match.siteId), 3) : []),
+            group(`Projets similaires : ${trade?.label}`, trade ? pick((r) => tradesOf(r).some((t) => t.key === trade.key), 3) : []),
+            group('Dans le même secteur', pick((r) => r.category === match.category, Math.min(3, 6 - shown.length)))
+        ].join('');
+        const i = flat.findIndex((r) => String(r.id) === String(match.id));
+        const prev = flat[(i - 1 + flat.length) % flat.length], next = flat[(i + 1) % flat.length];
+        const pager = flat.length > 1 ? `<nav class="proj-pager" aria-label="Autres projets"><a href="${esc(projectUrlOf(prev.id))}" class="proj-pager-prev"><small>← Projet précédent</small>${esc(prev.title || 'Projet')}</a>${next !== prev ? `<a href="${esc(projectUrlOf(next.id))}" class="proj-pager-next"><small>Projet suivant →</small>${esc(next.title || 'Projet')}</a>` : ''}</nav>` : '';
+        return html + pager;
+    }
+
+    return { buildHTML, tradesOf, relatedHTML, setPages, setPreviews, loadPages, projectUrlOf, categoryIcons, categoryLabels, getImages, getStatus, formatDate, budgetShort, slugify };
 })();
 
 if (typeof window !== 'undefined') {
