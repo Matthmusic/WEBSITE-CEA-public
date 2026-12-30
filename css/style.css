@@ -7424,6 +7424,13 @@ section[id]:not(#accueil) > .container {
     margin: 0;
 }
 
+/* Texte détaillé : paragraphes sous la description, retours à la ligne gardés */
+.proj-details {
+    margin-top: var(--sp-13);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
 /* Responsive — single column on mobile */
 @media (max-width: 900px) {
     .proj-page {

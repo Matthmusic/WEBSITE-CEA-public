@@ -3,7 +3,7 @@
     {
       "category": "aeroportuaire",
       "title": "Remplacement du système de vidéosurveillance et contrôle d'accès",
-      "description": "MOE - Etudes de remplacement du système de vidéosurveillance et contrôle d'accès",
+      "description": "MOE - Études de remplacement du système de vidéosurveillance et de contrôle d'accès de l'aéroport de Béziers - Cap d'Agde : renouvellement des deux systèmes de sûreté qui servent à surveiller le site et à gérer les accès.",
       "partnerId": "1776346002735",
       "siteId": "1776342303374",
       "weight": 3,
@@ -18,14 +18,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/remplacement-du-systeme-de-videosurveillance-et-co-1776259794614.webp",
       "id": 1776259794614,
-      "updatedAt": "2026-04-16T13:55:15.381Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Remplacement du TGBT P6 du terminal 1",
-      "description": "MOE - Travaux de remplacement du TGBT P6 du terminal 1 de l'aéroport Nice Côte d'Azur.",
+      "description": "MOE - Remplacement du TGBT P6 du terminal 1 de l'aéroport Nice Côte d'Azur. Le tableau général basse tension (TGBT) est le tableau principal, qui répartit l'électricité et protège les circuits qu'il alimente.",
       "partnerId": "1",
       "siteId": "1776342303370",
       "weight": 8,
@@ -40,14 +40,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/remplacement-du-tgbt-p6-du-terminal-1-1701000004.webp",
       "id": "1701000004",
-      "updatedAt": "2026-12-14T13:41:49.759Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Travaux de création d’un Poste d’Accès Routier et d’Inspection Filtrage (PARIF)",
-      "description": "MOE - Amélioration de la sûreté de la concession par la création d'un nouveau PARIF (Poste d'Accès Routier d'Inspection Filtrage).",
+      "description": "MOE - Création d'un nouveau PARIF (poste d'accès routier et d'inspection filtrage) à l'aéroport de La Réunion Roland-Garros. Ce point de contrôle des véhicules et de leurs occupants améliore la sûreté de la concession.",
       "partnerId": "1776853741013",
       "siteId": "1776853774599",
       "weight": 6,
@@ -62,14 +62,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/travaux-de-creation-d-un-poste-d-acces-routier-et--1776853929647.webp",
       "id": 1776853929647,
-      "updatedAt": "2026-12-14T13:41:49.806Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Électrification d'une trentaine de postes avions",
-      "description": "MOE - Création d'un poste HTA/BT et d'un poste BT pour l'alimentation d'une trentaine de postes avions, dans le cadre de la décarbonation des aires de stationnement avion.",
+      "description": "MOE - Création d'un poste HTA/BT et d'un poste BT pour alimenter une trentaine de postes avions à l'aéroport de Bordeaux-Mérignac, dans le cadre de la décarbonation des aires de stationnement avion.",
       "partnerId": "16",
       "siteId": "1776342303369",
       "weight": 7,
@@ -84,14 +84,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/electrification-d-une-trentaine-de-postes-avions-1701000003.webp",
       "id": "1701000003",
-      "updatedAt": "2026-12-14T13:41:54.794Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Éclairage des aires de stationnement avion",
-      "description": "MOE - Conception",
+      "description": "MOE - Conception de l'éclairage des aires de stationnement avion de l'aéroport de Strasbourg-Entzheim, nécessaire à l'accueil des avions et au travail des équipes au sol pendant la nuit.",
       "partnerId": "1776427114916",
       "siteId": "1776427138812",
       "weight": 5,
@@ -109,12 +109,12 @@
       "createdAt": "2026-04-17T12:02:17.034Z",
       "latitude": 0,
       "longitude": 0,
-      "updatedAt": "2026-12-14T13:41:54.816Z"
+      "updatedAt": "2026-12-30T08:04:30.194Z"
     },
     {
       "category": "aeroportuaire",
       "title": "Mise à disposition de moyens de substitution aux APU",
-      "description": "MOE - Création d'une boucle HTA composée de 9 postes HTA/BT.",
+      "description": "MOE - Création d'une boucle HTA composée de 9 postes HTA/BT à l'aéroport de Lyon-Saint-Exupéry, pour alimenter les moyens de substitution aux APU, les moteurs auxiliaires que les avions utilisent au sol.",
       "partnerId": "2",
       "siteId": "1776342303368",
       "weight": 8,
@@ -129,14 +129,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/mise-a-disposition-de-moyens-de-substitution-aux-a-1701000002.webp",
       "id": "1701000002",
-      "updatedAt": "2026-12-14T13:41:54.853Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Électrification du terminal 1 au bâtiment Nodal",
-      "description": "Création d'un poste de transformation au terminal 1 pour l'électrification des aires de stationnement avion",
+      "description": "MOE - Création d'un poste de transformation au terminal 1 de Paris-Charles de Gaulle et électrification des aires de stationnement avion jusqu'au bâtiment Nodal, pour alimenter les avions au sol en substitution de leurs moteurs auxiliaires (APU).",
       "partnerId": "1776343887130",
       "siteId": "1776408149145",
       "weight": 9,
@@ -151,14 +151,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/electrification-terminal-1-aeroport-paris-cdg.webp",
       "id": "1776175141867",
-      "updatedAt": "2026-12-16T14:46:55.879Z",
+      "updatedAt": "2026-12-30T08:04:30.194Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "aeroportuaire",
       "title": "Déploiement de solutions PCA",
-      "description": "AUDIT - Déploiement de solutions PCA.",
+      "description": "AUDIT - Déploiement de solutions PCA (air préconditionné) à l'aéroport du Luxembourg. Ces équipements au sol climatisent ou chauffent la cabine des avions en escale, sans recourir à leur moteur auxiliaire (APU).",
       "partnerId": "1777583288814",
       "siteId": "1777583344884",
       "weight": 6,
@@ -173,14 +173,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/solutions-pca-aeroport-luxembourg.webp",
       "id": 1779094381499,
-      "updatedAt": "2026-12-18T07:14:14.757Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": null,
       "longitude": null
     },
     {
       "category": "aeroportuaire",
       "title": "Restructuration du système de contrôle d'accès et de vidéosurveillance",
-      "description": "MOE - Restructuration complète du système de contrôle d'accès et de vidéosurveillance",
+      "description": "MOE - Restructuration complète du système de contrôle d'accès et de vidéosurveillance de l'aéroport Chambéry Savoie Mont Blanc, les deux systèmes de sûreté qui servent à gérer les accès et à surveiller le site.",
       "partnerId": "1776348471571",
       "siteId": "1776342303373",
       "weight": 5,
@@ -195,14 +195,14 @@
       ],
       "imageUrl": "images/references/aeroportuaire/controle-acces-videosurveillance-aeroport-chambery.webp",
       "id": 1776259606639,
-      "updatedAt": "2026-12-18T07:14:40.887Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": null,
       "longitude": null
     },
     {
       "category": "aeroportuaire",
       "title": "Modernisation du système de contrôle d'accès et de vidéo surveillance",
-      "description": "MOE - Conception et suivi de chantier des travaux de modernisation du système de contrôle d'accès et de vidéo surveillance de l'aéroport Toulon Hyères",
+      "description": "MOE - Modernisation du système de contrôle d'accès et de vidéosurveillance de l'aéroport Toulon Hyères : conception du projet, puis suivi de chantier des travaux sur ces deux systèmes de sûreté.",
       "partnerId": "3",
       "siteId": "1776427473248",
       "weight": 5,
@@ -217,7 +217,7 @@
       ],
       "imageUrl": "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp",
       "id": 1776427620265,
-      "updatedAt": "2026-12-18T07:17:45.434Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": null,
       "longitude": null
     }
@@ -226,7 +226,7 @@
     {
       "category": "portuaire",
       "title": "Construction de la nouvelle jetée Albert Edouard",
-      "description": "MOE - Conception et suivi de chantier de la reconstruction de la jetée Albert Edouard du vieux port de Cannes. Création d'un poste de transformation électrique pour l'alimentation des bornes bateaux. Dimensionnement des VRD de la distribution électrique.",
+      "description": "MOE - Reconstruction de la jetée Albert Edouard du vieux port de Cannes, de la conception au suivi de chantier : poste de transformation électrique pour alimenter les bornes bateaux et dimensionnement des VRD de la distribution électrique.",
       "partnerId": "8",
       "siteId": "1776426604594",
       "weight": 7,
@@ -243,14 +243,15 @@
       "id": 1776426767186,
       "createdAt": "2026-04-17T11:52:47.186Z",
       "latitude": 0,
-      "longitude": 0
+      "longitude": 0,
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     }
   ],
   "hospitalier": [
     {
       "category": "hospitalier",
       "title": "Création de 3 blocs opératoires",
-      "description": "MOE - Conception et suivi de chantier pour la création de 3 blocs opératoire à la Clinique Saint Jean à Cagnes sur Mer",
+      "description": "MOE - Création de 3 blocs opératoires à la Clinique Saint-Jean, à Cagnes-sur-Mer : conception et suivi de chantier des installations électriques, courants forts et courants faibles.",
       "partnerId": "1776425831852",
       "siteId": "1776425893628",
       "weight": 5,
@@ -267,12 +268,13 @@
       "id": 1776426097930,
       "createdAt": "2026-04-17T11:41:37.930Z",
       "latitude": 0,
-      "longitude": 0
+      "longitude": 0,
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     },
     {
       "category": "hospitalier",
       "title": "Restructuration partielle d'installation de distribution électrique HT/BT",
-      "description": "MOE - Conception et suivi de chantier pour la réalisation d'une restructuration partielle de l'installation de distribution électrique HT/BT.",
+      "description": "MOE - Restructuration partielle de la distribution électrique haute et basse tension (HT/BT) du Centre hospitalier intercommunal de Fréjus Saint-Raphaël, de la conception au suivi de chantier.",
       "partnerId": "11",
       "siteId": "1776426167244",
       "weight": 7,
@@ -289,12 +291,13 @@
       "id": 1776426458928,
       "createdAt": "2026-04-17T11:47:38.928Z",
       "latitude": 0,
-      "longitude": 0
+      "longitude": 0,
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     },
     {
       "category": "hospitalier",
       "title": "Installation électrique et GTB de la Clinique Saint-Georges",
-      "description": "MOE - Installation électrique et système de gestion technique du bâtiment de la Clinique Saint-Georges à Nice.",
+      "description": "MOE - Installation électrique et gestion technique du bâtiment (GTB) de la Clinique Saint-Georges, à Nice, pour le Groupe Kantys. La GTB centralise la surveillance et la commande des équipements techniques.",
       "partnerId": "10",
       "siteId": "1776342303375",
       "weight": 5,
@@ -309,7 +312,7 @@
       ],
       "imageUrl": "images/references/hospitalier/installation-electrique-et-gtb-de-la-clinique-sain-1702000002.webp",
       "id": "1702000002",
-      "updatedAt": "2026-12-18T07:18:18.755Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": null,
       "longitude": null
     }
@@ -318,7 +321,7 @@
     {
       "category": "public",
       "title": "Renouvellement de la GTB et rénovation du local GTB",
-      "description": "MOE - Conception et suivi de chantier du renouvellement de la GTB et du local GTB du Palais des Festivals, avec création d'un anneau réseau technique ANSSI et supervision unifiée de l'ensemble des services techniques.",
+      "description": "MOE - Renouvellement de la GTB et rénovation du local GTB du Palais des Festivals de Cannes, de la conception au suivi de chantier : anneau réseau technique ANSSI et supervision unifiée de l'ensemble des services techniques.",
       "partnerId": "4",
       "siteId": "1776419526824",
       "weight": 8,
@@ -333,14 +336,14 @@
       ],
       "imageUrl": "images/references/public/renouvellement-de-la-gtb-et-renovation-du-local-gt-1776419953426.webp",
       "id": 1776419953426,
-      "updatedAt": "2026-12-14T13:41:49.694Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "public",
       "title": "Remplacement du TGBT Ginesy",
-      "description": "MOE - Remplacement du TGBT Ginesy du CADAM par un TGBT d'indice de service 232, avec maintien des alimentations prioritaires depuis le GRP et un TG provisoire.",
+      "description": "MOE - Remplacement du TGBT du bâtiment Ginesy, au CADAM à Nice, par un TGBT d'indice de service 232 : diagnostic, études et suivi des travaux, avec maintien des alimentations prioritaires depuis le GRP et un TG provisoire.",
       "partnerId": "7",
       "siteId": "1776342303379",
       "weight": 5,
@@ -355,14 +358,14 @@
       ],
       "imageUrl": "images/references/public/remplacement-du-tgbt-ginesy-1765183150373.webp",
       "id": "1765183150373",
-      "updatedAt": "2026-12-14T13:41:49.898Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "public",
       "title": "TGBT Cheiron",
-      "description": "Installation et mise en service du Tableau Général Basse Tension - Distribution électrique",
+      "description": "ÉTUDES - Tableau général basse tension (TGBT) du bâtiment Cheiron, au CADAM à Nice, pour le Département des Alpes-Maritimes : relevés, campagne d'analyse de puissance, note de calcul et schémas.",
       "partnerId": "7",
       "siteId": "1776342303377",
       "weight": 3,
@@ -377,14 +380,14 @@
       ],
       "imageUrl": "images/references/public/tgbt-cheiron-1704000001.webp",
       "id": "1704000001",
-      "updatedAt": "2026-12-30T07:53:30.505Z"
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     }
   ],
   "hotellerie": [
     {
       "category": "hotellerie",
       "title": "Réhabilitation complète de l'Hôtel 3.14",
-      "description": "MOE - Conception et suivi de chantier de la réhabilitation complète de l'Hôtel 3.14 à Cannes.",
+      "description": "MOE - Réhabilitation complète de l'Hôtel 3.14, à Cannes : CEA Ingénierie assure la conception et le suivi de chantier des installations électriques de l'établissement.",
       "partnerId": "1776407414405",
       "siteId": "1776342303380",
       "weight": 5,
@@ -399,14 +402,14 @@
       ],
       "imageUrl": "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp",
       "id": 1776259427110,
-      "updatedAt": "2026-12-15T09:47:52.632Z",
+      "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": 0,
       "longitude": 0
     },
     {
       "category": "hotellerie",
       "title": "Modification de la GTB du Grand Hôtel du Cap",
-      "description": "MOE - Modification de la GTB du Grand Hôtel du Cap Ferrat",
+      "description": "MOE - Modification de la GTB du Grand Hôtel du Cap Ferrat, à Saint-Jean-Cap-Ferrat. La gestion technique du bâtiment centralise la surveillance et la commande des équipements techniques de l'hôtel.",
       "partnerId": "1798617456013",
       "siteId": "1798617508093",
       "weight": 6,
@@ -421,14 +424,14 @@
       ],
       "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
       "id": 1776667640805,
-      "updatedAt": "2026-12-30T07:58:23.477Z"
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     }
   ],
   "commerces": [
     {
       "category": "commerces",
       "title": "Remplacement du TGBT et changement du régime de neutre",
-      "description": "MOE - Remplacement du TGBT et changement du régime de neutre",
+      "description": "MOE - Remplacement du TGBT et changement du régime de neutre du Casino de Monte-Carlo, pour SBM Monte-Carlo. Le régime de neutre détermine la façon dont l'installation protège les personnes en cas de défaut électrique.",
       "partnerId": "5",
       "siteId": "1776409818094",
       "weight": 8,
@@ -443,14 +446,14 @@
       ],
       "imageUrl": "images/references/commerces/modification-du-tgbt-1776410142215.webp",
       "id": 1776410142215,
-      "updatedAt": "2026-12-30T07:59:44.222Z"
+      "updatedAt": "2026-12-30T08:04:30.195Z"
     }
   ],
   "parking": [
     {
       "category": "parking",
       "title": "Évolution IRVE du parking Port Lympia",
-      "description": "MOE - Poste HTA/BT et 40 bornes IRVE du parking Lympia.",
+      "description": "MOE - Poste HTA/BT et 40 bornes de recharge pour véhicules électriques (IRVE) au parking du Port Lympia, à Nice, pour la Métropole Nice Côte d'Azur. Le poste fournit la puissance nécessaire aux bornes.",
       "partnerId": "6",
       "siteId": "1776851599993",
       "weight": 5,
@@ -465,7 +468,8 @@
       ],
       "imageUrl": "images/references/parking/evolution-irve-du-parking-port-lympia-1701000005.webp",
       "id": "1701000005",
-      "updatedAt": "2026-12-30T07:50:09.049Z"
+      "updatedAt": "2026-12-30T08:04:30.196Z"
     }
-  ]
+  ],
+  "bureaux": []
 }

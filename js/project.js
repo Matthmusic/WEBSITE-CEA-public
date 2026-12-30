@@ -175,6 +175,7 @@ function renderRelated(match, flat, partners, sites) {
         </div>
       </div>
       ${match.description ? `<p class="proj-desc">${esc(match.description)}</p>` : ''}
+      ${String(match.details || '').split(/\r?\n\s*\r?\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p class="proj-desc proj-details">${esc(p)}</p>`).join('')}
     </div>
   `;
 

@@ -268,5 +268,45 @@
     "address": "",
     "latitude": null,
     "longitude": null
+  },
+  {
+    "id": 1798617868527,
+    "slug": "sbm-monte-carlo",
+    "name": "SBM Monte-Carlo",
+    "partnerId": "5",
+    "category": "commerces",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798618054648,
+    "slug": "mairie-de-saint-tropez",
+    "name": "Mairie de Saint-Tropez",
+    "partnerId": "1798616318634",
+    "category": "public",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798618058357,
+    "slug": "departement-des-alpes-maritimes",
+    "name": "Département des Alpes-Maritimes",
+    "partnerId": "7",
+    "category": "public",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798619439310,
+    "slug": "hopital-prive-tzanck-mougins",
+    "name": "Hôpital privé Tzanck Mougins",
+    "partnerId": "1798616415519",
+    "category": "hospitalier",
+    "address": "",
+    "latitude": null,
+    "longitude": null
   }
 ]
