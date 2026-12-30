@@ -556,28 +556,6 @@
   "hotellerie": [
     {
       "category": "hotellerie",
-      "title": "Réhabilitation complète de l'Hôtel 3.14",
-      "description": "MOE - Réhabilitation complète de l'Hôtel 3.14, à Cannes : CEA Ingénierie assure la conception et le suivi de chantier des installations électriques de l'établissement.",
-      "partnerId": "1776407414405",
-      "siteId": "1776342303380",
-      "weight": 5,
-      "date": "2025-08",
-      "endDate": "",
-      "address": "Rue François Einesy, La Lepre, Cannes, Grasse, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06407, France",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp"
-      ],
-      "imageUrl": "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp",
-      "id": 1776259427110,
-      "updatedAt": "2026-12-30T08:04:30.195Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "category": "hotellerie",
       "title": "Modification de la GTB du Grand Hôtel du Cap",
       "description": "MOE - Modification de la GTB du Grand Hôtel du Cap Ferrat, à Saint-Jean-Cap-Ferrat. La gestion technique du bâtiment centralise la surveillance et la commande des équipements techniques de l'hôtel.",
       "partnerId": "1798617456013",
@@ -595,28 +573,6 @@
       "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
       "id": 1776667640805,
       "updatedAt": "2026-12-30T08:04:30.195Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "id": 1798622404634,
-      "category": "hotellerie",
-      "title": "Rénovation de l'Hôtel Villa Victoria : courants forts et faibles",
-      "description": "MOE - Maîtrise d'œuvre des lots courants forts et courants faibles (CFO/CFA) de la rénovation de l'Hôtel Villa Victoria, du sous-sol au 4e étage, incluant la gestion technique du bâtiment (GTB) et le Wi-Fi.",
-      "partnerId": "1798616427966",
-      "siteId": "1798622409652",
-      "weight": 7,
-      "date": "2026-07",
-      "endDate": "",
-      "address": "",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/illustrations/projets/hotellerie-tgbt-gtb-vdi-wifi-3cf69923.webp"
-      ],
-      "imageUrl": "",
-      "createdAt": "2026-12-30T09:20:04.634Z",
       "latitude": 0,
       "longitude": 0
     },
@@ -656,6 +612,46 @@
         },
         "model": "1e5d852b2792eb72"
       }
+    },
+    {
+      "category": "hotellerie",
+      "title": "Rénovation de l'Hôtel Villa Victoria : courants forts et faibles",
+      "description": "MOE - Maîtrise d'œuvre des lots courants forts et courants faibles (CFO/CFA) de la rénovation de l'Hôtel Villa Victoria, du sous-sol au 4e étage, incluant la gestion technique du bâtiment (GTB) et le Wi-Fi.",
+      "partnerId": "1798616427966",
+      "siteId": "1798622409652",
+      "weight": 2,
+      "date": "2026-07",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": 0,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/hotellerie-tgbt-gtb-vdi-wifi-3cf69923.webp"
+      ],
+      "imageUrl": "",
+      "id": 1798622404634,
+      "updatedAt": "2026-12-30T10:39:22.771Z"
+    },
+    {
+      "category": "hotellerie",
+      "title": "Réhabilitation complète de l'Hôtel 3.14",
+      "description": "MOE - Réhabilitation complète de l'Hôtel 3.14, à Cannes : CEA Ingénierie assure la conception et le suivi de chantier des installations électriques de l'établissement.",
+      "partnerId": "1776407414405",
+      "siteId": "1776342303380",
+      "weight": 8,
+      "date": "2025-08",
+      "endDate": "",
+      "address": "Rue François Einesy, La Lepre, Cannes, Grasse, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06407, France",
+      "budgetAmount": 0,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp"
+      ],
+      "imageUrl": "images/references/hotellerie/rehabilitation-hotel-3-14-cannes.webp",
+      "id": 1776259427110,
+      "updatedAt": "2026-12-30T10:39:38.818Z"
     }
   ],
   "commerces": [
