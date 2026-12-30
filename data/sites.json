@@ -266,8 +266,8 @@
     "partnerId": "1798617456013",
     "category": "hotellerie",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798617868527,
@@ -276,8 +276,8 @@
     "partnerId": "5",
     "category": "commerces",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798618054648,
@@ -286,8 +286,8 @@
     "partnerId": "1798616318634",
     "category": "public",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798618058357,
@@ -295,7 +295,7 @@
     "name": "Département des Alpes-Maritimes",
     "partnerId": "7",
     "category": "public",
-    "address": "",
+    "address": "maison des solidarité nice",
     "latitude": null,
     "longitude": null
   },
@@ -306,8 +306,8 @@
     "partnerId": "1798616415519",
     "category": "hospitalier",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798622357586,
@@ -316,8 +316,8 @@
     "partnerId": "1776343887130",
     "category": "aeroportuaire",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798622390251,
@@ -325,7 +325,7 @@
     "name": "Aéroport Clermont-Ferrand Auvergne",
     "partnerId": "1798616339837",
     "category": "aeroportuaire",
-    "address": "",
+    "address": "Aéroport de Clermont-Ferrand Auvergne, Rue Élisée Reclus, Les Ronzières, Sainte-Anne, Clermont-Ferrand, Puy-de-Dôme, Auvergne-Rhône-Alpes, France métropolitaine, 63100, France",
     "latitude": null,
     "longitude": null
   },
@@ -336,8 +336,8 @@
     "partnerId": "1798616427966",
     "category": "hotellerie",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798622410201,
@@ -346,7 +346,7 @@
     "partnerId": "1797320103908",
     "category": "hotellerie",
     "address": "",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   }
 ]

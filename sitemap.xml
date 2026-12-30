@@ -37,19 +37,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/projets/eclairage-des-aires-de-stationnement-avion.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.cea-ingenierie.fr/projets/mise-a-disposition-de-moyens-de-substitution-aux-apu.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.cea-ingenierie.fr/projets/electrification-du-terminal-1-au-batiment-nodal.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -79,19 +67,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/projets/eclairage-des-aires-de-stationnement-avions.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.cea-ingenierie.fr/projets/schema-directeur-electrique.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.cea-ingenierie.fr/projets/eclairage-des-aires-de-stationnement-avions.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.cea-ingenierie.fr/projets/restructuration-de-la-videosurveillance-et-du-controle-d-acces.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/eclairage-des-aires-de-stationnement-avion.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

@@ -39,10 +39,6 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/remplacement-du-systeme-de-videosurveillance-et-controle-d-acces.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776853929647(&|$)
     RewriteRule ^project\.html$ /projets/travaux-de-creation-d-un-poste-d-acces-routier-et-d-inspection-filtrage-parif.html? [R=301,L]
-    RewriteCond %{QUERY_STRING} (^|&)project=1776427337034(&|$)
-    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avion.html? [R=301,L]
-    RewriteCond %{QUERY_STRING} (^|&)project=1776175141867(&|$)
-    RewriteRule ^project\.html$ /projets/electrification-du-terminal-1-au-batiment-nodal.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1779094381499(&|$)
     RewriteRule ^project\.html$ /projets/deploiement-de-solutions-pca.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776259606639(&|$)
@@ -51,12 +47,14 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/modernisation-du-systeme-de-controle-d-acces-et-de-video-surveillance.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1798622352356(&|$)
     RewriteRule ^project\.html$ /projets/electrification-airside-du-terminal-1-et-du-batiment-nodal-a-paris-cdg.html? [R=301,L]
-    RewriteCond %{QUERY_STRING} (^|&)project=1798622354528(&|$)
-    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avions.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1798622386498(&|$)
     RewriteRule ^project\.html$ /projets/schema-directeur-electrique.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622354528(&|$)
+    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avions.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1798622387879(&|$)
     RewriteRule ^project\.html$ /projets/restructuration-de-la-videosurveillance-et-du-controle-d-acces.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776427337034(&|$)
+    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avion.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776426767186(&|$)
     RewriteRule ^project\.html$ /projets/construction-de-la-nouvelle-jetee-albert-edouard.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776426097930(&|$)
