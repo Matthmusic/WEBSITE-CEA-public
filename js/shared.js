@@ -59,5 +59,5 @@ function statusOf(endDate) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   d.setHours(0, 0, 0, 0);
-  return d <= today ? { key: 'delivered', label: 'Terminé' } : { key: 'ongoing', label: 'En cours' };
+  return d <= today ? { key: 'delivered', label: 'Livré' } : { key: 'ongoing', label: 'En cours' };
 }
