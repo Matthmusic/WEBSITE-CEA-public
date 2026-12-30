@@ -558,5 +558,14 @@
     "weight": 4,
     "certified": false,
     "certifiedDescription": ""
+  },
+  {
+    "id": 1798617456013,
+    "name": "Grand Hôtel du Cap Ferrat",
+    "logo": "images/Confiance/grand-hotel-du-cap-ferrat.webp",
+    "slug": "grand-hotel-du-cap-ferrat",
+    "weight": 6,
+    "certified": false,
+    "certifiedDescription": ""
   }
 ]

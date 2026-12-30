@@ -97,19 +97,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/projets/tgbt-cheiron.html</loc>
-    <lastmod>2026-04-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.cea-ingenierie.fr/projets/renouvellement-de-la-gtb-et-renovation-du-local-gtb.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.cea-ingenierie.fr/projets/creation-de-la-gtc-du-batiment-plaza.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -121,8 +109,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/projets/modification-de-la-gtb-du-grand-hotel-du-cap.html</loc>
-    <lastmod>2026-04-20</lastmod>
+    <loc>https://www.cea-ingenierie.fr/projets/tgbt-cheiron.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -133,14 +121,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cea-ingenierie.fr/projets/modification-du-tgbt.html</loc>
-    <lastmod>2026-04-17</lastmod>
+    <loc>https://www.cea-ingenierie.fr/projets/modification-de-la-gtb-du-grand-hotel-du-cap.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/remplacement-du-tgbt-et-changement-du-regime-de-neutre.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.cea-ingenierie.fr/projets/evolution-irve-du-parking-port-lympia.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -35,8 +35,6 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/installation-electrique-et-gtb-de-la-clinique-saint-georges.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1704000001(&|$)
     RewriteRule ^project\.html$ /projets/tgbt-cheiron.html? [R=301,L]
-    RewriteCond %{QUERY_STRING} (^|&)project=1704000003(&|$)
-    RewriteRule ^project\.html$ /projets/creation-de-la-gtc-du-batiment-plaza.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776259794614(&|$)
     RewriteRule ^project\.html$ /projets/remplacement-du-systeme-de-videosurveillance-et-controle-d-acces.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776853929647(&|$)
@@ -61,12 +59,12 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/renouvellement-de-la-gtb-et-renovation-du-local-gtb.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1765183150373(&|$)
     RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-ginesy.html? [R=301,L]
-    RewriteCond %{QUERY_STRING} (^|&)project=1776667640805(&|$)
-    RewriteRule ^project\.html$ /projets/modification-de-la-gtb-du-grand-hotel-du-cap.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776259427110(&|$)
     RewriteRule ^project\.html$ /projets/rehabilitation-complete-de-l-hotel-3-14.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1776667640805(&|$)
+    RewriteRule ^project\.html$ /projets/modification-de-la-gtb-du-grand-hotel-du-cap.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776410142215(&|$)
-    RewriteRule ^project\.html$ /projets/modification-du-tgbt.html? [R=301,L]
+    RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-et-changement-du-regime-de-neutre.html? [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

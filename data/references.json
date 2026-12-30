@@ -152,8 +152,8 @@
       "imageUrl": "images/references/aeroportuaire/electrification-terminal-1-aeroport-paris-cdg.webp",
       "id": "1776175141867",
       "updatedAt": "2026-12-16T14:46:55.879Z",
-      "latitude": null,
-      "longitude": null
+      "latitude": 0,
+      "longitude": 0
     },
     {
       "category": "aeroportuaire",
@@ -173,7 +173,9 @@
       ],
       "imageUrl": "images/references/aeroportuaire/solutions-pca-aeroport-luxembourg.webp",
       "id": 1779094381499,
-      "updatedAt": "2026-12-18T07:14:14.757Z"
+      "updatedAt": "2026-12-18T07:14:14.757Z",
+      "latitude": null,
+      "longitude": null
     },
     {
       "category": "aeroportuaire",
@@ -193,7 +195,9 @@
       ],
       "imageUrl": "images/references/aeroportuaire/controle-acces-videosurveillance-aeroport-chambery.webp",
       "id": 1776259606639,
-      "updatedAt": "2026-12-18T07:14:40.887Z"
+      "updatedAt": "2026-12-18T07:14:40.887Z",
+      "latitude": null,
+      "longitude": null
     },
     {
       "category": "aeroportuaire",
@@ -213,7 +217,9 @@
       ],
       "imageUrl": "images/references/aeroportuaire/modernisation-du-systeme-de-controle-d-acces-et-de-1776427620265.webp",
       "id": 1776427620265,
-      "updatedAt": "2026-12-18T07:17:45.434Z"
+      "updatedAt": "2026-12-18T07:17:45.434Z",
+      "latitude": null,
+      "longitude": null
     }
   ],
   "portuaire": [
@@ -303,32 +309,12 @@
       ],
       "imageUrl": "images/references/hospitalier/installation-electrique-et-gtb-de-la-clinique-sain-1702000002.webp",
       "id": "1702000002",
-      "updatedAt": "2026-12-18T07:18:18.755Z"
+      "updatedAt": "2026-12-18T07:18:18.755Z",
+      "latitude": null,
+      "longitude": null
     }
   ],
   "public": [
-    {
-      "category": "public",
-      "title": "TGBT Cheiron",
-      "description": "Installation et mise en service du Tableau Général Basse Tension - Distribution électrique",
-      "partnerId": "7",
-      "siteId": "1776342303377",
-      "weight": 5,
-      "date": "2023-08-25",
-      "endDate": "",
-      "address": "Centre Administratif départemental - CADAM, Traverse Digue des Français, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06700, France",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/public/tgbt-cheiron-1704000001.webp"
-      ],
-      "imageUrl": "images/references/public/tgbt-cheiron-1704000001.webp",
-      "id": "1704000001",
-      "updatedAt": "2026-04-17T10:36:25.071Z",
-      "latitude": 0,
-      "longitude": 0
-    },
     {
       "category": "public",
       "title": "Renouvellement de la GTB et rénovation du local GTB",
@@ -353,28 +339,6 @@
     },
     {
       "category": "public",
-      "title": "Création de la GTC du bâtiment Plaza",
-      "description": "ÉTUDES - Création de la GTC du bâtiment Plaza et supervision technique centralisée.",
-      "partnerId": "6",
-      "siteId": "1776342303378",
-      "weight": 5,
-      "date": "2024-04-12",
-      "endDate": "",
-      "address": "Plaza, Boulevard René Cassin, Les Moulins, Caucade, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06299, France",
-      "budgetAmount": 0,
-      "budgetCurrency": "EUR",
-      "showBudget": false,
-      "images": [
-        "images/references/public/creation-de-la-gtc-du-batiment-plaza-1704000003.webp"
-      ],
-      "imageUrl": "images/references/public/creation-de-la-gtc-du-batiment-plaza-1704000003.webp",
-      "id": "1704000003",
-      "updatedAt": "2026-12-14T13:41:49.875Z",
-      "latitude": 0,
-      "longitude": 0
-    },
-    {
-      "category": "public",
       "title": "Remplacement du TGBT Ginesy",
       "description": "MOE - Remplacement du TGBT Ginesy du CADAM par un TGBT d'indice de service 232, avec maintien des alimentations prioritaires depuis le GRP et un TG provisoire.",
       "partnerId": "7",
@@ -394,31 +358,29 @@
       "updatedAt": "2026-12-14T13:41:49.898Z",
       "latitude": 0,
       "longitude": 0
-    }
-  ],
-  "hotellerie": [
+    },
     {
-      "category": "hotellerie",
-      "title": "Modification de la GTB du Grand Hôtel du Cap",
-      "description": "MOE - Modification de la GTB du Grand Hôtel du Cap Ferrat",
-      "partnerId": "1776667450033",
-      "siteId": "1776667479553",
-      "weight": 6,
-      "date": "2026-03-09",
-      "endDate": "",
-      "address": "Grand Hôtel du Cap Ferrat, Avenue Dehouve - Voyenne, Saint-Jean-Cap-Ferrat, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06230, France",
+      "category": "public",
+      "title": "TGBT Cheiron",
+      "description": "Installation et mise en service du Tableau Général Basse Tension - Distribution électrique",
+      "partnerId": "7",
+      "siteId": "1776342303377",
+      "weight": 3,
+      "date": "2023-08",
+      "endDate": "2024-01",
+      "address": "Centre Administratif départemental - CADAM, Traverse Digue des Français, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06700, France",
       "budgetAmount": 0,
       "budgetCurrency": "EUR",
       "showBudget": false,
       "images": [
-        "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp"
+        "images/references/public/tgbt-cheiron-1704000001.webp"
       ],
-      "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
-      "id": 1776667640805,
-      "updatedAt": "2026-04-20T06:47:42.019Z",
-      "latitude": 0,
-      "longitude": 0
-    },
+      "imageUrl": "images/references/public/tgbt-cheiron-1704000001.webp",
+      "id": "1704000001",
+      "updatedAt": "2026-12-30T07:53:30.505Z"
+    }
+  ],
+  "hotellerie": [
     {
       "category": "hotellerie",
       "title": "Réhabilitation complète de l'Hôtel 3.14",
@@ -440,18 +402,38 @@
       "updatedAt": "2026-12-15T09:47:52.632Z",
       "latitude": 0,
       "longitude": 0
+    },
+    {
+      "category": "hotellerie",
+      "title": "Modification de la GTB du Grand Hôtel du Cap",
+      "description": "MOE - Modification de la GTB du Grand Hôtel du Cap Ferrat",
+      "partnerId": "1798617456013",
+      "siteId": "1798617508093",
+      "weight": 6,
+      "date": "2026-03",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": 0,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp"
+      ],
+      "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
+      "id": 1776667640805,
+      "updatedAt": "2026-12-30T07:58:23.477Z"
     }
   ],
   "commerces": [
     {
       "category": "commerces",
-      "title": "Modification du TGBT",
+      "title": "Remplacement du TGBT et changement du régime de neutre",
       "description": "MOE - Remplacement du TGBT et changement du régime de neutre",
       "partnerId": "5",
       "siteId": "1776409818094",
       "weight": 8,
-      "date": "2024-11-04",
-      "endDate": "",
+      "date": "2024-11",
+      "endDate": "2026-10",
       "address": "Place du Casino, Monte-Carlo, Monaco",
       "budgetAmount": 0,
       "budgetCurrency": "EUR",
@@ -461,9 +443,7 @@
       ],
       "imageUrl": "images/references/commerces/modification-du-tgbt-1776410142215.webp",
       "id": 1776410142215,
-      "updatedAt": "2026-04-17T12:52:16.298Z",
-      "latitude": 0,
-      "longitude": 0
+      "updatedAt": "2026-12-30T07:59:44.222Z"
     }
   ],
   "parking": [
@@ -474,8 +454,8 @@
       "partnerId": "6",
       "siteId": "1776851599993",
       "weight": 5,
-      "date": "2023-12-15",
-      "endDate": "",
+      "date": "2023-12",
+      "endDate": "2024-07",
       "address": "Nice Lympia, 6, Quai Papacino, Le Port, Carabacel, Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, 06300, France",
       "budgetAmount": 0,
       "budgetCurrency": "EUR",
@@ -485,9 +465,7 @@
       ],
       "imageUrl": "images/references/parking/evolution-irve-du-parking-port-lympia-1701000005.webp",
       "id": "1701000005",
-      "updatedAt": "2026-12-14T13:41:50.053Z",
-      "latitude": 0,
-      "longitude": 0
+      "updatedAt": "2026-12-30T07:50:09.049Z"
     }
   ]
 }
