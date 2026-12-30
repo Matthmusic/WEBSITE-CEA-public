@@ -73,6 +73,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.cea-ingenierie.fr/projets/electrification-airside-du-terminal-1-et-du-batiment-nodal-a-paris-cdg.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/eclairage-des-aires-de-stationnement-avions.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/schema-directeur-electrique.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/restructuration-de-la-videosurveillance-et-du-controle-d-acces.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.cea-ingenierie.fr/projets/construction-de-la-nouvelle-jetee-albert-edouard.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
@@ -115,6 +139,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.cea-ingenierie.fr/projets/remplacement-des-tgbt-de-la-msd-velleda.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/remplacement-des-tgbt-et-coffrets-divisionnaires-a-valberg.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/remplacement-du-tgbt-a-berre-les-alpes.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/tgbt-et-groupe-electrogene-du-parc-auto-de-carros.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/remplacement-du-tgbt-du-batiment-ginesy.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.cea-ingenierie.fr/projets/rehabilitation-complete-de-l-hotel-3-14.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
@@ -127,7 +181,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.cea-ingenierie.fr/projets/renovation-de-l-hotel-villa-victoria-courants-forts-et-faibles.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/audit-des-installations-electriques.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.cea-ingenierie.fr/projets/remplacement-du-tgbt-et-changement-du-regime-de-neutre.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/passage-du-regime-it-au-regime-tns-du-tgbt-de-l-opera.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cea-ingenierie.fr/projets/securisation-des-onduleurs-des-jeux-du-cafe-de-paris.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>

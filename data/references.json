@@ -220,6 +220,86 @@
       "updatedAt": "2026-12-30T08:04:30.195Z",
       "latitude": null,
       "longitude": null
+    },
+    {
+      "id": 1798622352356,
+      "category": "aeroportuaire",
+      "title": "Électrification airside du Terminal 1 et du bâtiment Nodal à Paris-CDG",
+      "description": "MOE - Marché subséquent MA03 d'ADP : électrification airside du Terminal 1 au bâtiment Nodal à Paris-CDG, en groupement avec IMING et Sogeti. AVP, études de modification de programme, vétustés d'infrastructure et 400 Hz.",
+      "partnerId": "1776343887130",
+      "siteId": "1798622357586",
+      "weight": 9,
+      "date": "2025-11",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/aeroportuaire-2b66b869.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/aeroportuaire-2b66b869.webp",
+      "createdAt": "2026-12-30T09:19:12.356Z"
+    },
+    {
+      "id": 1798622354528,
+      "category": "aeroportuaire",
+      "title": "Éclairage des aires de stationnement avions",
+      "description": "MOE - Éclairage par mâts des aires de stationnement avions de l'Aéroport de Bordeaux-Mérignac, avec Sogeti Ingénierie Airports : conception, consultation, suivi des travaux et opérations préalables à la réception.",
+      "partnerId": "16",
+      "siteId": "1776342303369",
+      "weight": 9,
+      "date": "2024-10",
+      "endDate": "",
+      "address": "Aéroport de Bordeaux-Mérignac, Piste d'Entraînement Conduite Poids-Lourds, Beaudésert, Mérignac, Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33700, France",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/aeroportuaire-lighting-67fb4157.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/aeroportuaire-lighting-67fb4157.webp",
+      "createdAt": "2026-12-30T09:19:14.528Z"
+    },
+    {
+      "id": 1798622386498,
+      "category": "aeroportuaire",
+      "title": "Schéma directeur électrique",
+      "description": "MOE - Définition du schéma directeur électrique de l'Aéroport de Strasbourg-Entzheim, en groupement avec Sogeti Ingénierie Airports : audit technique des installations HTA/BT, puis élaboration du schéma directeur.",
+      "partnerId": "1776427114916",
+      "siteId": "1776427138812",
+      "weight": 8,
+      "date": "2025-08",
+      "endDate": "",
+      "address": "Aéroport International Strasbourg-Entzheim, Chemin d'Exploitation, Duppigheim, Molsheim, Bas-Rhin, Grand Est, France métropolitaine, 67120, France",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/aeroportuaire-transfo-ee31ea4b.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/aeroportuaire-transfo-ee31ea4b.webp",
+      "createdAt": "2026-12-30T09:19:46.498Z"
+    },
+    {
+      "id": 1798622387879,
+      "category": "aeroportuaire",
+      "title": "Restructuration de la vidéosurveillance et du contrôle d'accès",
+      "description": "MOE - Restructuration des systèmes de vidéosurveillance et de contrôle d'accès de l'Aéroport Clermont-Ferrand Auvergne : phase conception, avec diagnostic de l'existant et rapport d'avant-projet (AVP).",
+      "partnerId": "1798616339837",
+      "siteId": "1798622390251",
+      "weight": 8,
+      "date": "2025-06",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/aeroportuaire-video-access-0b6f6672.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/aeroportuaire-video-access-0b6f6672.webp",
+      "createdAt": "2026-12-30T09:19:47.879Z"
     }
   ],
   "portuaire": [
@@ -381,6 +461,106 @@
       "imageUrl": "images/references/public/tgbt-cheiron-1704000001.webp",
       "id": "1704000001",
       "updatedAt": "2026-12-30T08:04:30.195Z"
+    },
+    {
+      "id": 1798622377187,
+      "category": "public",
+      "title": "Remplacement des TGBT de la MSD Velleda",
+      "description": "AMO - Étude des travaux de remplacement des tableaux généraux basse tension (TGBT) et des coffrets divisionnaires de la Maison des solidarités départementales (MSD) Velleda, pour le Département des Alpes-Maritimes.",
+      "partnerId": "7",
+      "siteId": "1798618058357",
+      "weight": 8,
+      "date": "2026-06",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/public-tgbt-f94f1729.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/public-tgbt-f94f1729.webp",
+      "createdAt": "2026-12-30T09:19:37.187Z"
+    },
+    {
+      "id": 1798622380020,
+      "category": "public",
+      "title": "Remplacement des TGBT et coffrets divisionnaires à Valberg",
+      "description": "AMO - Études et suivi des travaux de remplacement des TGBT et coffrets divisionnaires de deux bâtiments départementaux à Valberg, pour le Département des Alpes-Maritimes : notes de calcul, synoptiques et relevé des non-conformités.",
+      "partnerId": "7",
+      "siteId": "1798618058357",
+      "weight": 8,
+      "date": "2026-05",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/public-tgbt-5fd33d3e.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/public-tgbt-5fd33d3e.webp",
+      "createdAt": "2026-12-30T09:19:40.020Z"
+    },
+    {
+      "id": 1798622383525,
+      "category": "public",
+      "title": "Remplacement du TGBT à Berre-les-Alpes",
+      "description": "AMO - Études et suivi des travaux de remplacement du tableau général basse tension (TGBT) et des coffrets divisionnaires d'un site départemental à Berre-les-Alpes, pour le Département des Alpes-Maritimes.",
+      "partnerId": "7",
+      "siteId": "1798618058357",
+      "weight": 8,
+      "date": "2026-02",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/public-tgbt-a329d4db.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/public-tgbt-a329d4db.webp",
+      "createdAt": "2026-12-30T09:19:43.525Z"
+    },
+    {
+      "id": 1798622389318,
+      "category": "public",
+      "title": "TGBT et groupe électrogène du parc auto de Carros",
+      "description": "AMO - Études et suivi des travaux de remplacement du TGBT du parc auto de Carros et de mise en place d'un groupe électrogène avec inverseur de source, visa des schémas d'exécution compris, pour le Département des Alpes-Maritimes.",
+      "partnerId": "7",
+      "siteId": "1798618058357",
+      "weight": 8,
+      "date": "2025-06",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/public-tgbt-genset-c504508d.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/public-tgbt-genset-c504508d.webp",
+      "createdAt": "2026-12-30T09:19:49.318Z"
+    },
+    {
+      "id": 1798622392811,
+      "category": "public",
+      "title": "Remplacement du TGBT du bâtiment Ginesy",
+      "description": "MOE - Études et suivi des travaux de remplacement du tableau général basse tension (TGBT) du bâtiment Ginesy, sur le site du CADAM à Nice, pour le Département des Alpes-Maritimes : diagnostic, AVP, PRO et consultation.",
+      "partnerId": "7",
+      "siteId": "1798618058357",
+      "weight": 8,
+      "date": "2024-09",
+      "endDate": "2026-02",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/public-tgbt-243dcb48.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/public-tgbt-243dcb48.webp",
+      "createdAt": "2026-12-30T09:19:52.811Z"
     }
   ],
   "hotellerie": [
@@ -425,6 +605,46 @@
       "imageUrl": "images/references/hotellerie/modification-de-la-gtb-du-grand-hotel-du-cap-1776667640805.webp",
       "id": 1776667640805,
       "updatedAt": "2026-12-30T08:04:30.195Z"
+    },
+    {
+      "id": 1798622404634,
+      "category": "hotellerie",
+      "title": "Rénovation de l'Hôtel Villa Victoria : courants forts et faibles",
+      "description": "MOE - Maîtrise d'œuvre des lots courants forts et courants faibles (CFO/CFA) de la rénovation de l'Hôtel Villa Victoria, du sous-sol au 4e étage, incluant la gestion technique du bâtiment (GTB) et le Wi-Fi.",
+      "partnerId": "1798616427966",
+      "siteId": "1798622409652",
+      "weight": 7,
+      "date": "2026-07",
+      "endDate": "",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/hotellerie-tgbt-gtb-vdi-wifi-3cf69923.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/hotellerie-tgbt-gtb-vdi-wifi-3cf69923.webp",
+      "createdAt": "2026-12-30T09:20:04.634Z"
+    },
+    {
+      "id": 1798622406070,
+      "category": "hotellerie",
+      "title": "Audit des installations électriques",
+      "description": "AUDIT - Audit des installations électriques de l'hôtel Le Negresco, à Nice, du poste au tableau général basse tension (TGBT) et à la distribution des différents niveaux, pour établir un état des lieux.",
+      "partnerId": "1797320103908",
+      "siteId": "1798622410201",
+      "weight": 7,
+      "date": "2026-06",
+      "endDate": "2026-12",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/hotellerie-tgbt-81c48551.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/hotellerie-tgbt-81c48551.webp",
+      "createdAt": "2026-12-30T09:20:06.070Z"
     }
   ],
   "commerces": [
@@ -447,6 +667,46 @@
       "imageUrl": "images/references/commerces/modification-du-tgbt-1776410142215.webp",
       "id": 1776410142215,
       "updatedAt": "2026-12-30T08:04:30.195Z"
+    },
+    {
+      "id": 1798622356320,
+      "category": "commerces",
+      "title": "Passage du régime IT au régime TNS du TGBT de l'Opéra",
+      "description": "MOE - Étude du changement de régime de neutre du tableau général basse tension (TGBT) de l'Opéra de Monte-Carlo, du schéma IT vers le schéma TNS, à partir des DOE et du relevé du poste HT/BT, pour SBM Monte-Carlo.",
+      "partnerId": "5",
+      "siteId": "1798617868527",
+      "weight": 9,
+      "date": "2024-03",
+      "endDate": "2026-03",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/commerces-tgbt-1876a2a2.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/commerces-tgbt-1876a2a2.webp",
+      "createdAt": "2026-12-30T09:19:16.320Z"
+    },
+    {
+      "id": 1798622358339,
+      "category": "commerces",
+      "title": "Sécurisation des onduleurs des jeux du Café de Paris",
+      "description": "MOE - Sécurisation de l'alimentation électrique des onduleurs des jeux du Café de Paris, à Monaco, pour SBM Monte-Carlo : étude préalable puis mission de maîtrise d'œuvre avec consultation des entreprises.",
+      "partnerId": "5",
+      "siteId": "1798617868527",
+      "weight": 9,
+      "date": "2023-10",
+      "endDate": "2025-10",
+      "address": "",
+      "budgetAmount": null,
+      "budgetCurrency": "EUR",
+      "showBudget": false,
+      "images": [
+        "images/illustrations/projets/commerces-ups-f09dd3d0.webp"
+      ],
+      "imageUrl": "images/illustrations/projets/commerces-ups-f09dd3d0.webp",
+      "createdAt": "2026-12-30T09:19:18.339Z"
     }
   ],
   "parking": [

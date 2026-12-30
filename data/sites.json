@@ -308,5 +308,45 @@
     "address": "",
     "latitude": null,
     "longitude": null
+  },
+  {
+    "id": 1798622357586,
+    "slug": "aeroports-de-paris",
+    "name": "Aéroports de Paris",
+    "partnerId": "1776343887130",
+    "category": "aeroportuaire",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798622390251,
+    "slug": "aeroport-clermont-ferrand-auvergne",
+    "name": "Aéroport Clermont-Ferrand Auvergne",
+    "partnerId": "1798616339837",
+    "category": "aeroportuaire",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798622409652,
+    "slug": "hotel-villa-victoria",
+    "name": "Hôtel Villa Victoria",
+    "partnerId": "1798616427966",
+    "category": "hotellerie",
+    "address": "",
+    "latitude": null,
+    "longitude": null
+  },
+  {
+    "id": 1798622410201,
+    "slug": "le-negresco",
+    "name": "Le Negresco",
+    "partnerId": "1797320103908",
+    "category": "hotellerie",
+    "address": "",
+    "latitude": null,
+    "longitude": null
   }
 ]

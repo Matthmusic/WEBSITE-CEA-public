@@ -49,6 +49,14 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/restructuration-du-systeme-de-controle-d-acces-et-de-videosurveillance.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776427620265(&|$)
     RewriteRule ^project\.html$ /projets/modernisation-du-systeme-de-controle-d-acces-et-de-video-surveillance.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622352356(&|$)
+    RewriteRule ^project\.html$ /projets/electrification-airside-du-terminal-1-et-du-batiment-nodal-a-paris-cdg.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622354528(&|$)
+    RewriteRule ^project\.html$ /projets/eclairage-des-aires-de-stationnement-avions.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622386498(&|$)
+    RewriteRule ^project\.html$ /projets/schema-directeur-electrique.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622387879(&|$)
+    RewriteRule ^project\.html$ /projets/restructuration-de-la-videosurveillance-et-du-controle-d-acces.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776426767186(&|$)
     RewriteRule ^project\.html$ /projets/construction-de-la-nouvelle-jetee-albert-edouard.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776426097930(&|$)
@@ -59,12 +67,30 @@ ErrorDocument 404 /404.html
     RewriteRule ^project\.html$ /projets/renouvellement-de-la-gtb-et-renovation-du-local-gtb.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1765183150373(&|$)
     RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-ginesy.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622377187(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-des-tgbt-de-la-msd-velleda.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622380020(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-des-tgbt-et-coffrets-divisionnaires-a-valberg.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622383525(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-a-berre-les-alpes.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622389318(&|$)
+    RewriteRule ^project\.html$ /projets/tgbt-et-groupe-electrogene-du-parc-auto-de-carros.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622392811(&|$)
+    RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-du-batiment-ginesy.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776259427110(&|$)
     RewriteRule ^project\.html$ /projets/rehabilitation-complete-de-l-hotel-3-14.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776667640805(&|$)
     RewriteRule ^project\.html$ /projets/modification-de-la-gtb-du-grand-hotel-du-cap.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622404634(&|$)
+    RewriteRule ^project\.html$ /projets/renovation-de-l-hotel-villa-victoria-courants-forts-et-faibles.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622406070(&|$)
+    RewriteRule ^project\.html$ /projets/audit-des-installations-electriques.html? [R=301,L]
     RewriteCond %{QUERY_STRING} (^|&)project=1776410142215(&|$)
     RewriteRule ^project\.html$ /projets/remplacement-du-tgbt-et-changement-du-regime-de-neutre.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622356320(&|$)
+    RewriteRule ^project\.html$ /projets/passage-du-regime-it-au-regime-tns-du-tgbt-de-l-opera.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} (^|&)project=1798622358339(&|$)
+    RewriteRule ^project\.html$ /projets/securisation-des-onduleurs-des-jeux-du-cafe-de-paris.html? [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
