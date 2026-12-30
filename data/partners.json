@@ -317,20 +317,245 @@
     "certifiedDescription": ""
   },
   {
-    "id": 1797502110006,
-    "name": "Aéroport Clermont-Ferrand Auvergne",
-    "logo": "images/references/partners/aeroport-clermont-ferrand-auvergne-1797259729037-0.webp",
-    "slug": "aeroport-clermont-ferrand-auvergne",
+    "id": 1798616198030,
+    "name": "CNRS",
+    "logo": "images/Confiance/cnrs-sans-fond.webp",
+    "slug": "cnrs",
     "weight": 6,
     "certified": false,
     "certifiedDescription": ""
   },
   {
-    "id": 1797502120040,
+    "id": 1798616318634,
+    "name": "Mairie de Saint-Tropez",
+    "logo": "images/references/partners/mairie-de-saint-tropez-1797317062655-0.webp",
+    "slug": "mairie-de-saint-tropez",
+    "weight": 6,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616339837,
+    "name": "Aéroport Clermont-Ferrand Auvergne",
+    "logo": "images/references/partners/aeroport-clermont-ferrand-auvergne-1797259729037-0.webp",
+    "slug": "aeroport-clermont-ferrand-auvergne",
+    "weight": 5,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616387942,
+    "name": "Ville d'Antibes",
+    "logo": "images/Confiance/ville-d-antibes.webp",
+    "slug": "ville-d-antibes",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616415519,
     "name": "Hôpital privé Tzanck Mougins",
     "logo": "images/references/partners/hopital-prive-tzanck-mougins-1797317556431-0.webp",
     "slug": "hopital-prive-tzanck-mougins",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616422236,
+    "name": "Aéroport de Troyes",
+    "logo": "images/Confiance/aeroport-de-troyes.webp",
+    "slug": "aeroport-de-troyes",
+    "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616427966,
+    "name": "Hôtel Villa Victoria",
+    "logo": "images/Confiance/hotel-villa-victoria.webp",
+    "slug": "hotel-villa-victoria",
     "weight": 5,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616467378,
+    "name": "Eiffage Énergie Systèmes",
+    "logo": "images/Confiance/eiffage-energie-systemes.webp",
+    "slug": "eiffage-energie-systemes",
+    "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616469459,
+    "name": "Fondation des Treilles",
+    "logo": "images/Confiance/fondation-des-treilles.webp",
+    "slug": "fondation-des-treilles",
+    "weight": 4,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616525001,
+    "name": "Ville de Beausoleil",
+    "logo": "images/references/partners/ville-de-beausoleil-1797318625737-0.webp",
+    "slug": "ville-de-beausoleil",
+    "weight": 4,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616567610,
+    "name": "JDC Airports",
+    "logo": "images/Confiance/jdc-airports.webp",
+    "slug": "jdc-airports",
+    "weight": 4,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616581077,
+    "name": "EGTP",
+    "logo": "images/Confiance/egtp.webp",
+    "slug": "egtp",
+    "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616611866,
+    "name": "Profils Consultants",
+    "logo": "images/references/partners/profils-consultants-1797319198984-0.webp",
+    "slug": "profils-consultants",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616622497,
+    "name": "Betek Ingénierie",
+    "logo": "images/Confiance/betek-ingenierie.webp",
+    "slug": "betek-ingenierie",
+    "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616641700,
+    "name": "Hôtel Chambord",
+    "logo": "images/Confiance/hotel-chambord.webp",
+    "slug": "hotel-chambord",
+    "weight": 1,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616674313,
+    "name": "Edison Groupe",
+    "logo": "images/Confiance/edison-groupe.webp",
+    "slug": "edison-groupe",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616710287,
+    "name": "Fauché",
+    "logo": "images/references/partners/fauche-1797319454217-0.webp",
+    "slug": "fauche",
+    "weight": 3,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616715082,
+    "name": "SCI Paolo",
+    "logo": "images/Confiance/sci-paolo.webp",
+    "slug": "sci-paolo",
+    "weight": 3,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616724174,
+    "name": "Eurovia",
+    "logo": "images/references/partners/eurovia-1797319534414-0.webp",
+    "slug": "eurovia",
+    "weight": 4,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616729505,
+    "name": "Ineo",
+    "logo": "images/Confiance/ineo.webp",
+    "slug": "ineo",
+    "weight": 3,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616735945,
+    "name": "Modern Telecom",
+    "logo": "images/Confiance/modern-telecom.webp",
+    "slug": "modern-telecom",
+    "weight": 4,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616776812,
+    "name": "CMT Génie Électrique",
+    "logo": "images/Confiance/cmt-genie-electrique.webp",
+    "slug": "cmt-genie-electrique",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616825459,
+    "name": "Centre Hospitalier Princesse Grace",
+    "logo": "images/references/partners/centre-hospitalier-princesse-grace-1797319935269-0.webp",
+    "slug": "centre-hospitalier-princesse-grace",
+    "weight": 7,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616837302,
+    "name": "Le Baoli",
+    "logo": "images/references/partners/le-baoli-1797319990793-0.webp",
+    "slug": "le-baoli",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616844561,
+    "name": "Omnitech",
+    "logo": "images/references/partners/omnitech-1797320028213-0.webp",
+    "slug": "omnitech",
+    "weight": 6,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616846925,
+    "name": "Alliaserv",
+    "logo": "images/Confiance/alliaserv.webp",
+    "slug": "alliaserv",
+    "weight": 2,
+    "certified": false,
+    "certifiedDescription": ""
+  },
+  {
+    "id": 1798616862428,
+    "name": "CSG Riboldi",
+    "logo": "images/Confiance/csg-riboldi.webp",
+    "slug": "csg-riboldi",
+    "weight": 4,
     "certified": false,
     "certifiedDescription": ""
   }
