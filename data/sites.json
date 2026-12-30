@@ -296,8 +296,8 @@
     "partnerId": "7",
     "category": "public",
     "address": "maison des solidarité nice",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798619439310,
@@ -326,8 +326,8 @@
     "partnerId": "1798616339837",
     "category": "aeroportuaire",
     "address": "Aéroport de Clermont-Ferrand Auvergne, Rue Élisée Reclus, Les Ronzières, Sainte-Anne, Clermont-Ferrand, Puy-de-Dôme, Auvergne-Rhône-Alpes, France métropolitaine, 63100, France",
-    "latitude": null,
-    "longitude": null
+    "latitude": 0,
+    "longitude": 0
   },
   {
     "id": 1798622409652,
