@@ -1330,22 +1330,36 @@ function renderTrustLogos(partners, partnerIdsWithProjects = new Set()) {
     });
 
     initTrustTooltip();
-    loadTrustLogosEarly();
+    startTrustMarquee();
     initTrustDrag();
 }
 
-// Safari ne revérifie pas les images « lazy » déplacées par une animation : des cartes restaient vides.
-// On charge tous les logos d'un coup quand le bandeau approche de l'écran.
-function loadTrustLogosEarly() {
+// Safari calcule le trajet (50 % de la piste) au départ de l'animation et ne le corrige pas ensuite : lancée
+// sur une piste encore vide, elle restait immobile jusqu'au premier toucher. Il ne revérifie pas non plus les
+// images « lazy » déplacées par une animation. Quand le bandeau approche, on charge donc tous les logos,
+// puis on lance le défilement ; on le relance si la largeur de la piste change (rotation du téléphone).
+function startTrustMarquee() {
     const marquee = document.querySelector('.trust-marquee');
     if (!marquee) return;
-    const load = () => marquee.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-    if (!('IntersectionObserver' in window)) { load(); return; }
+    const tracks = [...marquee.querySelectorAll('.trust-marquee-track')];
+    const run = (track) => {
+        track.classList.remove('is-running');
+        track.dataset.width = track.offsetWidth; // lecture : force le calcul de la mise en page
+        requestAnimationFrame(() => requestAnimationFrame(() => track.classList.add('is-running')));
+    };
+    const start = () => {
+        marquee.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+        tracks.forEach(run);
+        window.addEventListener('resize', Utils.debounce(() => {
+            tracks.filter((track) => track.offsetWidth !== Number(track.dataset.width)).forEach(run);
+        }, 200));
+    };
+    if (!('IntersectionObserver' in window)) { start(); return; }
     const io = new IntersectionObserver((entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        load();
-    }, { rootMargin: '800px 0px' });
+        start();
+    }, { rootMargin: '300px 0px' });
     io.observe(marquee);
 }
 
