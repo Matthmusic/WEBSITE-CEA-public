@@ -1937,6 +1937,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: var(--sp-8);
+  touch-action: pan-y pinch-zoom; /* glisser de côté : géré par initTrustDrag (script.js) */
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
@@ -1944,6 +1945,7 @@ section[id] {
 .trust-marquee-track {
   display: flex;
   gap: var(--sp-8);
+  padding-right: var(--sp-8); /* égal au gap : la moitié de la piste vaut une boucle exacte, sans saut */
   width: max-content;
   will-change: transform;
 }

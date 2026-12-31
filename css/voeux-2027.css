@@ -1,0 +1,292 @@
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 400;
+  font-display: swap;
+  src: url('vendor/fonts/barlow-semi-condensed-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 500;
+  font-display: swap;
+  src: url('vendor/fonts/barlow-semi-condensed-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('vendor/fonts/barlow-semi-condensed-700.woff2') format('woff2');
+}
+
+/* Carte de vœux 2027. Masquée par défaut : js/voeux-2027.js pose .voeux-actif jusqu'au 31 janvier. */
+.voeux {
+  --vx-papier: #ffffff;
+  --vx-encre: #2b3133;
+  --vx-gris: #5c6568;
+  --vx-gris-clair: #9aa2a4;
+  --vx-cuivre: #c4532a;
+  --vx-sol: #fbede6;
+  display: none;
+  padding: 107px var(--sp-21) var(--sp-21);
+  background: var(--vx-papier);
+  color: var(--vx-encre);
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: 0;
+}
+
+[data-theme="dark"] .voeux {
+  --vx-papier: #0d121a;
+  --vx-encre: #e6eaec;
+  --vx-gris: #a9b2b6;
+  --vx-gris-clair: #6f7a80;
+  --vx-cuivre: #ff9d5c;
+  --vx-sol: #2a1d18;
+}
+
+.voeux-actif .voeux {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+
+/* Le bouton amène le hero sous le menu, comme en haut de page */
+.voeux-actif #accueil {
+  scroll-margin-top: -80px;
+}
+
+/* La largeur suit aussi la hauteur de l'écran, pour que la carte tienne sans défiler */
+.voeux-cadre {
+  container-type: inline-size;
+  width: min(100%, max(680px, (100svh - 128px) * 1.44), 1720px);
+  border: 2px solid var(--vx-encre);
+}
+
+.voeux-schema {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+/* Couleurs de la carte d'origine, reliées au thème (classes simples : un sélecteur parent n'atteint pas le contenu des <use>) */
+.vx-fond-encre { fill: var(--vx-encre); }
+.vx-fond-gris { fill: var(--vx-gris); }
+.vx-fond-papier { fill: var(--vx-papier); }
+.vx-fond-sol { fill: var(--vx-sol); }
+.vx-trait-cuivre { stroke: var(--vx-cuivre); }
+.vx-trait-encre { stroke: var(--vx-encre); }
+.vx-trait-gris { stroke: var(--vx-gris); }
+.vx-trait-gris-clair { stroke: var(--vx-gris-clair); }
+
+.voeux-souhait {
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--vx-encre);
+}
+
+.voeux-schema--haut {
+  display: none;
+}
+
+.voeux-halo {
+  display: inline;
+  fill: var(--vx-cuivre);
+  opacity: 0.2;
+}
+
+.voeux-annee {
+  font-size: 25px;
+  font-weight: 700;
+  stroke: var(--vx-papier);
+  stroke-width: 20px;
+  paint-order: stroke;
+}
+
+.voeux-pied {
+  display: grid;
+  grid-template-columns: 1fr 24.6%;
+  align-items: end;
+}
+
+.voeux-message {
+  padding: 0 var(--sp-21) 1.6cqw 2.5cqw;
+}
+
+.voeux-titre {
+  margin-bottom: 1.2cqw;
+  font-family: inherit;
+  font-size: clamp(27px, 4.4cqw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.voeux-titre span,
+.voeux-titre strong {
+  display: block;
+  text-wrap: balance;
+}
+
+.voeux-titre strong {
+  font-weight: 700;
+}
+
+.voeux-entrer {
+  padding: var(--sp-13) var(--sp-21);
+}
+
+.voeux-cartouche {
+  border: solid var(--vx-encre);
+  border-width: 2px 0 0 2px;
+}
+
+.voeux-cartouche img {
+  display: block;
+  width: 70%;
+  height: auto;
+  margin: 1cqw auto;
+}
+
+[data-theme="dark"] .voeux-cartouche img {
+  filter: invert(1);
+}
+
+.voeux-cartouche dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--vx-encre);
+  line-height: 1.15;
+}
+
+.voeux-cartouche dl > div {
+  padding: 0.5cqw 0.9cqw;
+}
+
+.voeux-cartouche dl > div + div {
+  border-left: 1px solid var(--vx-encre);
+}
+
+.voeux-cartouche dt {
+  font-size: clamp(12px, 1.05cqw, 18px);
+  font-weight: 500;
+  color: var(--vx-gris);
+}
+
+.voeux-cartouche dd {
+  font-size: clamp(14px, 1.45cqw, 24px);
+  font-weight: 700;
+}
+
+/* Mise sous tension : 2026 s'ouvre, le jeu de barres s'alimente, puis chaque disjoncteur se ferme
+   et le courant parcourt le chiffre en allumant les lampes sur son passage (--f : part du trajet). */
+@media (prefers-reduced-motion: no-preference) {
+  .voeux-depart--1 { --d: 900ms; }
+  .voeux-depart--2 { --d: 1250ms; }
+  .voeux-depart--3 { --d: 1600ms; }
+  .voeux-depart--4 { --d: 1950ms; }
+  .voeux-l13 { --f: 0.13; }
+  .voeux-l19 { --f: 0.19; }
+  .voeux-l23 { --f: 0.23; }
+  .voeux-l37 { --f: 0.37; }
+  .voeux-l52 { --f: 0.52; }
+  .voeux-l57 { --f: 0.57; }
+  .voeux-l61 { --f: 0.61; }
+  .voeux-l80 { --f: 0.8; }
+  .voeux-l86 { --f: 0.86; }
+  .voeux-l100 { --f: 1; }
+
+  .voeux-lame-2026 { animation: voeux-ouvre var(--dur-in) var(--ease-out) 300ms both; }
+  .voeux-barre { animation: voeux-barre 400ms var(--ease-in-out) 500ms both; }
+  .voeux-barre--colonne { animation-name: voeux-colonne; }
+  .voeux-barre--bas { animation-delay: 800ms; }
+  .voeux-lame { animation: voeux-ferme var(--dur-out) var(--ease-out) var(--d) both; }
+  .voeux-souhait { animation: voeux-apparait var(--dur-in) var(--ease-out) var(--d) both; }
+
+  .voeux-cable,
+  .voeux-circuit {
+    stroke-dasharray: 1 2;
+    animation: voeux-courant 900ms linear calc(var(--d) + 350ms) both;
+  }
+  .voeux-cable { animation-duration: 150ms; animation-delay: calc(var(--d) + 200ms); }
+  .voeux-circuit--court { animation-duration: 120ms; }
+
+  .voeux-sol { animation: voeux-sol var(--dur-in) var(--ease-out) calc(var(--d) + 350ms) both; }
+  .voeux-lampe { animation: voeux-lampe var(--dur-out) var(--ease-out) calc(var(--d) + 350ms + 900ms * var(--f)) both; }
+  .voeux-halo { animation: voeux-halo 600ms var(--ease-out) calc(var(--d) + 350ms + 900ms * var(--f)) both; }
+}
+
+@keyframes voeux-ouvre { from { transform: rotate(32deg); } }
+@keyframes voeux-ferme { from { transform: rotate(-32deg); } }
+@keyframes voeux-barre { from { transform: scaleX(0); } }
+@keyframes voeux-colonne { from { transform: scaleY(0); } }
+@keyframes voeux-courant { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+@keyframes voeux-apparait { from { opacity: 0.25; } }
+@keyframes voeux-sol { from { fill: var(--vx-papier); } }
+@keyframes voeux-lampe { from { opacity: 0.3; } }
+@keyframes voeux-halo { from { opacity: 0; } 35% { opacity: 0.6; } }
+
+/* Écran en hauteur : pas de vide autour de la carte, le hero suit directement */
+@media (orientation: portrait) {
+  .voeux-actif .voeux {
+    min-height: 0;
+  }
+}
+
+/* Téléphone : le message d'abord, puis « 20 / 27 » sur deux rangées. La carte tient dans 100svh, la hauteur
+   visible au-dessus de la barre de navigation du téléphone. Pas de cartouche : le logo est déjà dans le menu. */
+@media (max-width: 768px) {
+  .voeux {
+    padding: 89px var(--sp-13) var(--sp-13);
+  }
+
+  .voeux-cadre {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .voeux-pied,
+  .voeux-message {
+    display: contents;
+  }
+
+  .voeux-titre {
+    order: 1;
+    margin: 0;
+    padding: var(--sp-13) var(--sp-13) var(--sp-13);
+    font-size: clamp(34px, 10.6cqw, 55px);
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .voeux-titre span {
+    margin-bottom: var(--sp-5);
+    font-size: 0.58em;
+  }
+
+  .voeux-schema--large {
+    display: none;
+  }
+
+  .voeux-schema--haut {
+    display: block;
+    order: 2;
+    width: auto;
+    max-width: calc(100% - 26px);
+    height: clamp(300px, 100svh - 212px - 29cqw, 720px); /* 212px + 29cqw : menu, message, bouton et marges */
+    margin: 0 auto;
+  }
+
+  .voeux-schema--haut .voeux-souhait {
+    font-size: 31px;
+  }
+
+  .voeux-entrer {
+    order: 3;
+    align-self: center;
+    margin: var(--sp-13) 0;
+  }
+
+  .voeux-cartouche {
+    display: none;
+  }
+}

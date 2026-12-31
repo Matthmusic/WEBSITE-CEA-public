@@ -1330,6 +1330,88 @@ function renderTrustLogos(partners, partnerIdsWithProjects = new Set()) {
     });
 
     initTrustTooltip();
+    loadTrustLogosEarly();
+    initTrustDrag();
+}
+
+// Safari ne revérifie pas les images « lazy » déplacées par une animation : des cartes restaient vides.
+// On charge tous les logos d'un coup quand le bandeau approche de l'écran.
+function loadTrustLogosEarly() {
+    const marquee = document.querySelector('.trust-marquee');
+    if (!marquee) return;
+    const load = () => marquee.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+    }, { rootMargin: '800px 0px' });
+    io.observe(marquee);
+}
+
+// Au doigt : la rangée touchée suit le glissement, garde son élan, puis reprend son défilement.
+// On déplace le temps de l'animation CSS, la boucle reste donc sans fin dans les deux sens.
+function initTrustDrag() {
+    document.querySelectorAll('.trust-marquee-track').forEach((track) => {
+        if (track.dataset.drag || !track.getAnimations) return;
+        track.dataset.drag = '1';
+        const direction = track.classList.contains('trust-marquee-track--rev') ? 1 : -1;
+        let anim = null, pointer = null, startX = 0, lastX = 0, lastT = 0, speed = 0, dragging = false, frame = 0, blockClick = false;
+
+        const shift = (dx) => {
+            const duration = anim.effect.getTiming().duration;
+            const loop = track.offsetWidth / 2;
+            if (!loop) return;
+            const time = Number(anim.currentTime) + direction * (dx / loop) * duration;
+            anim.currentTime = ((time % duration) + duration) % duration;
+        };
+        const glide = (previous) => {
+            frame = requestAnimationFrame((now) => {
+                const dt = Math.min(now - previous, 50);
+                shift(speed * dt);
+                speed *= Math.exp(-dt / 325);
+                if (Math.abs(speed) > 0.04) glide(now);
+                else { frame = 0; anim.play(); }
+            });
+        };
+
+        track.addEventListener('pointerdown', (e) => {
+            blockClick = false;
+            if (e.pointerType === 'mouse' || pointer !== null) return;
+            anim = track.getAnimations().find((a) => a.animationName) || null;
+            if (!anim) return;
+            // un doigt posé pendant l'élan arrête la rangée, sans ouvrir de lien
+            if (frame) { cancelAnimationFrame(frame); frame = 0; blockClick = true; }
+            anim.pause();
+            pointer = e.pointerId;
+            startX = lastX = e.clientX;
+            lastT = e.timeStamp;
+            speed = 0;
+            dragging = false;
+        });
+        track.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== pointer) return;
+            if (!dragging) {
+                if (Math.abs(e.clientX - startX) < 6) return;
+                dragging = blockClick = true;
+                track.setPointerCapture(pointer);
+            }
+            const dx = e.clientX - lastX, dt = Math.max(e.timeStamp - lastT, 1);
+            shift(dx);
+            speed = Math.max(-3, Math.min(3, speed * 0.6 + (dx / dt) * 0.4));
+            lastX = e.clientX;
+            lastT = e.timeStamp;
+        });
+        const release = (e) => {
+            if (e.pointerId !== pointer) return;
+            pointer = null;
+            if (dragging && e.type === 'pointerup' && e.timeStamp - lastT < 80) glide(performance.now());
+            else anim.play();
+        };
+        track.addEventListener('pointerup', release);
+        track.addEventListener('pointercancel', release);
+        track.addEventListener('click', (e) => { if (blockClick) { e.preventDefault(); e.stopPropagation(); blockClick = false; } }, true);
+    });
 }
 
 function initTrustTooltip() {
